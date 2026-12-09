@@ -11,9 +11,9 @@ description: A declaration of reading pathopsycholinguistics through the optics 
 
 Normopsycholinguistics Circle
 
-> > *To look at the dead, to make light out of it —*
+>*To look at the dead, to make light out of it —*
 
-> >  *and to stand, oneself, on the side of the living.*
+> *and to stand, oneself, on the side of the living.*
 
 ### §0. A Change of Position, Not of Subject
 
@@ -119,9 +119,9 @@ This article stands as the first angle of a square of four. It needed no correct
 
 Normopsycholinguistics Circle
 
-> > *Geometry determines not what the eye sees,*
+>*Geometry determines not what the eye sees,*
 
-> > *but what it is able to see.*
+>*but what it is able to see.*
 
 ### §0. Two Figures, One Axis
 

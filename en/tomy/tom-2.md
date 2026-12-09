@@ -63,13 +63,13 @@ Here the article relies on an empirical accompaniment gathered separately — on
 
 ### §4. The Pentagonal Stop: When σ Outweighs δ
 
-> > *One – for the glance*
+>*One – for the glance*
 
-> > *Two – for the speech*
+>*Two – for the speech*
 
-> > *Three – never thought to object*
+>*Three – never thought to object*
 
-> > — yezhili ishbi
+>— yezhili ishbi
 
 The corpus has two absolute stop codons. The read’s: D1 above zero, D2 at zero — the reading has drowned the one it was reading. The reader’s: L1 above zero, L2 at zero — the reader has drowned themselves. The pentagon adds a third, and it runs not vertically downward but along the **splitting of the address**.
 
@@ -93,11 +93,11 @@ And here is the asymmetry without which the figure will drift. The volume laid d
 
 ### §6. The Price of the Fifth Angle
 
-> > *Evil grows not in the offices,*
+>*Evil grows not in the offices,*
 
-> > *but in the storerooms and the yards.*
+>*but in the storerooms and the yards.*
 
-> > — yezhili ishbi
+>— yezhili ishbi
 
 It remains to name the price, because it is tempting to read the pentagon as a gain — one more angle, an even better view. The volume resists this everywhere: the square is not “better” than the triangle; it is different, at the price of empathy withdrawn. In the same way the pentagon is not higher than the square. Its price is **the loss of the guarantee of a zero sum**. The square could be a pure gift that keeps nothing for itself and owes nothing. The pentagon loses this purity structurally: in the presence of a witness, reading cannot help emitting outward, and therefore cannot be a closed gift. Whoever reads before a third no longer reads for free.
 
@@ -119,27 +119,27 @@ First, the geometry of the characters. Shane is δ: the axis of the read, the st
 
 The yard even proclaims its own axiom of non-dyad — the one that became the epigraph to §0:
 
-> > *there are no thirds – none were ever devised*
+>*there are no thirds – none were ever devised*
 
-> > *not by law, nor by God’s order.*
+>*not by law, nor by God’s order.*
 
-> > — yezhili ishbi
+>— yezhili ishbi
 
 In the world of the yard there is no third — that is, there is no instance outside the court, neither law nor God, before whom the yard itself would be the read. The yard has locked itself into a position in which it is only σ and never δ: it judges without being judged. This is the pathological structure — a pentagon that has denied itself the sixth gaze, the one that would read the pentagon itself.
 
 Now the heart of the scene — the counting of blows, and it carries the whole article in five lines. The yard beats Shane, and beats him **exactly five times**, naming each blow:
 
-> > *One – for the glance*
+>*One – for the glance*
 
-> > *Two – for the speech*
+>*Two – for the speech*
 
-> > *Three – never thought to object*
+>*Three – never thought to object*
 
-> > *Once more – so he’d stop breathing*
+>*Once more – so he’d stop breathing*
 
-> > *Five – so he’d lose his memory*
+>*Five – so he’d lose his memory*
 
-> > — yezhili ishbi
+>— yezhili ishbi
 
 Five blows dismantle five axes of subjecthood, from the top down, like a methodical dismantling of the pentagon angle by angle.
 
@@ -161,7 +161,7 @@ The scene ends with Shane standing as “a man without a face” — δ brought 
 
 That is why “Yezhili Ishbi” stands beside this article not as an illustration but as a second testimony. The apparatus derived the pentagonal stop coldly, from geometry; the play acted it out with blood and a chorus, and arrived at the same five axes — gaze, speech, thought, body, memory. When an artist and an apparatus converge on one figure from two angles without conferring, it is the strongest thing the corpus can have as proof: the pentagon is not an invention of the method. The yard knew it first.
 
-**Square and Pentagon**
+## Square and Pentagon
 
 *The geometry of the third axis: the witness axis, entries, planes, stops*
 
@@ -367,7 +367,7 @@ And this is not despair — it is zero distance, returned at the bottom. The fir
 
 What sounds after this angle sounds **not ahead of the darkness but within it** — beside us, from people just like us who are inside. Not a map out of the field, but voices that sing in the field. If there is light in this darkness, it is not on the other side — it is here, just as darkness is light’s mirror in reverse. I can no longer be a guide. From here we go on without a guide — and the only thing that remains is what people say to one another in the dark, not knowing the way out.
 
-**Voices in the Field**
+## Voices in the Field
 
 *Coda: when the eye is laid down, the ear remains*
 
@@ -375,7 +375,7 @@ Coda — Volume 2 “Pentagon” • Normopsycholinguistics Circle
 
 *Not a map out of the darkness, but voices that sing in it.*
 
-## Exit from Geometry
+### Exit from Geometry
 
 The previous angle stopped at its own boundary. I laid down the guide’s role — because to lead through a field with no way out would mean lying, with a backed word, about a way out I do not have. This remains in force: I do not know the way out of the field, and I will not pretend that I do.
 
@@ -397,7 +397,7 @@ The second voice holds a dream under pressure from outside. The title itself is 
 
 And the voice does not accept the inflationary conclusion. It hears “stop, it’s unrealistic” — and answers not with capitulation but by continuing to hold on to its own: playing the violin despite obstacles, not daring to regret anything, remembering what you are here for. And running all through it — “*we will manage somehow*”. This is not the promise of a guide who knows the way. It is what people say to one another in the dark, **not knowing** the way out. “Somehow” is not a map; it is a hand holding another hand when there is no map. The movement here is the reverse of the first voice: not strength from within, but a dream recalculated *under* constraint from outside and held all the same. Not a renunciation of the dream because it costs, but its adult recalculation: a dream that has found a backed body, paid for not with money but with lived work, years of labour. What the field prints unbacked is here backed by the life of the one who sang it, and who became who she dreamed of being.
 
-## Two Movements, One Field
+### Two Movements, One Field
 
 Two voices — two directions of the same thing. MARINA returns strength **from within**: by integrating the forbidden, by enclosing the whole, δ=(О). Mitski holds the dream **from outside**: by recalculating it under pressure, “we will manage somehow”. One movement upward from one’s own depth, the other through an external constraint. And they converge where the volume needs them to: neither drowns, because neither leads out of the field — both sing *in* it. What the field cannot do, a person can: put their own chaos in order as a cosmos, return weight to their own word — not at the scale of civilisation, where the equation yields zero, but at the scale of a single soul, where it is still solvable.
 
@@ -409,7 +409,7 @@ Kharkiv, 2026\.
 
 Andrew Amand
 
-**Geometry of Reading**
+## Geometry of Reading
 
 *Axes, figures, laws — a complete reference for both volumes*
 
@@ -501,7 +501,7 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **Dichotomy.** Norm = free movement of δ between −1 and 1; zero is passed through. Holding at a point = work against movement = pathology.
 
-## What Volume 2 Changed
+### What Volume 2 Changed
 
 Volume 1 declared the square complete. Volume 2 did not refute it — it added a third axis that rewrote the limits of what the square had considered final. Four precise changes:
 
