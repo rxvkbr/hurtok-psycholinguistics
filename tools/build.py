@@ -16,7 +16,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["index.html", "lektsii", "teksty", ".nojekyll"]
+COPY = ["index.html", "404.html", "favicon.svg", "lektsii", "teksty", ".nojekyll"]
 
 
 def front_matter(text):
@@ -38,6 +38,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Гурток нормопсихолінгвістики</title>
 <meta name="description" content="{desc}">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
