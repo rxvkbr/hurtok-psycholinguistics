@@ -65,8 +65,26 @@ PAGE = """<!DOCTYPE html>
   {sign}
 </article></main>
 </div>
+<div class="scrim" id="scrim"></div>
+<button class="navbtn" id="navbtn" aria-controls="side" aria-expanded="false">☰ Зміст<small id="where"></small></button>
 <script>
-addEventListener("scroll",()=>{{const h=document.documentElement;document.getElementById("bar").style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+"%";}},{{passive:true}});
+const side=document.querySelector("aside"),scrim=document.getElementById("scrim"),btn=document.getElementById("navbtn"),where=document.getElementById("where");
+side.id="side";
+function nav(open){{side.classList.toggle("open",open);scrim.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);if(open){{const on=side.querySelector("a.on");on&&on.scrollIntoView({{block:"center"}});}}}}
+btn.onclick=()=>nav(!side.classList.contains("open"));
+scrim.onclick=()=>nav(false);
+addEventListener("keydown",e=>{{if(e.key==="Escape")nav(false);}});
+side.querySelectorAll(".toc a").forEach(a=>a.addEventListener("click",()=>nav(false)));
+// де я зараз: підсвітити розділ у змісті й показати його на кнопці
+const heads=[...document.querySelectorAll("article h2[id],article h3[id]")];
+const links=new Map([...side.querySelectorAll(".toc a")].map(a=>[decodeURIComponent(a.hash.slice(1)),a]));
+function spy(){{
+  const h=document.documentElement;document.getElementById("bar").style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+"%";
+  let cur=null;for(const x of heads){{if(x.getBoundingClientRect().top<120)cur=x;else break;}}
+  links.forEach(a=>a.classList.remove("on"));
+  if(cur){{const a=links.get(cur.id);a&&a.classList.add("on");where.textContent=cur.textContent;}}else where.textContent="";
+}}
+addEventListener("scroll",spy,{{passive:true}});spy();
 </script>
 </body>
 </html>
