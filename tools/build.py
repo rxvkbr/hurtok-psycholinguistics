@@ -167,7 +167,7 @@ CARD = """    <article class="card">
       <div class="tag">{kicker}</div>
       <h3>{title}{sub}</h3>
       {desc}
-      <div class="actions"><a class="btn primary" href="tomy/{slug}/">Читати</a></div>
+      <div class="actions"><a class="btn primary" href="{folder}/{slug}/">Читати</a></div>
     </article>"""
 
 
@@ -215,12 +215,12 @@ def render(folder, template):
     return done
 
 
-def build_tomy():
+def build_cards(folder):
     cards = []
-    for slug, meta in render("tomy", PAGE):
+    for slug, meta in render(folder, PAGE):
         e = lambda k: html.escape(meta.get(k, ""))
         cards.append(CARD.format(
-            kicker=e("kicker"), title=e("title") or slug, slug=slug,
+            kicker=e("kicker"), title=e("title") or slug, slug=slug, folder=folder,
             sub=f'<small>{e("subtitle")}</small>' if meta.get("subtitle") else "",
             desc=f'<p>{e("description")}</p>' if meta.get("description") else "",
         ))
@@ -239,11 +239,15 @@ def main():
             shutil.copy2(src, OUT / name)
     statti = render("statti", PAGE)
     skrypty = render("skrypty", SCRIPT)
-    cards = build_tomy()
+    cards = build_cards("tomy")
+    dekl = build_cards("deklaratsii")
     index = OUT / "index.html"
-    listing = "\n".join(cards) if cards else '    <p class="cycle">Томи з\'являться тут найближчим часом.</p>'
-    index.write_text(index.read_text(encoding="utf-8").replace("<!--TOMY-->", listing), encoding="utf-8")
-    print(f"Готово: {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів → {OUT}")
+    empty = '    <p class="cycle">Скоро з\'явиться.</p>'
+    page = index.read_text(encoding="utf-8")
+    page = page.replace("<!--TOMY-->", "\n".join(cards) or empty)
+    page = page.replace("<!--DEKL-->", "\n".join(dekl) or empty)
+    index.write_text(page, encoding="utf-8")
+    print(f"Готово: {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів, {len(dekl)} декларацій → {OUT}")
 
 
 if __name__ == "__main__":
