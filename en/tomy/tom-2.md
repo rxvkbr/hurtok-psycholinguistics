@@ -181,7 +181,7 @@ Dry reference
 
 ### 2. Two Figures
 
-**Square**  λ and δ on different axes, the mirror along δ. A closed dyad. Sum of reading \= 0\. Stable: holds by itself, because both poles are willing. 
+**Square**  λ and δ on different axes, the mirror along δ. A closed dyad. Sum of reading = 0\. Stable: holds by itself, because both poles are willing. 
 
 **Pentagon**  λ, δ, σ. Three axes, three entries. Less stable than the square: holds by the effort of the two willing ones against the falling-out of the involuntary third. Not a higher storey — a depressurised dyad.
 
@@ -191,7 +191,7 @@ Dry reference
 
 **Entry plane**  the configuration of L1, D1, S1 at instant zero. Set before the act; bends all subsequent planes. It is the angle of curvature of the reading before motion. Change S1 — and the angle of the whole plane changes.
 
-**Entry guarantee**  L1 \> 0 . For a non-pathological pentagon, additionally: S1 high \= the witness is able to read the act as an act.
+**Entry guarantee**  L1 \> 0 . For a non-pathological pentagon, additionally: S1 high = the witness is able to read the act as an act.
 
 ### 4. Planes
 
@@ -203,13 +203,13 @@ Three inter-axial pairs, each stretching a plane:
 
 **δ–σ**  the plane of exhibition: what the witness sees in the read through me.
 
-Counting planes. **Three-planarity** names the three inter-axial planes; in fact there are **4** (with the entry plane). By the law of the mirror each plane has a shadow parallel: **six-planarity** \= 3 direct \+ 3 mirror; in fact **7** (with the entry plane and its shadow). Volume: 1 plane \+ 1 mirror \= 2\. Pentagon: 7\.
+Counting planes. **Three-planarity** names the three inter-axial planes; in fact there are **4** (with the entry plane). By the law of the mirror each plane has a shadow parallel: **six-planarity** = 3 direct \+ 3 mirror; in fact **7** (with the entry plane and its shadow). Volume: 1 plane \+ 1 mirror = 2\. Pentagon: 7\.
 
 ### 5. Metrics
 
 **Mood**  a scale of −1:1, given from within to all poles. A shift is lived through, not calculated. 
 
-**Distance d↔s**  the measure of the splitting of the address. d=s — a single address (what is said to him \= what is said to the court). A gap — the difference between “what is said to the interlocutor” and “what is said to the court”, measured by the distance between the points.
+**Distance d↔s**  the measure of the splitting of the address. d=s — a single address (what is said to him = what is said to the court). A gap — the difference between “what is said to the interlocutor” and “what is said to the court”, measured by the distance between the points.
 
 **Height S1**  the witness’s capacity to read the act. The danger of splitting is inversely proportional to S1: before a witness who sees, it is harder to split; before a witness who has gone blind (S1→0), easiest of all.
 
@@ -223,11 +223,11 @@ Counting planes. **Three-planarity** names the three inter-axial planes; in fact
 
 ### 7. Stop Codons (three)
 
-**The read’s**  D1 \> 0, D2 \= 0 — the reading has drowned the read. Stops the reading. 
+**The read’s**  D1 \> 0, D2 = 0 — the reading has drowned the read. Stops the reading. 
 
-**The reader’s**  L1 \> 0, L2 \= 0 — the reader has sunk to zero themselves. Stops the reading. 
+**The reader’s**  L1 \> 0, L2 = 0 — the reader has sunk to zero themselves. Stops the reading. 
 
-**The witness’s**  S2 \= 0 — the witness has ceased to be a witness (for them the act has become background). Does NOT stop the reading, but FOLDS the pentagon into a square. The σ-axis collapses; the reading continues as a dyad.
+**The witness’s**  S2 = 0 — the witness has ceased to be a witness (for them the act has become background). Does NOT stop the reading, but FOLDS the pentagon into a square. The σ-axis collapses; the reading continues as a dyad.
 
 ### 8. The Pentagonal Stop
 
@@ -237,7 +237,7 @@ Counting planes. **Three-planarity** names the three inter-axial planes; in fact
 
 ### 9. Health of the Figure
 
-A healthy pentagon does **not** hold five angles equidistantly — it **strives to fold into a square** (S→0, a return to tête-à-tête). A sick one inflates σ (the court). The rule of two angles \= honesty; the third angle brings in an unwanted dimension that contradicts the honesty of face-to-face: with three, every word has a second address. Honesty is a property of the dyad; it is structurally impossible with three.
+A healthy pentagon does **not** hold five angles equidistantly — it **strives to fold into a square** (S→0, a return to tête-à-tête). A sick one inflates σ (the court). The rule of two angles = honesty; the third angle brings in an unwanted dimension that contradicts the honesty of face-to-face: with three, every word has a second address. Honesty is a property of the dyad; it is structurally impossible with three.
 
 ## The Metapentagonal Field
 
@@ -385,13 +385,13 @@ For to remain inside form to the last line would mean ending the volume with a c
 
 And what we will listen to is not a way out. There is no way out. These are voices that sound *in the field*, not ahead of it: people singing from the same darkness in which we stand. What the field cannot do — put itself in order, return weight to the word — has remained possible for a single soul. Not at the scale of civilisation, but at the scale of the one who sings. I am beside you. Let us listen together.
 
-## MARINA — «Adult Girl»
+### MARINA — «Adult Girl»
 
 The first voice returns strength from within. The adult tries to act her age, but the child in her will not obey — she wants to scream, to cry, to rage — and the voice asks: who am I to dig her a grave? This question is a refusal of the subtlest pathology in the corpus. A grave is dug for the child through a membrane around zero: immobilise the inner rage, hold the axis at the point of “adulthood”, burn energy on a control that denies movement. δ-(0). The voice refuses. It does not dig the grave — it lets the axes move, lets the child scream, because a living axis travels between the poles rather than being held at zero.
 
 And the movement here is from inside outward, without external pressure. Not “the world tells me to stop”, but “strength returned when I stopped driving out what is forbidden in me”. This is integration — the enclosing of the whole living-dead field by a single membrane, δ=(О): the child and the adult together, accepted, not retold. The purest normopsycholinguistic gesture, sung without any geometry at all: to look at one’s own dead part — the forbidden, shameful part — and to create strength from it while remaining alive. Strength returns not when the darkness is driven out but when it is enclosed together with the light. The artist said this herself: integrating the forbidden parts of herself was what healed her. This is not a way out of the field. It is the return of strength *in* the field — from within the one who stands in it.
 
-## Mitski — «Because Dreaming Costs Money, My Dear»
+### Mitski — «Because Dreaming Costs Money, My Dear»
 
 The second voice holds a dream under pressure from outside. The title itself is someone else’s voice saying: stop dreaming, because a dream costs money — it is unrealistic. This is the equation of the whole volume, placed in the most private dyad there is: not the motto of the press, but the voice of love that fears for you. Parents tell a child to stop, because the dream is not backed. The same “backing limits emission” — but spoken not by the field, but by someone who loves.
 
@@ -433,7 +433,7 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **Triangle**  2 angles (L, D) \+ the λ axis. L and D on a shared vertical; there is no separate δ axis. Sees the range A–B and the depth of λ; does not see the transition point. The empathy frame is switched on. Transmitted by instruction.
 
-**Square**  4 angles. L and D on different axes; λ opposite δ. The fourth angle \= the δ axis. Three-dimensional, sees the transition point, completes the parallel (negative) plane. The empathy frame is withdrawn. A closed dyad, sum \= 0, stable. Cannot be transmitted directly.
+**Square**  4 angles. L and D on different axes; λ opposite δ. The fourth angle = the δ axis. Three-dimensional, sees the transition point, completes the parallel (negative) plane. The empathy frame is withdrawn. A closed dyad, sum = 0, stable. Cannot be transmitted directly.
 
 **Pentagon**  λ, δ, σ. Three axes, three entries. Less stable than the square: holds by the effort of the two willing ones against the falling-out of the involuntary third. Not a higher storey — a depressurised dyad.  ◇
 
@@ -451,11 +451,11 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 ### 4. The Law of the Mirror
 
-**Area**  the negative plane (beyond the D axis) \= the positive one in area, always. The equality is the nature of reflection, not the result of levelling.
+**Area**  the negative plane (beyond the D axis) = the positive one in area, always. The equality is the nature of reflection, not the result of levelling.
 
 **Sign of D**  neither creates nor destroys the mirror. It decides only whether the mirror is identical (folds away as redundancy) or unfolded into another register (carries something new).
 
-**Sum of reading**  \= 0 ONLY in a closed dyad. Unsealed by a third: what is unsaid to the read becomes said to the witness. In the field it leaks ×n — the shadow is scattered across the squares, gathering nowhere (the fiat word).  ◇
+**Sum of reading**  = 0 ONLY in a closed dyad. Unsealed by a third: what is unsaid to the read becomes said to the witness. In the field it leaks ×n — the shadow is scattered across the squares, gathering nowhere (the fiat word).  ◇
 
 ### 5. Planes
 
@@ -465,7 +465,7 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **δ–σ**  the plane of exhibition: what the witness sees in the read through me.  ◇
 
-**Count**  three-planarity \= 3 inter-axial; in fact 4 (with the entry plane). Six-planarity \= 3 direct \+ 3 mirror; in fact 7 (with the entry plane and its shadow). Volume 1: 1 \+ 1 \= 2\. Pentagon: 7\.  ◇
+**Count**  three-planarity = 3 inter-axial; in fact 4 (with the entry plane). Six-planarity = 3 direct \+ 3 mirror; in fact 7 (with the entry plane and its shadow). Volume 1: 1 \+ 1 = 2\. Pentagon: 7\.  ◇
 
 ### 6. Three States (by the Sign of D)
 
@@ -485,39 +485,39 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **Touchability of σ**  the reader leads the witness: raises, lowers, feeds S. Unlike δ — it moves from within the act. Involuntary, does not have δ’s value.  ◇
 
-**Distance d↔s**  the measure of the splitting of the address. d=s — a single address (what is said to him \= what is said to the court). A gap — the difference between “what is said to the interlocutor” and “what is said to the court”.  ◇
+**Distance d↔s**  the measure of the splitting of the address. d=s — a single address (what is said to him = what is said to the court). A gap — the difference between “what is said to the interlocutor” and “what is said to the court”.  ◇
 
 **Appropriation of the gradient**  a pathology in which the energy of lifting D2\>D1 goes into lifting S instead of D. The reader raises the witness at the expense of the read.  ◇
 
 ### 8. Stop Codons and Zero
 
-**The read’s**  D1 \> 0, D2 \= 0 — the reading has drowned the read. STOPS the reading.
+**The read’s**  D1 \> 0, D2 = 0 — the reading has drowned the read. STOPS the reading.
 
-**The reader’s**  L1 \> 0, L2 \= 0 — the reader has sunk to zero themselves. STOPS the reading.
+**The reader’s**  L1 \> 0, L2 = 0 — the reader has sunk to zero themselves. STOPS the reading.
 
-**The witness’s**  S2 \= 0 — the witness has ceased to be a witness (the act has become background for them). Does NOT stop, but FOLDS the pentagon into a square: the σ-axis collapses, the reading continues as a dyad.  ◇
+**The witness’s**  S2 = 0 — the witness has ceased to be a witness (the act has become background for them). Does NOT stop, but FOLDS the pentagon into a square: the σ-axis collapses, the reading continues as a dyad.  ◇
 
 **Zero — four roles.** δ=0 — a read-off value (healthy). δ-(0) — a membrane around zero, a pathology of control (holding the axis against movement). Geometric 0 — the bottom of the transition, the lowest point of the projection. S2=0 — the folding of the figure (Volume 2): a zero that does not stop but simplifies. ◇
 
-**Dichotomy.** Norm \= free movement of δ between −1 and 1; zero is passed through. Holding at a point \= work against movement \= pathology.
+**Dichotomy.** Norm = free movement of δ between −1 and 1; zero is passed through. Holding at a point = work against movement = pathology.
 
 ## What Volume 2 Changed
 
 Volume 1 declared the square complete. Volume 2 did not refute it — it added a third axis that rewrote the limits of what the square had considered final. Four precise changes:
 
-**1\. Sum \= 0 is no longer unconditional.** Volume 1: the sum of any reading equals zero, always. Volume 2: only in a closed dyad. A third unseals it; the field unseals it ×n. The law is not cancelled — it is limited in its scope.
+**1\. Sum = 0 is no longer unconditional.** Volume 1: the sum of any reading equals zero, always. Volume 2: only in a closed dyad. A third unseals it; the field unseals it ×n. The law is not cancelled — it is limited in its scope.
 
 **2\. There are now three stops, and the third is different.** D2=0 and L2=0 stop the reading. S2=0 does not stop it — it folds the figure back into a square. The first type of stop that simplifies rather than halts.
 
 **3\. An asymmetry of the poles has appeared.** Volume 1 had one inviolable axis (the δ-lens). Volume 2 added an axis of the opposite nature: σ is touchable, led, involuntary, ontologically lower. The figure ceased to be symmetrical — the pentagon is a square with an outgrowth that is being pulled.
 
-**4\. The health of the figure has been turned over.** For the square, health is holding four angles equidistantly. For the pentagon, health is NOT holding five, but striving to fold into a square (S→0). The rule of two angles \= honesty; the third angle brings in a dimension that contradicts the honesty of the tête-à-tête.
+**4\. The health of the figure has been turned over.** For the square, health is holding four angles equidistantly. For the pentagon, health is NOT holding five, but striving to fold into a square (S→0). The rule of two angles = honesty; the third angle brings in a dimension that contradicts the honesty of the tête-à-tête.
 
 ## Glossary of Terms
 
 ◇ *— term added in Volume 2\.*
 
-## Axes and Figures
+### Axes and Figures
 
 **λ (the reader axis)**  the vertical of read-off; the height from which the reader looks. In the square — a separate L axis, opposite δ.
 
@@ -525,7 +525,7 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **Triangle**  a figure with two angles (L, D) on a shared vertical λ; without a δ axis. Sees the range, not the transition point. The empathy frame is switched on. Transmissible.
 
-**Square**  L and D on different axes; the fourth angle \= the δ axis. Sees the transition point, looks through the read with the frame withdrawn. A closed dyad. Cannot be transmitted directly.
+**Square**  L and D on different axes; the fourth angle = the δ axis. Sees the transition point, looks through the read with the frame withdrawn. A closed dyad. Cannot be transmitted directly.
 
 **σ (the witness axis)**  the third pole, in whose presence the reading takes place. Has its own moving s-point. An involuntary participant, ontologically lower than δ.  ◇
 
@@ -533,13 +533,13 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **Metapentagon**  the apparatus turned upon the observer. Private — a pentagon on oneself; public — a field of squares with a shared L (the network).  ◇
 
-## Mechanics of Reading
+### Mechanics of Reading
 
 **Empathic frame**  a frame on the δ axis that keeps the reading in the positive plane, with the person. Withdrawn in the patho-setting, consciously returned outside it.
 
 **Transition point**  the passage of δ through zero, where the sign is reversed. Visible to the square, invisible to the triangle.
 
-**Law of the mirror**  the negative plane beyond the D axis \= the positive one in area, always. The equality is the nature of reflection.
+**Law of the mirror**  the negative plane beyond the D axis = the positive one in area, always. The equality is the nature of reflection.
 
 **Inviolability of δ**  the axis of the read is not levelled from within the reading: at the instant of the gaze — a lens, not an object. A shift only before the reading or by a second approach.
 
@@ -549,15 +549,15 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **Distance d↔s**  the measure of the splitting of the address: the difference between “what is said to the interlocutor” and “what is said to the court”.  ◇
 
-## Zero and Dichotomy
+### Zero and Dichotomy
 
 **Zero (roles)**  δ=0 — a read-off value (healthy); δ-(0) — a membrane around zero, a pathology of control; geometric 0 — the bottom of the transition; ◇ S2=0 — the folding of the figure into a square.
 
 **δ=(О)**  a membrane around the whole living-dead field, held by homeostasis; healthy. (О encloses the whole, not a point.)
 
-**Biological dichotomy**  the norm of free movement of δ between −1 and 1; zero is passed through. Holding the axis at a point \= work against movement \= pathology.
+**Biological dichotomy**  the norm of free movement of δ between −1 and 1; zero is passed through. Holding the axis at a point = work against movement = pathology.
 
-## Stop Codons
+### Stop Codons
 
 **The read’s**  D1\>0, D2=0 — the reading has drowned the read. Stops.
 
@@ -567,9 +567,9 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **Pentagonal stop**  the σ-mirror carries more than the δ-mirror: the read is not read — they are used before a witness. Regimes: affective (outburst) and sober (measured, graver).  ◇
 
-## Field and Inflation (Volume 2)
+### Field and Inflation (Volume 2)
 
-**Field of squares**  the network as a fan of squares with a shared L (post \= λ, comments \= δ). The meta-reader sees the configuration, not a single gap.  ◇
+**Field of squares**  the network as a fan of squares with a shared L (post = λ, comments = δ). The meta-reader sees the configuration, not a single gap.  ◇
 
 **Mobility of the sign**  in the field the observer can occupy any axis (σ, L2, a new λ over someone else’s D, a willing D). Nihil verum est, licet omnia. The vector, not the sign, decides.  ◇
 

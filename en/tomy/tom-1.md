@@ -59,7 +59,7 @@ But the anchor cannot carry the whole weight of the first beat, and here is why.
 
 This is the **moment of interest** — the point where the eye has turned precisely onto the **δ**-stream at the angle **λ**. It is what keeps **λ** an angle and not a grid. A grid is indifferent: it lies over all speech equally, because nothing called it. An angle is interested: it happened because something directed the eye precisely here and not there. Interest is the minimal form of where the reader's gaze is inclined; it is what distinguishes overlaying-as-angle from overlaying-blindly.
 
-But the moment of interest is easily turned into a hole in which anything at all can be hidden: to explain the angle by "interest" is the same as not explaining it. So let us name it more precisely. Interest is neither the reader's arbitrariness nor the gap's reading of itself, but **a meeting of both**. The other's **δ** radiates, the reader's inclination responds, and the angle happens at the point where these two have met. Not the other's **δ** alone — that would be naive objectivism, as if the gap read itself. Not the reader's inclination alone — that would be a grid under a new name, an angle pointing where one is pulled rather than where **δ** is. But a meeting: the **δ**\=(О) of the very opening of reading, with a visible membrane between "this called me" and "I directed myself here".
+But the moment of interest is easily turned into a hole in which anything at all can be hidden: to explain the angle by "interest" is the same as not explaining it. So let us name it more precisely. Interest is neither the reader's arbitrariness nor the gap's reading of itself, but **a meeting of both**. The other's **δ** radiates, the reader's inclination responds, and the angle happens at the point where these two have met. Not the other's **δ** alone — that would be naive objectivism, as if the gap read itself. Not the reader's inclination alone — that would be a grid under a new name, an angle pointing where one is pulled rather than where **δ** is. But a meeting: the **δ**=(О) of the very opening of reading, with a visible membrane between "this called me" and "I directed myself here".
 
 This is the same meeting of gazes from which **δ** is born in the music cycle: the gap arises not in one and not in the other but at the junction of two gazes, where prosody becomes the outward manifestation of the Self and the bond with the Other is held without self-erasure. The moment of interest is the name of that same meeting, carried over from music into a method of reading. And precisely because the angle was opened by a meeting rather than by the fullness of what was lived, it needs a second beat. Interest opened the angle honestly but without guarantee — the bracket will check whether the moment really demanded that angle.
 
@@ -81,11 +81,11 @@ Here **δ** changes its status, and this is the core of the new principle. Previ
 
 And when **δ** becomes a boundary rather than a source, value can be born on both sides of it. On the side of the dead — by the old path: extracted from pathology, reconstructed from the wound. This path remains valid; the necromantic root is not betrayed. But on the side of the living — by a new path: **emitted directly from the norm**, without an obligatory descent into darkness to fetch it. Light can be created directly, without first entering darkness to carry it out from there. Normopsycholinguistics has all along reconstructed the norm from pathology, because that was honest. Now it can create the norm directly — and this is not a betrayal of honesty but its next level.
 
-The safeguard is held in the image itself. A living-dead portrait remains a portrait — something painted from outside, looking at speech. The painter stands before a canvas of death-and-life and does not cross the boundary he paints. He is on the side of the living. To look at the dead, to make light out of it — and to remain, oneself, alive before it: this is the principle in its healthiest form. The **δ**\=(О) of the method itself — the living and the dead together, with a visible membrane between them, held by the homeostasis of two beats.
+The safeguard is held in the image itself. A living-dead portrait remains a portrait — something painted from outside, looking at speech. The painter stands before a canvas of death-and-life and does not cross the boundary he paints. He is on the side of the living. To look at the dead, to make light out of it — and to remain, oneself, alive before it: this is the principle in its healthiest form. The **δ**=(О) of the method itself — the living and the dead together, with a visible membrane between them, held by the homeostasis of two beats.
 
-Here the membrane itself is worth distinguishing, because **δ**\=(О) is not the only place where it appears, and not every membrane is healthy. The bracket in the corpus's notation is the membrane. **δ**\=0 is simply a read-off value: one glance, the free axis **δ** turned out to be at zero, it was read off, released as irrelevant, a zero was declared. Healthy. Zero here is a moment of coordinate, not a collapse. But **δ**\-(0) is already a graphic acknowledgement of a membrane around the zero: **δ** did not end up at zero, it is *held* at zero. The psyche burns energy on a membrane that prevents the axis from moving freely, locks it into (−0.0001…0.0001). This is a pathology of control — and it is biologically inexpedient, because in nature **δ** moves freely between the poles and only passes through 0 as a point of transition. What is pathological is not the value zero but the **containment**: work against one's own movement.
+Here the membrane itself is worth distinguishing, because **δ**=(О) is not the only place where it appears, and not every membrane is healthy. The bracket in the corpus's notation is the membrane. **δ**=0 is simply a read-off value: one glance, the free axis **δ** turned out to be at zero, it was read off, released as irrelevant, a zero was declared. Healthy. Zero here is a moment of coordinate, not a collapse. But **δ**\-(0) is already a graphic acknowledgement of a membrane around the zero: **δ** did not end up at zero, it is *held* at zero. The psyche burns energy on a membrane that prevents the axis from moving freely, locks it into (−0.0001…0.0001). This is a pathology of control — and it is biologically inexpedient, because in nature **δ** moves freely between the poles and only passes through 0 as a point of transition. What is pathological is not the value zero but the **containment**: work against one's own movement.
 
-Then both membranes — the sick **δ**\-(0) and the healthy **δ**\=(О) — differ not in the presence of a bracket but in what the bracket encircles. **δ**\-(0) encircles a single dead point and stifles the movement of a single axis. **δ**\=(О) encircles a whole living-dead field and holds the movement of two psyches in homeostasis. A membrane around a zero immobilises; a membrane around a whole holds movement. That is why the capital О is not a zero: it encircles a whole, not a point. And here the two images of **δ** that ran through the whole article converge. **δ** as a free axis is its nature, movement between poles. **δ** as the visible boundary of a portrait is that same axis, stopped for an instant by the λ-angle so as to become a line along which the painter guides the brush. A portrait always catches movement in a freeze-frame: the boundary is painted, yet alive, and the painter knows it will shift.
+Then both membranes — the sick **δ**\-(0) and the healthy **δ**=(О) — differ not in the presence of a bracket but in what the bracket encircles. **δ**\-(0) encircles a single dead point and stifles the movement of a single axis. **δ**=(О) encircles a whole living-dead field and holds the movement of two psyches in homeostasis. A membrane around a zero immobilises; a membrane around a whole holds movement. That is why the capital О is not a zero: it encircles a whole, not a point. And here the two images of **δ** that ran through the whole article converge. **δ** as a free axis is its nature, movement between poles. **δ** as the visible boundary of a portrait is that same axis, stopped for an instant by the λ-angle so as to become a line along which the painter guides the brush. A portrait always catches movement in a freeze-frame: the boundary is painted, yet alive, and the painter knows it will shift.
 
 ***A Caveat of Plane***
 
@@ -101,7 +101,7 @@ And the line of transmission itself has the structure of two angles. The first b
 
 This article is a snapshot of the principle before the geometry of the corpus unfolded. Everything laid down here has remained valid; later articles did not correct it but built its upper floors. For completeness — where each node of this article grew later.
 
-δ as the visible boundary between the living and the dead unfolded into a five-axis field: L−− \| L− \| L+ \| D+ \| L++, where the boundary became a moving δ-point that flows along a slanted vertical through all the axes. What is described here as a single boundary turned out to be a cross-section of a wider field.
+δ as the visible boundary between the living and the dead unfolded into a five-axis field: L−− | L− | L+ | D+ | L++, where the boundary became a moving δ-point that flows along a slanted vertical through all the axes. What is described here as a single boundary turned out to be a cross-section of a wider field.
 
 The two beats (the personal anchor and the double bracket) found a geometric continuation in two stop codons: the absolute one (D=0, the mood of the one being read has spoiled) and the real one (δ=0 at the end, a closed loop). The healthy null of completion, only named here, became the criterion of a completed reading.
 
@@ -157,7 +157,7 @@ And here is the price, which must be named directly, because it is the core of p
 
 Now to the point around which everything turns — zero. In the square, where L and **δ** are shifted vertically relative to one another, the lowest point of the projection is 0\. Not a random mark on a scale, but the **bottom**: the place through which the figure passes from plus to minus. Everything above zero is the positive plane; everything below is the negative; and zero itself is the transition point, the axis on which the sign flips. Geometrically, the square is needed precisely to make this bottom visible: the triangle, having no separate **δ**\-axis, passes by the transition point without noticing it; the square places the bottom at the centre of the picture.
 
-Here three zeros converge that until now ran through the corpus separately, and they are worth distinguishing once and for all, because it is the same zero seen by three apparatuses. **δ**\=0 is simply a read-off value: one glance, the free axis turned out to be at zero, it was read off, released as irrelevant, a zero was declared. Healthy. **δ**\-(0) is a pathology of control: a membrane around the zero, the psyche burns energy to hold the axis at zero, not to let it move. And the geometric zero — the bottom of the transition, the lowest point of the projection, through which the sign flips. These are not three different zeros but one point in three roles: a read-off value, a place of pathological containment, an axis of sign transition.
+Here three zeros converge that until now ran through the corpus separately, and they are worth distinguishing once and for all, because it is the same zero seen by three apparatuses. **δ**=0 is simply a read-off value: one glance, the free axis turned out to be at zero, it was read off, released as irrelevant, a zero was declared. Healthy. **δ**\-(0) is a pathology of control: a membrane around the zero, the psyche burns energy to hold the axis at zero, not to let it move. And the geometric zero — the bottom of the transition, the lowest point of the projection, through which the sign flips. These are not three different zeros but one point in three roles: a read-off value, a place of pathological containment, an axis of sign transition.
 
 And behind all three stands one principle — **biological dichotomy**. In nature **δ** moves freely between the poles, from −1 to 1; zero it only *passes through* as a point of transition, without stopping on it. The free movement of the axis between negative and positive is its norm, its health. Stopping at zero is unnatural not because zero is bad, but because holding a moving axis at any single point means working against its movement. That is why **δ**\-(0) is pathological: not the value zero is sick, but the **containment** — a membrane that costs energy and negates the dichotomy. The square, which sees the bottom and sees the movement of the axis through it, reads zero correctly: as a transition, not as a place to get stuck.
 
@@ -291,11 +291,11 @@ And this is why this article closes the corpus. Four articles become four angles
 
 ### §1. Five Axes and the Equal-Slope Principle
 
-The second article gave three axes: the reader's L+, the read one's D, L− as the reader's parallel behind zero. The full field of reading is wider. It is **five-axial**: L−− \| L− \| L+ \| D+ \| L++. The two outer axes are new. **L−−** is the double-negative, darkness-in-darkness: the parallel of that parallel, darkness read from inside darkness. **L++** is the double-positive, light-in-light: the direct emission of light, brought to the second order.
+The second article gave three axes: the reader's L+, the read one's D, L− as the reader's parallel behind zero. The full field of reading is wider. It is **five-axial**: L−− | L− | L+ | D+ | L++. The two outer axes are new. **L−−** is the double-negative, darkness-in-darkness: the parallel of that parallel, darkness read from inside darkness. **L++** is the double-positive, light-in-light: the direct emission of light, brought to the second order.
 
 These two outer axes are symmetrical by the law of the mirror — the difference lies only in vertical height. Here the **equal-slope principle** applies: L−− as the lowest points, L++ as the highest, equidistant from the centre, the same arm downward and upward. The mirror holds perfectly: the bottom and the summit are two ends of one equal-armed axis, not two different quantities.
 
-Yet there is one asymmetry, and it lies not in the mirror but in purpose. **The double-negative is reserved for self-reading**: darkness-in-darkness can be read only one's own, never another's. L−− is a meta-plane that the reader enters only within himself, from above, as a meta-reader. And here the **δ**\-frame comes in — the rigidity of the D axis. While the frame stands, the one being read is fixed by a rigid pole. To remove the **δ**\-frame in a positive reading (L\>0, D\>0) means to unfold simultaneously two parallel planes of the reader's own axes — L− \| L+ \| D+ \| L++ — and to gain a larger area for reading at the expense of one's *own* boundaries, not at the expense of the one being read. But this frame can be removed freely only within oneself. **On the Other, the δ-frame cannot be removed**: it is itself the ethical safeguard of the inviolability of D. A frame removed on another's axis is professional deformation in its pure form, the directing of one's own unfolded planes onto another's pole.
+Yet there is one asymmetry, and it lies not in the mirror but in purpose. **The double-negative is reserved for self-reading**: darkness-in-darkness can be read only one's own, never another's. L−− is a meta-plane that the reader enters only within himself, from above, as a meta-reader. And here the **δ**\-frame comes in — the rigidity of the D axis. While the frame stands, the one being read is fixed by a rigid pole. To remove the **δ**\-frame in a positive reading (L\>0, D\>0) means to unfold simultaneously two parallel planes of the reader's own axes — L− | L+ | D+ | L++ — and to gain a larger area for reading at the expense of one's *own* boundaries, not at the expense of the one being read. But this frame can be removed freely only within oneself. **On the Other, the δ-frame cannot be removed**: it is itself the ethical safeguard of the inviolability of D. A frame removed on another's axis is professional deformation in its pure form, the directing of one's own unfolded planes onto another's pole.
 
 ### §2. The δ-Stream along a Slanted Vertical
 
@@ -309,7 +309,7 @@ Reading stops in two different ways, and they must be distinguished, because one
 
 But there is a second stop too, subtler and more important. **The real stop codon is the δ-value equalling zero at the end**: the reading began, the **δ**-point made its movement across the planes and ended at zero. This is not a break but a **closed loop**: **δ** came out of zero, went around the axes and returned to zero by itself, having done its course. A healthy reading ends exactly like this — with a full loop back to zero.
 
-And this concluding zero is exactly the **δ**\=0 of the first article: a read-off value, noticed and released as irrelevant. It cannot be confused with **δ**\-(0) — the membrane that holds the axis at zero against movement. The real stop codon and the canonical healthy null are one phenomenon: reading is healthy when it closes into zero by itself, leaving behind the path it has travelled; it is sick when it either breaks off downward (D=0) or gets stuck at zero through containment (**δ**\-(0)), giving the loop no course.
+And this concluding zero is exactly the **δ**=0 of the first article: a read-off value, noticed and released as irrelevant. It cannot be confused with **δ**\-(0) — the membrane that holds the axis at zero against movement. The real stop codon and the canonical healthy null are one phenomenon: reading is healthy when it closes into zero by itself, leaving behind the path it has travelled; it is sick when it either breaks off downward (D=0) or gets stuck at zero through containment (**δ**\-(0)), giving the loop no course.
 
 ### §4. The Sum of a Reading Equals Zero
 
@@ -339,9 +339,8 @@ Kharkiv, 2026\.
 
 Andrew Amand
 
-## The Geometry of Reading:
+## The Geometry of Reading: Axes, Figures, Laws
 
-## Axes, Figures, Laws
 
 Dry reference — Normopsycholinguistics Circle
 
@@ -359,11 +358,11 @@ Dry reference — Normopsycholinguistics Circle
 
 **Triangle.**  2 angles (L, D) \+ axis λ. L and D on a shared vertical. No separate δ axis. Sees: range A–B (horizontal), depth of λ (vertical). Does not see: the transition point. Empathic frame switched on. Transmissible.
 
-**Square.**  4 angles. L and D on different axes; λ opposite δ. A and B are a consequence of the axes diverging. The fourth angle \= the δ axis. Three-dimensional. Sees the transition point, builds on the parallel (negative) plane. Empathic frame removed. Not directly transmissible.
+**Square.**  4 angles. L and D on different axes; λ opposite δ. A and B are a consequence of the axes diverging. The fourth angle = the δ axis. Three-dimensional. Sees the transition point, builds on the parallel (negative) plane. Empathic frame removed. Not directly transmissible.
 
 ### 3. The Law of the Mirror
 
-**Area.**  The negative plane (behind the D axis) \= the positive plane in area, always. The equality is the nature of reflection, not the result of levelling.
+**Area.**  The negative plane (behind the D axis) = the positive plane in area, always. The equality is the nature of reflection, not the result of levelling.
 
 **Sign of D.**  Neither creates nor destroys the mirror. Decides only whether it is identical (folds away) or unfolded into another register (carries something new).
 
@@ -385,9 +384,9 @@ Dry reference — Normopsycholinguistics Circle
 
 ### 6. Stop Codons
 
-**Of the one being read:  D1 \> 0,  D2 \= 0**
+**Of the one being read:  D1 \> 0,  D2 = 0**
 
-**Of the reader:  L1 \> 0,  L2 \= 0**
+**Of the reader:  L1 \> 0,  L2 = 0**
 
 **Rule.**  Any axis that has touched zero in the process stops the reading. Condition of entry: L1 \> 0\.
 
@@ -399,7 +398,7 @@ Dry reference — Normopsycholinguistics Circle
 
 **0 (geom.)**  the bottom of the transition, the lowest point of the projection.
 
-**Dichotomy.**  Norm \= free movement of δ between −1 and 1; zero is passed through. Containment at a point \= work against movement \= pathology.
+**Dichotomy.**  Norm = free movement of δ between −1 and 1; zero is passed through. Containment at a point = work against movement = pathology.
 
 ## Glossary of Terms
 
@@ -415,7 +414,7 @@ Dry reference — Normopsycholinguistics Circle
 
 **Transition point —** The passage of **δ** through zero, where the sign flips from plus to minus. Visible to the square, invisible to the triangle.
 
-**Zero (three roles) — δ**\=0 — a read-off value (healthy); **δ**\-(0) — a membrane around zero, a pathology of control (holding the axis against movement); geometric zero — the bottom of the transition, the lowest point of the projection. One point in three roles.
+**Zero (three roles) — δ**=0 — a read-off value (healthy); **δ**\-(0) — a membrane around zero, a pathology of control (holding the axis against movement); geometric zero — the bottom of the transition, the lowest point of the projection. One point in three roles.
 
 **Biological dichotomy —** The norm of the free movement of **δ** between −1 and 1; zero is only passed through as a point of transition. Holding the axis at any point is work against movement, and therefore pathology.
 

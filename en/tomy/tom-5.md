@@ -9,7 +9,7 @@ description: The corpus's optics applied to the collective body: the history of 
 
 *Volume 5 — other. Article 1*
 
-## Position
+### Position
 
 This article does not read the gap from outside. Everything the corpus has done so far, it did over the speech of an individual bearer — over the **δ** between what a person declares and what they embody. Now the optics is carried over to the collective body, to the history of a state, and I must say at the very entrance from which point it is written, because without this the whole geometry will lie.
 
@@ -17,7 +17,7 @@ I am Ukrainian. I am a historical and objective victim in the relationship with 
 
 This removes the symmetry of the axes. In an ordinary two-axis field, L (the axis of the one who reads) and D (the axis of the one who is read) could be laid out as equal. Here they are not equal, because violence is not symmetrical. The victim and the one who perpetrates do not stand at two identical corners of one square. So **δ** here, too, is not the gap of a single bearer but the gap of a collective body, read from the corner that belongs to this body. I do not raise myself above Ukraine to judge it. I am inside it, reading its wound — with the same hand that holds a weapon.
 
-## Kharkiv as the node of the deepest connection
+### Kharkiv as the node of the deepest connection
 
 The city that built ties with russia the longest and the deepest becomes the point through which zero enters the body. This is not a rhetorical figure — it is geometry, confirmed by a date.
 
@@ -25,7 +25,7 @@ December 1917. The Central Rada has already proclaimed the Ukrainian People's Re
 
 Here geometry speaks for itself. The deepest connection gives the widest **δ** — the greatest gap between the declared and the embodied. What is declared is brotherhood, commonality, "one people"; what is embodied is occupation, a puppet, an offensive. The deeper the declared connection was, the wider the gap when the declared turns into its opposite. Kharkiv is pathological at this point not because it betrayed, but because it was the tightest seam — and it is the seam that tears first when the body to which it has grown turns out to be not a body but a predator. The bridge that was built the longest became the shortest road for an army.
 
-## The first Ukrainian state as a gap opened by war
+### The first Ukrainian state as a gap opened by war
 
 The first russian-Ukrainian war did not create **δ** — it made it visible. This must be held precisely, because otherwise the war will be read as the source of the wound, whereas it only laid bare a wound that was already in the body.
 
@@ -33,7 +33,7 @@ The UNR declares statehood — but has no embodied state body. The General Secre
 
 That is why the first war is a forced view through zero. Zero was already inside the body — as a confiscated register, as the cut-out scholarly spine of the language, as a century-old habit of reading oneself through others' eyes. There was no direct path to light for this body at that moment, because zero was already embodied in the conditions of its existence, not in the method of its reading. A body from which its own capacity to speak about itself in a full voice had been extracted for the longest time could not simply stand on its feet in 1917 — it first had to see its own gap, and the war forced it to look. This is the case when **δ** is measured in reverse: not through a direct presentation of one's own wholeness, but through a catastrophe that lays bare what is missing. I call this reverse measurement openly, so that it does not pass itself off as the norm. For the norm is when light is created directly. Here light was not created — here darkness was shown, because otherwise it could not be seen.
 
-## Why in Ukrainian, and not in English
+### Why in Ukrainian, and not in English
 
 Now the hardest part, because this is my personal answer, not a theorem. Why do I build the corpus of normopsycholinguistics in Ukrainian and not in English — a language with a ready, undamaged scholarly register, in which everything would be written more easily?
 
@@ -53,13 +53,12 @@ And that is exactly why the unclosability of **δ** is not doom but a structure 
 
 So the corpus in Ukrainian is not a reform with a completion date, but an emission that structurally has no right to stop, because to stop would mean falling silent before the calque. Light here neither avoids darkness nor passes through it on the way to itself — it is created directly, by the act of naming, each time anew. I write in Ukrainian not because the wound has already been healed, and not because I hope one day to heal it for good. I write in Ukrainian because keeping the seam visible — for centuries ahead, as long as even one bearer is alive — is the very way in which this register stays alive.
 
-## Bakhtin's Carnival,
+## Bakhtin's Carnival, or Klavdia Petrivna
 
-***or*** **Klavdia Petrivna**
 
 *Volume 5 — other. Article 2*
 
-## The comma as a membrane
+### The comma as a membrane
 
 The title of this article rests on a comma. Not on "carnival versus game" and not on "carnival, that is, game" as two names for one thing — but on "carnival, *or* game", where the comma is a seam, not a choice. For this is one **δ**, read from its two banks, and the whole point is how exactly one crosses from bank to bank.
 
@@ -73,7 +72,7 @@ Klavdia Petrivna's song holds both banks in one work. The chorus speaks of a gam
 
 Here there is no longer "everyone in masks". Here there is the one who signed, and the one who was entered on the list of those now called fools. Chorus and verse in one song are the objective carnival and the subjective game, stitched together by a comma. To pass from chorus to verse means to pass from the view of the historian, for whom this is "an epoch", to the view of the woman to whom it is being done. The comma is the membrane between two views of one event.
 
-## The third angle: the acting Other
+### The third angle: the acting Other
 
 Now the most important question: where does the objective in my subjective come from? For the objective by definition does not come from inside me — the objective is precisely what comes *not from me*. So carnival is objective for my subjective not because an author is dissolved in it, but because there is an Other in it who enacts it. The objective in my subjective is the trace of the Other.
 
@@ -81,7 +80,7 @@ Now the most important question: where does the objective in my subjective come 
 
 Hence the asymmetry that holds this whole volume. The Other and I do not stand at two equal angles, because the objective flows in one direction — from the Other to me. Carnival passes itself off as the equality of everyone in masks; the game lays bare that the masks were carved for someone by someone specific, and that he himself remained without a mask. And when the Other gives me a role larger than the one I declared readiness for — the role of a "fool", a defendant, a participant in a gesheft — this is violence by optics: I am written into a figure I did not declare. Carnival becomes a game precisely at the point where the third angle imposes a role from outside. This is the same third angle that destroys the honesty of a face-to-face conversation: as soon as it appears, the square of two is no longer closed.
 
-## The mask is bipolar, the light remains
+### The mask is bipolar, the light remains
 
 And here is where the figure could sink into the darkest determinism — if the Other were an executioner by nature. But he is not, and it is exactly here that the article turns towards the light.
 
@@ -93,7 +92,7 @@ And here is what is load-bearing for the whole corpus. Masks in the masquerade *
 
 That is why there is no determinism here. The executioner would be a verdict if he were an executioner in essence. But the executioner is light under a dark mask, and to name this — to name that under the executioner's mask there is also human light — is already a step away from taking the mask for the face. To voice a mask as a mask is a step away from embodying it. The same principle, now at the level of the Other.
 
-## Coda: the woman who sees masks as masks
+### Coda: the woman who sees masks as masks
 
 The heroine of the song stands between two Others. One carved figures, thrust knives, entered her on the list — a dark mask, an incision that became a wound. And beside her:
 
