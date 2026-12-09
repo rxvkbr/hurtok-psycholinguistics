@@ -3,6 +3,7 @@ title: Психонейронна специфічність
 subtitle: Назва для одного випадку
 kicker: Стаття · Том 3, стаття 6
 lecture: psykhoneironna-spetsyfichnist
+video: 4ufLFWqDGgQ
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 

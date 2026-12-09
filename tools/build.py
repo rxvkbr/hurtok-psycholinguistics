@@ -61,6 +61,7 @@ PAGE = """<!DOCTYPE html>
   <div class="kicker">{kicker}</div>
   <h1>{title}</h1>
   {sub}
+  {video}
   {body}
   {sign}
 </article></main>
@@ -198,6 +199,17 @@ def related_links(meta, here):
     return '<div class="rel">' + "".join(links) + "</div>" if links else ""
 
 
+def video_block(vid):
+    if not vid:
+        return ""
+    return ('<div class="rec"><button data-id="' + vid + '" aria-label="Відтворити запис лекції" '
+            'style="background-image:url(https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg)"></button>'
+            '<p>Запис лекції · <a href="https://youtu.be/' + vid + '">YouTube ↗</a></p></div>'
+            '<script>document.querySelectorAll(".rec button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");'
+            'f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1";f.allow="autoplay; encrypted-media; fullscreen";'
+            'f.allowFullscreen=true;f.title="Запис лекції";b.replaceWith(f);});</script>')
+
+
 def render(folder, template):
     """Перетворює folder/*.md на сторінки folder/<назва>/index.html. Повертає список (slug, meta)."""
     done = []
@@ -223,6 +235,7 @@ def render(folder, template):
             toc=md.toc,
             related=related_links(meta, folder),
             demo=demo,
+            video=video_block(meta.get("video")),
             body=body,
             sign=f'<p class="sign">{e("sign")}</p>' if meta.get("sign") else "",
         )
