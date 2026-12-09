@@ -45,6 +45,10 @@ h2{font:800 14px var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:#0e1526}
 .btn.primary{border-color:var(--flu);color:var(--bg);background:var(--flu)}
 .btn:hover{border-color:var(--flu)}
+.btn.ghost{color:var(--mut);border-style:dashed}
+.card.next{border-style:dashed}
+.card.next .tag{color:var(--fun)}
+.cycle b{color:var(--ink);font-weight:600}
 .about{background:var(--sunk);border:1px solid var(--line);border-radius:18px;padding:22px 24px;color:#cfd7e3}
 .about p{margin:0 0 10px}.about p:last-child{margin:0}
 footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
@@ -55,33 +59,33 @@ footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(
   <header>
     <div class="snellen" aria-hidden="true"><span>Г</span><span>У Р</span><span>Т О К</span><span>Н О Р М А</span></div>
     <h1>Гурток нормопсихолінгвістики</h1>
-    <p class="lede">Відкрита база лекцій і статей подкасту. Кожна лекція тут <em>інтерактивна</em>: сцени з фігурами, навігація таблицею Снеллена і повний текст під кожною сценою.</p>
+    <p class="lede">Відкрита база лекцій і статей подкасту. Кожна лекція тут <em>інтерактивна</em>: сцени з фігурами, навігація таблицею Снеллена, а поруч стаття і скрипт.</p>
     <p class="meta">Андрій Аманд · Гурток задекларовано публічно 26.05.2026</p>
   </header>
 
   <h2>Цикл III</h2>
-  <p class="cycle">Третій цикл Гуртка відкрито лекцією про психонейронну специфічність. По спіралі вище, на наукові рівні.</p>
+  <p class="cycle">Третій цикл Гуртка відкрито записом про психонейронну специфічність. По спіралі вище, на наукові рівні. Кожна лекція має три частини: <b>сторінку</b>, яку видно на записі, <b>статтю</b>, тобто наукову роботу Гуртка, і <b>скрипт</b> для читання з планшета.</p>
   <div class="grid">
     <article class="card current">
-      <div class="tag">Нова · Том 3, стаття 6 · грудень 2026</div>
+      <div class="tag">Лекція 1 · Записано · Том 3, стаття 6 · грудень 2026</div>
       <h3>Психонейронна специфічність<small>Назва для одного випадку</small></h3>
       <p>Народження терміна, його наукові сусіди, порядок читання психо- і нейронного, різноманіття проти специфічності, норма, роль і насильство оптикою.</p>
       <div class="actions">
-        <a class="btn primary" href="lektsii/psykhoneironna-spetsyfichnist/">Відкрити лекцію</a>
-        <a class="btn" href="teksty/psykhoneironna-spetsyfichnist.docx" download>Текст статті (.docx)</a>
+        <a class="btn primary" href="lektsii/psykhoneironna-spetsyfichnist/">Сторінка лекції</a>
+        <a class="btn" href="statti/psykhoneironna-spetsyfichnist/">Стаття</a>
+        <a class="btn" href="skrypty/psykhoneironna-spetsyfichnist/">Скрипт для планшета</a>
+        <a class="btn ghost" href="teksty/psykhoneironna-spetsyfichnist.docx" download>.docx</a>
       </div>
     </article>
-  </div>
-
-  <h2>Попередні лекції</h2>
-  <div class="grid">
-    <article class="card">
-      <div class="tag">Грудень 2026</div>
+    <article class="card next">
+      <div class="tag">Лекція 2 · Наступна, ще не записана</div>
       <h3>Поріг і шов<small>Де мова відділяє, з'єднує і зшиває</small></h3>
       <p>Шибболет, власна мова двох, панпсихізм і проблема комбінації, каденція мовленнєвого потоку, детектор шва в реченні, наратив у межах тіла.</p>
       <div class="actions">
-        <a class="btn primary" href="lektsii/porig-i-shov/">Відкрити лекцію</a>
-        <a class="btn" href="teksty/porig-i-shov.docx" download>Текст лекції (.docx)</a>
+        <a class="btn primary" href="lektsii/porig-i-shov/">Сторінка лекції</a>
+        <a class="btn" href="statti/porig-i-shov/">Стаття</a>
+        <a class="btn" href="skrypty/porig-i-shov/">Скрипт для планшета</a>
+        <a class="btn ghost" href="teksty/porig-i-shov.docx" download>.docx</a>
       </div>
     </article>
   </div>
