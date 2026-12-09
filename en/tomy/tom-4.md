@@ -176,15 +176,3 @@ And here is where the practice of return is special. To attest that sight has re
 ### §7. The principle
 
 Dissociation as a state is healed neither by will nor by rest alone. The command "appropriate\!" does not bring the bracket back, because the collapse did not happen from weakness of will; and resource by itself does not stitch, because appropriation is an active gesture, not an automatic consequence of being replenished. It is healed by sequence: first affordability — stop holding the unaffordable; then appropriation — draw the bracket as a seam. And the first step out is naming itself: as long as the collapse is read as a breakdown of perception, there is no way out of it; named as **a bill for holding**, it becomes something that can be paid and stitched. Voicing a boundary is an act of holding it.
-
-## Two movements, one field
-
-Two voices — two directions of the same thing. MARINA returns strength **from within**: through the integration of the forbidden, through encircling the whole, δ=(О). Mitski holds the dream **from without**: through recalculation under pressure, "we'll manage somehow". One movement upward from one's own depth, the other through an external constraint. And they converge where they have to: neither drowns, because neither leads out of the field — both sing *in* it. What the field cannot do, a person can: order their own chaos into a cosmos, give their word back its weight — not on the scale of civilisation, where the equation yields zero, but on the scale of a single soul, where it is still solvable.
-
-This is what locks both volumes into one movement. The first volume spoke its way through to the telos: reading as the ordering of chaos into cosmos, where the reader gives form and the one being read saves themselves. The second volume descended into the field, where reading does not save — the equation is zero, resistance, the bottom. And had the volume ended with the descent, it would have refuted the first: ordering is impossible. The coda does not let that happen. It carries the telos of the first volume over from the scale of the field to the scale of the person: what a civilisation cannot do, a person singing from their own darkness still can. The cosmos is ordered chaos — and at the level of a single soul, ordering has remained possible even when the field cannot be ordered.
-
-I no longer show form. The eye is folded away. The ear remains — and two people who stand in the darkness and hear a third voice: not as a witness before whom one reads, not as someone used before the court, but as a song that both hear and that keeps them side by side. The metapentagon, turned into mercy: the third here does not divide, it holds together. I do not know the way out. But as long as such voices sound in the field, we are **not alone** in it — and this is not a way out, it is what stands in its place. I am beside you. You hear.
-
-Kharkiv, 2026\.
-
-Andrew Amand

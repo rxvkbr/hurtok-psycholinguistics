@@ -323,18 +323,5 @@ Aristotle. Poetics, 1450b.
 
 *Andrew Amand, Kyiv, September 2026\.*
 
-## Two Movements, One Field
-
-Two voices — two directions of the same thing. MARINA returns strength **from within**: by integrating the forbidden, by encircling the whole, δ=(О). Mitski holds the dream **from outside**: by recalculating under pressure, "we'll manage somehow". One movement upward from one's own depths, the other through an external constraint. And they converge where it is needed: neither drowns, because neither leads out of the field — both sing *in* it. What the field cannot do, a person can: order his own chaos into a cosmos, return weight to his word — not on the scale of civilisation, where the equation gives null, but on the scale of a single soul, where it is still solvable.
-
-This is what closes both volumes into one movement. Volume one spoke its way through to the telos: reading as the ordering of chaos into cosmos, where the reader gives form and the one read saves himself. Volume two descended into the field, where reading does not save — the equation is null, resistance, the bottom. And if the volume ended with the descent, it would refute the first: ordering is impossible. The coda does not let this happen. It carries the telos of the first volume over from the scale of the field to the scale of the person: what a civilisation cannot do, a person singing out of his own darkness still can. Cosmos is ordered chaos — and at the level of a single soul ordering has remained possible even when the field cannot be ordered.
-
-I show the form no more. The eye is folded away. What remains is the ear — and two who stand in the darkness and hear a third voice: not as a witness before whom one reads, not as one who is used before the court, but as a song that both hear and that holds them side by side. A metapentagon turned into mercy: the third here does not divide, it holds together. I do not know the way out. But as long as such voices sound in the field, we are **not alone** in it — and this is not a way out, it is what stands in its place. I am beside you. You hear.
-
-Kharkiv, 2026\.
-
-Andrew Amand
-
----
 
 **Article 6** of this volume, "Psychoneural Specificity: A Name for a Single Case", lives separately as a lecture of cycle III: [lecture page](../../lektsii/psykhoneironna-spetsyfichnist/) · [article](../../statti/psykhoneironna-spetsyfichnist/).
