@@ -1,6 +1,6 @@
 ---
 title: Volume V. Other
-subtitle: The History of Ukraine through the Lens of δ · Bakhtin's Carnival · Two Movements, One Field
+subtitle: The History of Ukraine through the Lens of δ · Bakhtin's Carnival
 kicker: Volume V · Other
 description: The corpus's optics applied to the collective body: the history of Ukraine from the zero point, masks and the field.
 ---
