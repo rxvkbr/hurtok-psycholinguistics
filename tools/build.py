@@ -10,6 +10,7 @@
 Запуск: python tools/build.py   (потрібен пакет markdown: pip install markdown)
 """
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -18,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["index.html", "404.html", "favicon.svg", "lektsii", "teksty", ".nojekyll"]
+COPY = ["index.html", "404.html", "favicon.svg", "assets", "lektsii", "teksty", ".nojekyll"]
 
 
 def front_matter(text):
@@ -34,51 +35,25 @@ def front_matter(text):
 
 
 PAGE = """<!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="{color}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Гурток нормопсихолінгвістики</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script src="../../assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
-<style>
-:root{{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--f-d:"Manrope",system-ui,sans-serif;--f-b:"PT Serif",Georgia,serif}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 var(--f-b)}}
-a{{color:var(--flu)}}
-:focus-visible{{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}}
-.app{{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}}
-aside{{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:var(--sunk);border-right:1px solid var(--line);font:600 14px/1.4 var(--f-d)}}
-aside .home{{color:var(--ink);text-decoration:none;font-weight:800;display:block;margin-bottom:18px}}
-aside .rel{{display:grid;gap:6px;margin:0 0 18px}}aside .rel a{{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}}aside .rel a:hover{{border-color:var(--flu)}}
-aside .toc ul{{list-style:none;margin:0;padding:0}}
-aside .toc ul ul{{padding-left:12px}}
-aside .toc a{{display:block;padding:6px 8px;border-radius:8px;color:var(--mut);text-decoration:none}}
-aside .toc a:hover{{background:#ffffff0d;color:var(--ink)}}
-main{{padding:48px clamp(18px,5vw,56px) 80px}}
-article{{max-width:68ch;margin:0 auto}}
-.kicker{{font:800 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:var(--fun)}}
-h1{{font:800 clamp(32px,5vw,52px)/1.06 var(--f-d);letter-spacing:-.02em;margin:8px 0 6px;text-wrap:balance}}
-.sub{{color:var(--mut);font-size:21px;margin:0 0 36px}}
-article h2{{font:800 26px/1.2 var(--f-d);margin:2.2em 0 .6em;scroll-margin-top:20px}}
-article h3{{font:700 21px/1.25 var(--f-d);margin:1.8em 0 .5em;scroll-margin-top:20px}}
-article p{{text-align:justify;hyphens:auto;margin:0 0 1em}}
-blockquote{{margin:1.4em 0;padding:4px 20px;border-left:3px solid var(--flu);color:#cfd7e3;background:var(--panel);border-radius:0 12px 12px 0}}
-hr{{border:0;border-top:1px solid var(--line);margin:2.4em 0}}
-code{{font-size:.85em;background:var(--panel);padding:1px 6px;border-radius:5px}}
-table{{border-collapse:collapse;width:100%;font-size:.9em}}
-td,th{{border:1px solid var(--line);padding:6px 10px;text-align:left}}
-.sign{{margin-top:48px;color:var(--mut);font-style:italic;text-align:right}}
-@media (max-width:820px){{.app{{grid-template-columns:1fr}}aside{{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/read.css">
 </head>
 <body>
+<div class="bar" id="bar"></div>
 <div class="app">
 <aside>
-  <a class="home" href="../../">← Гурток нормопсихолінгвістики</a>
+  <div class="top"><a class="home" href="../../">← Гурток</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
   {related}
   {toc}
 </aside>
@@ -90,6 +65,9 @@ td,th{{border:1px solid var(--line);padding:6px 10px;text-align:left}}
   {sign}
 </article></main>
 </div>
+<script>
+addEventListener("scroll",()=>{{const h=document.documentElement;document.getElementById("bar").style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+"%";}},{{passive:true}});
+</script>
 </body>
 </html>
 """
@@ -143,6 +121,7 @@ p{{margin:0 0 1em}}
 <script>
 const root=document.documentElement,K="hurtok-script";
 const st=JSON.parse(localStorage.getItem(K)||"{{}}");
+if(st.light===undefined)st.light=(localStorage.getItem("hurtok-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))==="light";
 const apply=()=>{{root.style.setProperty("--fs",(st.fs||26)+"px");root.classList.toggle("light",!!st.light);localStorage.setItem(K,JSON.stringify(st));}};
 apply();
 document.getElementById("minus").onclick=()=>{{st.fs=Math.max(18,(st.fs||26)-2);apply();}};
@@ -163,12 +142,31 @@ if("wakeLock" in navigator){{keep();document.addEventListener("visibilitychange"
 </html>
 """
 
-CARD = """    <article class="card">
+CARD = """    <article class="card c-{color}">
       <div class="tag">{kicker}</div>
       <h3>{title}{sub}</h3>
       {desc}
       <div class="actions"><a class="btn primary" href="{folder}/{slug}/">Читати</a></div>
     </article>"""
+
+
+PALETTE = ["lime", "cobalt", "orange", "violet", "teal", "amber", "rose"]
+DEFAULT_COLOR = {"statti": "lime", "deklaratsii": "rose"}
+
+
+def pick_color(folder, slug, meta, index):
+    if meta.get("color") in PALETTE:
+        return meta["color"]
+    if folder in DEFAULT_COLOR:
+        return DEFAULT_COLOR[folder]
+    return PALETTE[index % len(PALETTE)]
+
+
+def decorate(body):
+    """Номер § у заголовках окремим кольором; δ підсвічено в тексті (не в тегах)."""
+    body = re.sub(r'(<h3[^>]*>)(§\s*[\d.]+\.?|\d+\.)', r'\1<span class="n">\2</span>', body)
+    parts = re.split(r'(<[^>]+>)', body)
+    return "".join(p if p.startswith("<") else p.replace("δ", '<span class="d">δ</span>') for p in parts)
 
 
 def related_links(meta, here):
@@ -185,20 +183,22 @@ def related_links(meta, here):
 def render(folder, template):
     """Перетворює folder/*.md на сторінки folder/<назва>/index.html. Повертає список (slug, meta)."""
     done = []
-    for f in sorted((ROOT / folder).glob("*.md")):
-        if f.name.lower() == "readme.md":
-            continue
+    files = [f for f in sorted((ROOT / folder).glob("*.md")) if f.name.lower() != "readme.md"]
+    for i, f in enumerate(files):
         meta, text = front_matter(f.read_text(encoding="utf-8"))
         slug = f.stem
         md = markdown.Markdown(extensions=["toc", "tables", "smarty"],
                                extension_configs={"toc": {"toc_depth": "2-3"}})
-        body = md.convert(text)
+        body = decorate(md.convert(text))
         e = lambda k: html.escape(meta.get(k, ""))
+        color = pick_color(folder, slug, meta, i)
+        meta["_color"] = color
         lec = meta.get("lecture")
         demo = (f'<a href="../../lektsii/{lec}/" target="_blank" rel="noopener">Сторінка ↗</a>'
                 if lec and (ROOT / "lektsii" / lec).is_dir() else "")
         page = template.format(
             title=e("title") or slug,
+            color="c-" + color,
             desc=e("description"),
             kicker=e("kicker"),
             sub=f'<p class="sub">{e("subtitle")}</p>' if meta.get("subtitle") else "",
@@ -220,11 +220,107 @@ def build_cards(folder):
     for slug, meta in render(folder, PAGE):
         e = lambda k: html.escape(meta.get(k, ""))
         cards.append(CARD.format(
-            kicker=e("kicker"), title=e("title") or slug, slug=slug, folder=folder,
+            kicker=e("kicker"), title=e("title") or slug, slug=slug, folder=folder, color=meta.get("_color", "lime"),
             sub=f'<small>{e("subtitle")}</small>' if meta.get("subtitle") else "",
             desc=f'<p>{e("description")}</p>' if meta.get("description") else "",
         ))
     return cards
+
+
+LIST = """<!DOCTYPE html>
+<html lang="uk" class="{color}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Гурток нормопсихолінгвістики</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Commissioner:wght@400;500;600&display=swap">
+<style>
+*{{box-sizing:border-box}}
+body{{margin:0;transition:background .2s,color .2s;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Commissioner",system-ui,sans-serif}}
+a{{color:var(--acc)}}
+.wrap{{max-width:1100px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 64px}}
+.home{{color:var(--ink);text-decoration:none;font:700 15px "Manrope",sans-serif}}
+h1{{font:800 clamp(30px,5vw,50px)/1.05 "Manrope",sans-serif;margin:18px 0 10px;letter-spacing:-.02em}}
+.lede{{color:var(--soft);max-width:64ch;margin:0}}
+h2{{font:800 14px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 6px}}
+.note{{color:var(--mut);margin:0 0 16px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}}
+.v{{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;overflow:hidden;display:grid}}
+.v button{{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:16/9;background:#000 center/cover}}
+.v button::after{{content:"▶";position:absolute;inset:auto auto 10px 10px;width:42px;height:42px;border-radius:50%;background:#0a0e17cc;color:#fff;display:grid;place-items:center;font-size:16px}}
+.v button:focus-visible{{outline:2px solid var(--acc);outline-offset:-2px}}
+.v iframe{{width:100%;aspect-ratio:16/9;border:0;display:block}}
+.v p{{margin:0;padding:10px 14px 14px;font-size:15px;line-height:1.4}}
+.list{{display:grid;gap:10px;padding:0;margin:0;list-style:none}}
+.list li{{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}}
+.list .t{{font-weight:600;flex:1 1 320px}}
+.list .a{{display:flex;gap:10px;font-size:14.5px}}
+h2:nth-of-type(even){{color:var(--acc2)}}
+.top{{display:flex;justify-content:space-between;align-items:center;gap:8px}}
+.cta{{color:var(--on-acc)!important;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none;margin-top:16px}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="home" href="../">← Гурток нормопсихолінгвістики</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
+<h1>{title}</h1>
+<p class="lede">{lede}</p>
+{body}
+</div>
+<script>
+document.querySelectorAll(".v button[data-id]").forEach(b=>b.addEventListener("click",()=>{{
+  const f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1";
+  f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");
+  b.replaceWith(f);
+}}));
+</script>
+</body></html>
+"""
+
+
+def tile(vid, title):
+    t = html.escape(title)
+    return (f'<div class="v"><button data-id="{vid}" aria-label="Відтворити: {t}" '
+            f'style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"></button><p>{t}</p></div>')
+
+
+def build_video():
+    d = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8"))
+    body = ""
+    for g in d["groups"]:
+        body += f'<h2>{html.escape(g["title"])}</h2><p class="note">{html.escape(g.get("note",""))}</p><div class="grid">'
+        body += "".join(tile(v, t) for v, t in g["videos"]) + "</div>"
+    body += f'<p><a class="cta" href="{d["channel"]}">Увесь канал на YouTube</a></p>'
+    out = OUT / "video" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LIST.format(title="Відеоархів", color="c-orange",
+        lede="Записи лекцій Гуртка з YouTube. Відео вантажиться лише після натискання.", body=body), encoding="utf-8")
+    return sum(len(g["videos"]) for g in d["groups"])
+
+
+def build_cycle1():
+    d = json.loads((ROOT / "data" / "tsykl-1.json").read_text(encoding="utf-8"))
+    def rows(items):
+        r = '<ul class="list">'
+        for t, path, vid in items:
+            links = f'<a href="{d["base"]}{path}">Текст</a>'
+            if vid:
+                links += f' <a href="https://www.youtube.com/watch?v={vid}">Відео</a>'
+            r += f'<li><span class="t">{html.escape(t)}</span><span class="a">{links}</span></li>'
+        return r + "</ul>"
+    body = ('<p><a class="cta" href="' + d["site"] + '">Відкрити перший сайт</a></p>'
+            '<h2>Українською</h2>' + rows(d["ua"]) + '<h2>English</h2>' + rows(d["en"]))
+    out = OUT / "tsykl-1" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LIST.format(title="Цикл I · літо 2025", color="c-violet",
+        lede="«Психолінгвістика 101»: перший цикл, з якого виріс Гурток. Тексти лежать на моєму першому сайті, а записи на YouTube.",
+        body=body), encoding="utf-8")
+    return len(d["ua"]) + len(d["en"])
 
 
 def main():
@@ -239,6 +335,8 @@ def main():
             shutil.copy2(src, OUT / name)
     statti = render("statti", PAGE)
     skrypty = render("skrypty", SCRIPT)
+    nvid = build_video()
+    ncyc = build_cycle1()
     cards = build_cards("tomy")
     dekl = build_cards("deklaratsii")
     index = OUT / "index.html"
@@ -247,7 +345,7 @@ def main():
     page = page.replace("<!--TOMY-->", "\n".join(cards) or empty)
     page = page.replace("<!--DEKL-->", "\n".join(dekl) or empty)
     index.write_text(page, encoding="utf-8")
-    print(f"Готово: {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів, {len(dekl)} декларацій → {OUT}")
+    print(f"Готово: {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів, {len(dekl)} декларацій, {nvid} відео, {ncyc} статей циклу I → {OUT}")
 
 
 if __name__ == "__main__":
