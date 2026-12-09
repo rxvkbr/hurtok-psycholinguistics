@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поріг і шов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE occasion, hushed: a recorded lecture, clinical calm
+   IDEA an ophthalmology exam room: slit-lamp darkness, Snellen chart as the table of contents, the eye as the threshold
+   PICTURE one large canvas figure per section, drawn like an exam plate: eye, rings, waveforms, seam
+   COLOUR slit-lamp night #0a0e17, ink #e9eef5, fluorescein #c8f03c as accent, fundus orange #f0703f as support, cobalt #4b7bff for the second angle
+   TYPE Manrope 800 display (optotype-like), Commissioner text
+   LAYOUT Snellen rail left, scene right (figure over text); phone: chart becomes a row, figure then text */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Гурток нормопсихолінгвістики</a><small>Лекція: поріг і шов</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Стрілки <kbd>←</kbd> <kbd>→</kbd> гортають сцени, <kbd>T</kbd> відкриває текст лекції.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Три розмови одного місяця</h1></div>
+    <div class="nav"><button id="prev" aria-label="Попередня сцена">←</button><button id="next" aria-label="Наступна сцена">Далі →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Фігура сцени"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Текст лекції для цієї сцени</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0": ["За останній місяць у мене було три розмови, які на перший погляд між собою не пов'язані. Перша була жартівлива: як нідерландці говорять так, щоб їх не розуміли німці. Друга була метафізична: що таке панпсихізм, тобто думка, ніби свідомість є властивістю всієї матерії. Третя була цілком практична: як збудувати дисертацію, яка з'єднає фізіологію і психологію.", "Коли я поклав ці три розмови поруч, з'ясувалося, що всі вони про одне. Кожна з них питає, де проходить поріг. У першій розмові це поріг між своїм і чужим. У другій поріг між матерією і суб'єктом. У третій поріг між тілом і психікою. І в усіх трьох на цьому порозі стоїть мова.", "Тому сьогоднішня лекція має одне питання: що робить мова на порозі? Я покажу три її дії. Мова може відділяти, вона може з'єднувати, і вона може зшивати. Перші дві дії ми знаємо з життя. Третя, на мою думку, і є тим, що варто називати нормою.", "Нагадаю одне слово з апарату Гуртка, бо воно знадобиться всюди. Прогалина, або δ, це відстань між тим, що людина про себе декларує, і тим, що вона насправді втілює. Прогалина не є діагнозом і не є соромом. Вона є в кожного, бо жодна людина не дорівнює власним словам до кінця. Питання завжди в тому, як ця прогалина поводиться."], "1": ["Почну з нідерландців. Близько шостого чи восьмого століття верхньонімецькі говірки пережили так званий другий германський зсув приголосних. Нижньофранкські говірки, з яких виросла нідерландська, цей зсув оминули. Тому німець, слухаючи нідерландця, чує ніби свою мову, але змінену: maken замість machen, water замість Wasser, tijd замість Zeit. Знайоме настільки, щоб зачепитися, і чуже настільки, щоб не зрозуміти.", "Для нашого апарату це цікавий стан. Слухач має прогалину між тим, що він чує як своє, і тим, що він справді розуміє. Він декларує собі «я це знаю», а розуміння не настає. Чужа мова, яка зовсім чужа, такої прогалини не дає: ти просто знаєш, що не розумієш. Найбільша прогалина виникає саме на майже-знайомому.", "Друга історія відома як шибболет. Слово походить з Книги Суддів: гілеадитяни на переправі через Йордан просили кожного сказати «шибболет», а ефраїмляни вимовляли «сибболет» і так видавали себе. За поширеною легендою, під час Другої світової нідерландці так само перевіряли підозрюваних німців назвою містечка Scheveningen. Нідерландське горлове «х» німецьке горло не відтворює.", "Нам, українцям, цей механізм не треба пояснювати. У 2022 році нашим шибболетом стала «паляниця».", "Що тут відбувається з погляду апарату? Людина може задекларувати що завгодно: «я свій», «я звідси». Але артикуляція видає те, що декларація приховує. Горло стає місцем, де прогалина між задекларованим і втіленим стає чутною. Шибболет вимірює прогалину через тіло. Варто помітити, що це майже завжди найглибші, горлові звуки. У четвертому томі корпусу я писав, що «га» найглибше не за місцем в абетці, а за артикуляцією. Шибболет працює саме там, де звук найменш підвладний волі.", "Тепер запобіжник, і він тут один. У Книзі Суддів за неправильну вимову вбивали. Шибболет є мембраною, яка відділяє, і в історії вона часто ставала знаряддям насильства. На війні це інструмент безпеки, і він виправданий, бо перевіряє ситуацію, а не людину. Але коли ту саму логіку переносять у мирне життя і читають за вимовою вже цілу людину, її цінність, її право бути тут, це насильство оптикою. Вимова показує, звідки прийшло горло, а не хто ця людина.", "Отже, перша дія мови на порозі: мова відділяє. Вона будує мембрану народу, успадковану, не обрану ніким окремо, і ця мембрана закривається назовні."], "2": ["А тепер протилежний рух. Двоє людей, для яких англійська не рідна, починають говорити між собою англійською, і з часом вона перестає бути англійською. З'являються свої слова, переінакшені вирази, прізвиська, які ніхто інший не зрозуміє. Їх уже не розшифрує ні британець, ні німець, ні нідерландець.", "Психолінгвістика давно це описала. Ще 1981 року Гоппер, Кнапп і Скотт назвали це особистими ідіомами пар. Пара виробляє приватні слова, якими позначає своє спільне: ніжність, конфлікт, побут, жарти. У двох людей, для яких мова не рідна, простір для цього ще ширший. Ніхто з них не тримається за «правильно», бо «правильно» не належить жодному з них. Тож мова ліпиться під двох.", "Механізм той самий, що й у шибболеті: мова будує межу, і третій лишається за нею. Але напрямок протилежний. Шибболет успадковано, а власну мову створено. Шибболет перевіряє, хто чужий. Власна мова двох нікого не перевіряє, вона позначає простір, у якому обидва є суб'єктами. Мембрана тут не закривається назовні, а відкривається всередину.", "У геометрії корпусу це ромб, фігура любові, де кожен водночас є і віссю, і полюсом. Власна мова двох не належить жодному з них окремо. Її не можна забрати і піти з нею, бо поза парою вона нічого не означає. Вона існує лише між.", "Тут другий кут, і я хочу його проговорити, щоб ми не обманули апарат. Дослідження особистих ідіом показують, що найбільше їх у пари на етапі зближення, а з роками їх стає менше. Тому кількість приватних слів не міряє глибину зв'язку. Вона показує активну фазу будування спільного, а не його міцність. Якщо ми почнемо рахувати ідіоми пари і робити з цього висновок про любов, ми знайдемо ромб лише тому, що шукали ромб. Читати власну мову двох можна як знак того, що двоє будують, а не як доказ того, що вже збудовано.", "Друга дія мови на порозі: мова з'єднує. Двоє створюють мембрану, якої до них не було, і всередині неї з'являється «ми», яке не стирає двох «я»."], "3": ["Обидві попередні історії мовчки припускали одне: що є суб'єкт, який говорить. Друга розмова цього місяця поставила під питання саме це.", "Панпсихізм стверджує, що свідомість, або принаймні якийсь зародок досвіду, є фундаментальною властивістю матерії, а не чимось, що з неї виникає. Сучасні версії розвивають Галлен Стросон, Філіп Гофф, Девід Чалмерс. Найсильніша з них зветься расселівським монізмом. Фізика описує лише структуру і поведінку речей: як вони рухаються, як взаємодіють. Що ці речі є зсередини, фізика не каже. І расселівський моніст відповідає: зсередини це і є досвід.", "У цьому ході є справжній паралелізм з апаратом Гуртка. Наш принцип «δ первинна» каже, що фізіологічні дані, наприклад варіабельність серцевого ритму, є проявом прогалини, а не свідченням про неї. Дані не можуть свідчити про δ, бо δ і є оптикою, всередині якої дані стають читабельними. Расселівський моніст робить те саме з фізикою: вона дає структуру, а не природу. Це не метафора, це однаковий логічний хід.", "Але тут прогалина між нами й панпсихізмом теж є. δ це відстань між задекларованим і втіленим. Щоб мати прогалину, треба мати змогу декларувати. А електрон не декларує. Отже, на рівні прогалини наш апарат реляційний і мовний. Суб'єкт у ньому починається там, де з'являється декларація.", "Звідси розвилка, і я свідомо лишаю її відкритою, бо вона ще не вирішена. Перший шлях: панпсихізм у расселівській версії є метафізичним тлом корпусу. Тоді принцип «людина завжди суб'єкт» поширюється на все сутнє, і насильство оптикою стає ширшою категорією, ніж ми думали. Другий шлях: корпус антипанпсихістський. Суб'єкт народжується разом зі здатністю декларувати, і мова тоді не є дверима до вже наявної свідомості, а є самим порогом суб'єктності. Мій кут схиляється до другого шляху з однієї причини. Якщо суб'єктом є все, то слова «людина завжди суб'єкт, а не об'єкт» перестають щось розрізняти. Але це один кут, а один кут гіпотезу не перевіряє. Нотуємо.", "Є й місце, де корпус дає власну, оригінальну відповідь. Головна проблема панпсихізму зветься проблемою комбінації: якщо досвід мають найменші частинки, як із мільярдів маленьких суб'єктів складається один великий, тобто ти? Чалмерс і його колеги шукають механізм злиття. Корпус Гуртка відповідає інакше: суб'єкти не складаються, вони утворюють геометрію. Цілісність двох психік, яку ми позначаємо δ=(О), тримається на гомеостазі двох, і мембрану між ними видно. Здоровий пентагон прагне повернутися до тет-а-тет, а не злитися в надсуб'єкта.", "І тут ми повертаємося до власної мови двох. Вона і є живою ілюстрацією цієї відповіді. Двоє створюють спільне, яке не належить жодному з них окремо, і при цьому не зливаються в одного. Проблема комбінації для пари розв'язується не злиттям, а мовою, яка живе між.", "Одна пересторога, і вона стосується науки. Панпсихізм нефальсифіковний. Його місце в корпусі як метафізичний горизонт, а не в дисертації як аргумент. Рецензент прочитає його як спробу протягнути δ через метафізику, і матиме рацію."], "4": ["Третя розмова була про дисертацію, і вона повертає нас із метафізики на землю.", "Психологія і психіатрія часто описують одну людину, але на різних рівнях. Психологія працює з нормою і механізмами. Психіатрія працює з патологією через діагноз, перебіг, лікування. Фізіологію вимірюють окремо, приладами. Мосту між цими рівнями шукали давно: біопсихосоціальна модель Енгеля, дослідницькі критерії RDoC, обчислювальна психіатрія. Але бракує вимірюваного каналу, через який рівні зшиваються.", "Моя гіпотеза в тому, що цим каналом є мова. Мова народжується в тілі: дихання, гортань, пауза, темп. І водночас вона несе психіку: оцінку, декларацію, історію про себе. Мова стоїть на порозі між тілом і психікою так само, як шибболет стоїть на порозі між своїм і чужим.", "Як її читати? Я пропоную розглядати мовлення як послідовність мовленнєвих потоків. Кожен потік схожий на мелодію: має початок, розвиток і кінець. А в мелодії найважливіше часто відбувається в каденції, тобто в тому, як вона закінчується. Таких закінчень я бачу три.", "Розв'язана каденція: потік закінчується втриманим значенням, і знак лишається. Це δ=О, завершене втримання. Перервана каденція: замість очікуваного розв'язання приходить підставлене значення. «Було жахливо, але нічого, нормально». Негативне погашено протилежним, і це δ-(0), захищений нуль, який тримається ціною зусилля. І затухання: потік не закінчується, а розсіюється. Думка обривається, людина перескакує, «ну от, якось так». Знаки проходять крізь людину і не втримуються. Це δ-0.", "Межу між потоками машина може знайти просто: пауза довша за одну секунду. А от чи зберігається думка після паузи, вирішує вже зміст. Якщо думка повернулася, два фрагменти зшиваються в один потік. Якщо не повернулася, розрив сам стає даними, бо неповернута думка і є кандидатом на затухання.", "Тут два запобіжники, і обидва про те, щоб не обманути самих себе. Перший. Машина, яка ріже записи на потоки, не повинна знати нашого апарату. Якщо ми попросимо модель шукати δ, вона знайде δ, бо її попросили. Це і є самопідтверджувальна петля, яку корпус забороняє. Машина ріже нейтрально, а читають люди за посібником. Другий. Ця схема фальсифікує не прогалину, а наш спосіб її кодувати. Якщо кореляції з фізіологією не буде, падає посібник, а не δ.", "І третій урок, який я взяв з чужої роботи. У 2015 році група Беді показала, що автоматичний аналіз мовлення передбачив психоз з точністю сто відсотків. Але позитивних випадків у вибірці було п'ять із тридцяти чотирьох. Коли ту саму схему перевірили на більшій когорті, точність стала близько вісімдесяти відсотків. Це все ще сильний результат, але вже чесний. Блискучому пілоту не можна вірити, доки його не перевірили на інших людях."], "5": ["Тепер найважливіше, бо саме тут три дії мови сходяться.", "Як відрізнити людину, яка справді пережила темне і вийшла з нього цілою, від людини, яка просто перефарбувала темне в світле? Зовні обидві звучать як позитивний герой власної історії. Обидві кажуть «усе добре». Але одна втримала, а інша захищається.", "Відповідь дає граматика, і майже даром. У захищеному нулі негативна подія веде до допустової сполуки: «але», «зате», «нічого». І далі нуль. Негативне стерто і сліду не лишило. У завершеному втриманні негативна подія веде до причинової сполуки: «тому», «через це», «відтоді». І далі змінене теперішнє «я». Негативне не зникло, воно перетворилося і стало частиною нової картини себе, а з цієї картини виросла нова поведінка.", "Отже, розрізняє не те, чи є в історії темна нота, а те, куди вона веде: у нуль чи в нову картину себе. «Було важко, але нічого» і «було важко, і відтоді я інакше ставлюся до людей» це два різні стани, хоча обидва звучать спокійно.", "Це і є шов. У корпусі я називаю це принципом кінцуґі: спершу шов формується, тобто темне переходить у нову форму, і лише потім його прикрашають золотом. Шов видно в мові як причиновий зв'язок. Людина, яка зшила, може показати, де саме.", "Українська мова тут дає більше, ніж будь-яка інша, з якою я працював. Дієслівний вид, доконаний чи недоконаний, є граматичним корелятом завершення. Безособові форми на «-но» і «-то», як «було зроблено», граматично прибирають дієвця, і це кандидат на маркер затухання. В англійській такого чистого сигналу немає. Дослідники мовлення при психозі самі називають неангломовні корпуси наступним кроком поля. Українська мова для науки не просто придатна. На цьому порозі вона чутливіша за інші."], "6": ["Я часто кажу людям, що проживання життя працює за тим наративом, який ми розповідаємо собі. І тут мушу дати слово другому куту, бо в цій фразі є слово, яке не витримує власного апарату. Це слово «виключно».", "Якщо життя визначає виключно наратив, то тіло стає лише тінню історії, і мосту між фізіологією і психікою немає чого з'єднувати. А ще ця версія суперечить тезі, з якої Гурток виходить, говорячи про дорослішання: зрілість є скоренням власній природі й обставинам реальності. Природа і реальність не є наративом.", "Тому робоча версія така. Наратив є каналом, через який психіка керує поведінкою, але в межах, які задають тіло й реальність. Ця версія для розмов з людьми навіть сильніша. Вона не обіцяє, що досить переписати історію. Вона пояснює, чому переписування працює і де воно впирається в межу. Питання, чи наратив визначає все, лишається відкритим. Нотуємо."], "7": ["Підсумую. Мова на порозі робить три речі.", "Вона відділяє. Шибболет будує мембрану народу, і ця мембрана перевіряє тіло, щоб викрити декларацію. Вона потрібна, коли йдеться про безпеку, і стає насильством, коли нею читають цінність людини.", "Вона з'єднує. Двоє створюють власну мову, якої не було до них і яка не належить жодному окремо. Мембрана відкривається всередину, і з'являється «ми», яке не стирає двох «я». Так корпус відповідає на проблему комбінації: суб'єкти не зливаються, вони утворюють геометрію.", "І вона зшиває. Між тілом і психікою, між темним, що сталося, і світлом, яке з нього виросло, мова лишає шов, і цей шов можна почути: у паузі, у каденції, у слові «тому» на місці слова «але».", "Норма в такому прочитанні не є відсутністю прогалини і не є мовою без темних нот. Норма є мовою, у якій видно шов. Бачити прогалину чесно і тим самим поглядом тягнутися до світла.", "Що лишаю відкритим.", "Чи є панпсихізм метафізичним тлом корпусу, чи корпус антипанпсихістський і суб'єкт народжується разом із декларацією. Де межа згладжування, після якої шов зникає і завершене втримання стає невідрізним від захищеного нуля. Чи визначає наратив життя повністю, чи лише в межах тіла й реальності. Ці питання нотуємо і не закриваємо."], "sign": "Андрій Аманд, Київ, грудень 2026"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[
+{o:"Е",t:"Три розмови одного місяця",cap:"Три пороги, на яких стоїть мова. Наведіть на кільце або торкніться його.",
+ side:[["Питання лекції","Що робить мова на порозі? Вона відділяє, з'єднує і зшиває. Третя дія і є нормою."],["Прогалина, δ","Відстань між тим, що людина про себе декларує, і тим, що вона втілює. Не діагноз і не сором: вона є в кожного."]]},
+{o:"Ш",t:"Шибболет: мова, що відділяє",cap:"Торкніться слова: нідерландська проти німецької. Знайоме, щоб зачепитися, чуже, щоб не зрозуміти.",
+ side:[["Тіло видає декларацію","«Я свій» можна сказати будь-ким. Горло скаже правду. Шибболет вимірює прогалину через артикуляцію, і майже завжди найглибшими звуками."],["Запобіжник","Шибболет перевіряє ситуацію, а не людину. Вимова показує, звідки прийшло горло, а не хто ця людина. Читати за нею цінність людини означає насильство оптикою.","warn"]]},
+{o:"РМ",t:"Власна мова двох: мова, що з'єднує",cap:"Два кола, дві мови. Посуньте повзунок: між ними росте спільне, якого не має жоден окремо.",
+ side:[["Мембрана всередину","Механізм той самий, що в шибболеті, напрямок протилежний. Шибболет успадковано, власну мову створено. Він перевіряє чужого, вона позначає простір, де обидва суб'єкти."],["Другий кут","Особистих ідіом найбільше на етапі зближення, потім їх меншає. Їхня кількість показує активне будування, а не глибину зв'язку. Рахувати ідіоми, щоб знайти ромб, означає обманути апарат.","second"]]},
+{o:"ПКД",t:"Панпсихізм: де починається той, хто говорить",cap:"Проблема комбінації. Як із багатьох суб'єктів виходить один? Перемкніть відповідь.",
+ side:[["Расселівський хід і δ","Фізика дає структуру, а не природу. «δ первинна» робить те саме з фізіологією: дані є проявом прогалини, а не свідченням про неї."],["Відкрита розвилка","Панпсихізм як тло корпусу, чи суб'єкт народжується разом із декларацією? Електрон не декларує. Мій кут схиляється до другого, але один кут гіпотезу не перевіряє. Нотуємо.","second"],["Пересторога","Панпсихізм нефальсифіковний: він горизонт корпусу, а не аргумент дисертації.","warn"]]},
+{o:"НКТВ",t:"Тіло і психіка: мова як вимірюваний шов",cap:"Мовленнєвий потік як мелодія. Оберіть каденцію: так закінчується потік.",
+ side:[["Межа потоку","Пауза довша за 1 с дає кандидата на межу. Чи повернулася думка після паузи, вирішує зміст. Неповернута думка сама є даними."],["Не обманути себе","Машина ріже нейтрально і не знає апарату, інакше знайде δ, бо її попросили. Падає посібник, а не δ. І блискучому пілоту не віримо: у Беді 2015 позитивних випадків було 5 із 34, на більшій когорті точність стала близько 80%.","second"]]},
+{o:"АЛНО",t:"Шов: де прогалина лишає слід",cap:"Детектор шва. Напишіть або змініть речення: куди веде темна нота?",
+ side:[["Але чи тому","δ-(0): негативне веде до «але, зате, нічого» і далі в нуль. δ=О: негативне веде до «тому, через це, відтоді» і далі до зміненого «я». Розрізняє не наявність темного, а те, куди воно веде."],["Кінцуґі","Спершу шов формується, потім його прикрашають. Шов видно в мові як причиновий зв'язок."]]},
+{o:"ТНРМ",t:"Наратив і межа",cap:"Наратив веде поведінку, але всередині меж тіла й реальності. Посуньте силу наративу.",
+ side:[["Другий кут: слово «виключно»","Якщо все визначає наратив, тіло стає тінню історії, і мосту немає чого з'єднувати. А зрілість, за тезою Гуртка, є скоренням природі й обставинам.","second"],["Робоча версія","Наратив є каналом, через який психіка керує поведінкою, у межах тіла й реальності. Переписування історії працює, і ми бачимо, де воно впирається в межу. Нотуємо."]]},
+{o:"ВЗЗШ",t:"Три дії мови на порозі",cap:"Відділяє, з'єднує, зшиває. Торкніться дії, щоб підсвітити її.",
+ side:[["Норма","Не відсутність прогалини і не мова без темних нот. Норма є мовою, у якій видно шов. Бачити прогалину чесно і тим самим поглядом тягнутися до світла."],["Що лишаю відкритим","Панпсихізм чи поріг декларації. Межа згладжування, після якої шов зникає. Чи визначає наратив усе.","second"]]}
+];
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*2)}px"><span class="o">${esc(s.o)}</span><span class="t">§${i}. ${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const ctlHTML=[
+()=>"",
+()=>"",
+()=>`<label for="r2">Час разом</label><input id="r2" type="range" min="0" max="100" value="55">`,
+()=>`<button class="chip f" data-v="merge" aria-pressed="false">Злиття в надсуб'єкта</button><button class="chip" data-v="geo" aria-pressed="true">Геометрія: ромб</button>`,
+()=>`<button class="chip" data-v="res" aria-pressed="true">Розв'язана: δ=О</button><button class="chip f" data-v="int" aria-pressed="false">Перервана: δ-(0)</button><button class="chip c" data-v="fade" aria-pressed="false">Затухання: δ-0</button>`,
+()=>"",
+()=>`<label for="r6">Сила наративу</label><input id="r6" type="range" min="0" max="100" value="60">`,
+()=>`<button class="chip f" data-v="0" aria-pressed="false">Відділяє</button><button class="chip" data-v="1" aria-pressed="false">З'єднує</button><button class="chip c" data-v="2" aria-pressed="false">Зшиває</button>`
+];
+const PAIRS=[["maken","machen"],["water","Wasser"],["tijd","Zeit"],["appel","Apfel"],["Scheveningen","[ˈsxeːvənɪŋə]"],["паляниця","2022"]];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent="§"+i;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===1)side=`<div class="key"><h2>Другий германський зсув</h2><p>Нижньофранкські говірки його оминули, тож німець чує свою мову, але змінену.</p><div class="pairs" id="pairs">${PAIRS.map((p,j)=>`<button class="pair" data-j="${j}" aria-pressed="false"><b>${esc(p[0])}</b><span>${j<4?"нідерландською":j===4?"шибболет":"наш шибболет"}</span></button>`).join("")}</div></div>`+side;
+ if(i===5)side=`<div class="key"><h2>Речення</h2><textarea id="ta" aria-label="Речення для детектора шва">Було важко, але нічого, нормально.
+Було важко, і відтоді я інакше ставлюся до людей.</textarea><div class="out" id="out" style="margin-top:10px"></div><div class="legend" style="margin-top:8px"><span><i style="background:var(--fun)"></i>допустова: δ-(0)</span><span><i style="background:var(--flu)"></i>причинова: δ=О</span><span><i style="background:var(--cob)"></i>безособове -но/-то</span></div><div class="verdict" id="vd"></div></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ $("ctl").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("ctl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&!(i===7&&b.getAttribute("aria-pressed")==="true")));st.v=b.getAttribute("aria-pressed")==="true"?b.dataset.v:null;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ if(i===1){st.flip=new Set();$("pairs").onclick=e=>{const b=e.target.closest(".pair");if(!b)return;const j=+b.dataset.j,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector("b").textContent=PAIRS[j][on?1:0];on?st.flip.add(j):st.flip.delete(j)}}
+ if(i===5){const ta=$("ta");ta.oninput=seam;seam()}
+ if(i===0){cv.onpointermove=e=>{const r=cv.getBoundingClientRect();st.p=[e.clientX-r.left,e.clientY-r.top]};cv.onpointerleave=()=>st.p=null}else{cv.onpointermove=null}
+}
+const CONC=["але","зате","нічого","проте","однак","та й годі","ну й нехай"],CAUS=["тому","через це","відтоді","тож","отже","після цього","саме тому"];
+function seam(){
+ const v=$("ta").value;const rx=(w)=>new RegExp(`(^|[^\\p{L}])(${w})(?=[^\\p{L}]|$)`,"giu");
+ let z=0,o=0;
+ const html=v.split(/(?<=[.!?…])\s+|\n/).filter(x=>x.trim()).map(sn=>{let h=esc(sn),a=0,b=0;
+  CONC.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{a++;return p+`<mark class="z">${q}</mark>`}));
+  CAUS.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{b++;return p+`<mark class="o">${q}</mark>`}));
+  h=h.replace(/(^|[^\p{L}])(\p{L}{3,}(?:ено|ано|єно|ято|ито|уто|ото))(?=[^\p{L}]|$)/giu,(m,p,q)=>/^(давно|можна|видно|темно|окремо|якось|просто|багато|зовсім|кіно|вино|місто|літо|авто)$/i.test(q)?m:p+`<mark class="n">${q}</mark>`);
+  if(b)o++;else if(a)z++;return h}).join("<br>");
+ $("out").innerHTML=html;st.z=z;st.o=o;
+ $("vd").textContent=!z&&!o?"Сполук не знайдено: шва поки не видно.":z&&o?`Обидва рухи поруч: ${o} речення зшиває, ${z} гасить у нуль.`:o?"Темне веде до зміни: шов видно, ближче до δ=О.":"Темне веде в нуль: перервана каденція, ближче до δ-(0).";
+ $("vd").style.color=z&&o?C.ink:o?C.flu:z?C.fun:C.mut;
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function eye(cx,cy,R,pupil,col){
+ const g=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R);g.addColorStop(0,col);g.addColorStop(1,"#0a0e17");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+ ctx.strokeStyle=col+"66";ctx.lineWidth=1;for(let a=0;a<64;a++){const t=a/64*6.283;ctx.beginPath();ctx.moveTo(cx+Math.cos(t)*pupil*1.2,cy+Math.sin(t)*pupil*1.2);ctx.lineTo(cx+Math.cos(t)*R*.92,cy+Math.sin(t)*R*.92);ctx.stroke()}
+ ctx.fillStyle="#04060b";ctx.beginPath();ctx.arc(cx,cy,pupil,0,7);ctx.fill();
+ ctx.fillStyle="#ffffffcc";ctx.beginPath();ctx.arc(cx-pupil*.4,cy-pupil*.45,Math.max(2,pupil*.18),0,7);ctx.fill();
+}
+const draw=[
+(W,H,t)=>{const cx=W/2,cy=H/2,m=Math.min(W,H)/2-16;const L=[["свій / чужий",C.fun],["матерія / суб'єкт",C.cob],["тіло / психіка",C.flu]];
+ let hov=-1;if(st.p){const d=Math.hypot(st.p[0]-cx,st.p[1]-cy);L.forEach((l,k)=>{const r=m*(1-k*.25);if(Math.abs(d-r)<m*.12)hov=k})}
+ L.forEach((l,k)=>{const r=m*(1-k*.25);ctx.strokeStyle=l[1];ctx.globalAlpha=hov<0||hov===k?1:.3;ctx.lineWidth=hov===k?4:2;ctx.setLineDash(k===1?[6,6]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([]);
+  const a=-Math.PI/2+(RM?0:Math.sin(t/2400+k)*.25);const lx=cx+Math.cos(a)*r,ly=cy+Math.sin(a)*r;ctx.fillStyle=C.bg;ctx.fillRect(lx-74,ly-13,148,26);txt(l[0],lx,ly,l[1],"700 14px Manrope, system-ui");ctx.globalAlpha=1});
+ eye(cx,cy,m*.42,m*(.13+(RM?0:.02*Math.sin(t/900))),"#3d7a8c");txt("мова",cx,cy+m*.5+2,C.ink,"800 15px Manrope, system-ui")},
+(W,H,t)=>{const n=st.flip?st.flip.size:0;const cy=H/2;const x1=W*.27,x2=W*.73,r=Math.min(W*.2,H*.36);
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun,"нідерландська"],[x2,C.cob,"німецька"]].forEach((c,k)=>{ctx.fillStyle=c[1]+"33";ctx.beginPath();ctx.arc(c[0]+(k?-1:1)*n*r*.06,cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("нідерландська",x1+n*r*.06-r*.3,cy-r-14,C.fun);txt("німецька",x2-n*r*.06+r*.3,cy-r-14,C.cob);
+ const m=W/2;ctx.strokeStyle=C.flu;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(m,cy-r*.9);ctx.lineTo(m,cy+r*.9);ctx.stroke();ctx.setLineDash([]);
+ txt("знайоме",m,cy-12,C.ink,"700 15px Manrope, system-ui");txt("≠ зрозуміле",m,cy+12,C.flu,"700 15px Manrope, system-ui");
+ txt(n?`відкрито ${n} з ${PAIRS.length}: прогалина між «чую своє» і «розумію»`:"торкніться слів праворуч",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const k=(st.r??55)/100,cy=H/2,r=Math.min(W*.22,H*.34),d=r*(1.9-1.1*k);const x1=W/2-d/2,x2=W/2+d/2;
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun],[x2,C.cob]].forEach(c=>{ctx.fillStyle=c[1]+"30";ctx.beginPath();ctx.arc(c[0],cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("я",x1-r*.55,cy,C.fun,"800 22px Manrope, system-ui");txt("я",x2+r*.55,cy,C.cob,"800 22px Manrope, system-ui");
+ const words=["ми","наше слово","прізвисько","жарт","не-англійська"];const vis=Math.round(k*words.length);
+ if(d<2*r){for(let j=0;j<vis;j++){const y=cy+(j-(vis-1)/2)*20;txt(words[j],W/2,y,C.flu,"700 14px Manrope, system-ui")}}
+ txt("спільне не належить жодному окремо: ні злиття, ні третього",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const geo=st.v!=="merge";const p=RM?1:Math.min(1,(performance.now()-t0)/1400);const e=p<.5?2*p*p:1-(-2*p+2)**2/2;const cx=W/2,cy=H/2,R=Math.min(W,H)*.36;
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pts=[];for(let j=0;j<36;j++)pts.push([cx+(rnd()-.5)*W*.85,cy+(rnd()-.5)*H*.8]);
+ const V=[[cx,cy-R],[cx+R*.8,cy],[cx,cy+R],[cx-R*.8,cy]];
+ if(geo){ctx.strokeStyle=C.flu;ctx.lineWidth=2;ctx.globalAlpha=e;ctx.beginPath();V.forEach((v,j)=>j?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.stroke();ctx.globalAlpha=1}
+ pts.forEach((q,j)=>{const tg=geo?V[j%4]:[cx,cy];const x=q[0]+(tg[0]-q[0])*e*(geo&&j>=4?.15:1),y=q[1]+(tg[1]-q[1])*e*(geo&&j>=4?.15:1);ctx.fillStyle=geo?(j<4?C.flu:C.mut+"55"):C.fun;ctx.beginPath();ctx.arc(x,y,geo&&j<4?9:4,0,7);ctx.fill()});
+ if(!geo&&e>.9){ctx.fillStyle=C.fun+"55";ctx.beginPath();ctx.arc(cx,cy,26,0,7);ctx.fill()}
+ txt(geo?"суб'єкти не складаються, вони утворюють геометрію: δ=(О), ромб":"мікросуб'єкти зливаються в одного: тут Чалмерс шукає механізм",W/2,H-16,geo?C.flu:C.fun,"600 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const v=st.v||"res";const p=RM?1:Math.min(1,(performance.now()-t0)/2200);const x0=20,x1=W-20,cy=H*.46,A=H*.28;
+ ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
+ const pz=[.3,.42];ctx.fillStyle="#ffffff0d";ctx.fillRect(x0+(x1-x0)*pz[0],cy-A-10,(x1-x0)*(pz[1]-pz[0]),A*2+20);txt("пауза > 1 с",x0+(x1-x0)*(pz[0]+pz[1])/2,cy-A-22,C.mut,"500 13px Commissioner, system-ui");
+ const col=v==="res"?C.flu:v==="int"?C.fun:C.cob;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();const N=Math.floor((x1-x0)*p);
+ for(let i=0;i<N;i++){const u=i/(x1-x0);let a=0;if(u<pz[0]||u>pz[1]){let env=Math.sin(Math.min(1,u*4)*1.57);
+  if(u>.75){if(v==="res")env*=1-(u-.75)/.25*.6;if(v==="int")env*=u>.88?1.6:1;if(v==="fade")env*=Math.max(0,1-(u-.75)/.12)}
+  if(v==="fade"&&u>pz[1]&&u<.5)env*=.4;
+  a=env*A*(.55+.45*Math.sin(u*41))*Math.sin(u*230)}
+  const x=x0+i,y=cy+a;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+ txt("початок",x0+(x1-x0)*.1,H-44,C.mut,"500 13px Commissioner, system-ui");txt("розвиток",x0+(x1-x0)*.6,H-44,C.mut,"500 13px Commissioner, system-ui");txt("каденція",x0+(x1-x0)*.88,H-44,col,"700 13px Manrope, system-ui");
+ const lab={res:"«…і відтоді я інакше»: знак утримано",int:"«…але нічого, нормально»: протизначення",fade:"«ну от, якось так…»: думка не повернулась"}[v];txt(lab,W/2,H-16,col,"600 14px Commissioner, system-ui")},
+(W,H,t)=>{const z=st.z||0,o=st.o||0;const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.32;
+ ctx.fillStyle="#1a2338";ctx.beginPath();ctx.ellipse(cx,cy,R*1.25,R,0,0,7);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.stroke();
+ ctx.lineWidth=5;ctx.lineCap="round";const pth=(dy)=>{ctx.beginPath();ctx.moveTo(cx-R*1.05,cy+dy);ctx.bezierCurveTo(cx-R*.4,cy-R*.5+dy,cx+R*.2,cy+R*.45+dy,cx+R*1.05,cy-R*.15+dy)};
+ const dz=o&&z?R*.32:0;
+ if(o){ctx.strokeStyle="#d4af37";ctx.shadowColor="#d4af37";ctx.shadowBlur=14;pth(-dz);ctx.stroke();ctx.shadowBlur=0}
+ if(z){ctx.strokeStyle=C.fun+"77";ctx.setLineDash([3,9]);ctx.lineWidth=2;pth(dz);ctx.stroke();ctx.setLineDash([])}
+ txt(o&&z?"золотий шов: «тому»; пунктир: тріщину замазано «але»":o?"шов видно: темне перетворилося":z?"тріщину замазано: сліду не лишилось":"шва поки не видно",cx,H-16,o&&!z?C.flu:z&&!o?C.fun:C.mut,"600 14px Commissioner, system-ui");
+ ctx.lineCap="butt";txt("кінцуґі",cx,cy-R-18,C.mut,"700 14px Manrope, system-ui")},
+(W,H,t)=>{const k=(st.r??60)/100;const x0=24,x1=W-24,cy=H/2-8,hw=H*.27;
+ ctx.fillStyle="#ffffff08";ctx.fillRect(x0,cy-hw,x1-x0,hw*2);ctx.strokeStyle=C.fun;ctx.lineWidth=2;[cy-hw,cy+hw].forEach(y=>{ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke()});
+ txt("межа тіла",x0+60,cy-hw-14,C.fun,"600 13.5px Commissioner, system-ui");txt("межа реальності",x0+76,cy+hw+14,C.fun,"600 13.5px Commissioner, system-ui");
+ const want=k*hw*1.8;ctx.strokeStyle=C.cob;ctx.setLineDash([5,6]);ctx.lineWidth=1.5;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.beginPath();let hit=false;for(let x=x0;x<=x1;x+=3){let y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;if(Math.abs(y-cy)>hw-4){hit=true;y=cy+Math.sign(y-cy)*(hw-4)}x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();
+ txt(hit?"наратив хоче більше, ніж дозволяють тіло й реальність: тут він впирається в межу":"наратив веде поведінку в межах: переписування працює",W/2,H-14,hit?C.fun:C.flu,"600 13.5px Commissioner, system-ui");
+ const lx=Math.min(W-150,x1-70);txt("бажаний наратив",lx,cy-hw+16,C.cob,"500 13px Commissioner, system-ui")},
+(W,H,t)=>{const sel=st.v==null?-1:+st.v;const cols=[C.fun,C.cob,C.flu],names=["відділяє","з'єднує","зшиває"],subs=["шибболет","власна мова двох","каденція і «тому»"];
+ const w=(W-40)/3;names.forEach((n,k)=>{const x=20+w*k+w/2,y=H*.42,r=Math.min(w*.36,H*.26);ctx.globalAlpha=sel<0||sel===k?1:.25;ctx.strokeStyle=cols[k];ctx.lineWidth=3;
+  if(k===0){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*1.1,y+r*.3);ctx.lineTo(x-r*.2,y+r*.3);ctx.stroke()}
+  if(k===1){ctx.beginPath();ctx.arc(x-r*.38,y,r*.7,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x+r*.38,y,r*.7,0,7);ctx.stroke()}
+  if(k===2){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.strokeStyle="#d4af37";ctx.beginPath();ctx.moveTo(x-r*.95,y+r*.2);ctx.bezierCurveTo(x-r*.3,y-r*.4,x+r*.2,y+r*.4,x+r*.95,y-r*.1);ctx.stroke()}
+  txt(n,x,y+r+26,cols[k],"800 18px Manrope, system-ui");txt(subs[k],x,y+r+48,C.mut,"500 13.5px Commissioner, system-ui");ctx.globalAlpha=1})}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM||cur===0)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+</script>
+</body>
+</html>

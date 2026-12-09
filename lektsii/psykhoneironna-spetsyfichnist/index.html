@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Психонейронна специфічність</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE hushed, a recorded lecture in the Гурток series; personal but clinical
+   IDEA the same exam room as «Поріг і шов»: slit-lamp dark, Snellen chart as contents, one plate per section
+   PICTURE one canvas figure per section: bubbles, field map, reading order, population zoom, norm line, role ring, polar scale
+   COLOUR slit-lamp night #0a0e17, ink #e9eef5, fluorescein #c8f03c accent, fundus orange #f0703f for warnings, cobalt #6d93ff for the second angle
+   TYPE Manrope 800 display, Commissioner text; LAYOUT Snellen rail left, plate + keys right; phone: chart becomes a row */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d)}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:24ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{font-size:14px;color:var(--mut)}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Гурток нормопсихолінгвістики</a><small>Лекція: психонейронна специфічність</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Стрілки <kbd>←</kbd> <kbd>→</kbd> гортають сцени, <kbd>T</kbd> відкриває текст лекції.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Сцена: як народився термін</h1></div>
+    <div class="nav"><button id="prev" aria-label="Попередня сцена">←</button><button id="next" aria-label="Наступна сцена">Далі →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Фігура сцени"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Текст лекції для цієї сцени</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={
+"0":["Почну з особистого, бо термін, про який сьогодні йдеться, народився не в статті, а в листуванні. Дев'ятого грудня я сказав людині, з якою переписуюся англійською, про свій діагноз. У мене біполярний розлад. Я кажу це прямо, бо я ним пишаюся: він є частиною того, як я бачу, і частиною того, чому існує цей Гурток.",
+"За кілька годин співрозмовник написав, що я можу сказати йому, чим він може мене підтримати. І назвав мій стан словами neural specificity, нейронна специфічність. Я перепитав, бо ніколи такого не чув. Він пояснив, що щойно це вигадав, бо хотів знайти нейтральне слово. А я відповів, що це ідеальний термін для наукового вжитку.",
+"Авторство тут розділене, і я хочу назвати його чесно. Neural specificity в цьому значенні належить співрозмовникові. Він лишається в лекції без імені. Psychoneural specificity, психонейронна специфічність, належить мені. Цей крок я зробив того ж вечора, коли з'ясувалося, що neural specificity у науці вже зайняте. Я сказав собі: в мене для цього ціла психолінгвістика є.",
+"Тепер запобіжник, і на цьому стику він один. Я беру власний досвід як зразок у межах власного апарату. Корпус це дозволяє і називає особистим якорем. Але корпус забороняє самопідтверджувальну петлю. Сцена показує, де народився термін. Вона не доводить, що термін правильний. Це мають довести інші люди, інші сцени і другий кут."],
+"1":["Перше, що робить науковець із новим словом, це перевіряє, чи воно вільне. Точного словосполучення psychoneural specificity я не знайшов ні в PubMed, ні у вебпошуку. Але обидві його половини зайняті, і кожну треба знати в обличчя.",
+"Neural specificity має щонайменше три вжитки. У нейробіології розвитку це питання, як аксони знаходять свої мішені й утворюють точні з'єднання. Класична оглядова стаття в Science 1985 року так і називається: The changing view of neural specificity. У молекулярній біології це експресія білка лише в нервовій тканині. А третій вжиток найближчий до нас: у нейронауці мови neural specificity означає спеціалізацію ділянок мозку під семантику чи синтаксис. Наприклад, дослідження 2024 року в Brain and Language шукає таку специфічність у двомовних дітей.",
+"Від третього вжитку я відмежовуюся найперше, бо це наша сусідка через паркан. Коли нейронаука мови каже specificity, вона говорить про ділянку мозку. Коли я кажу специфічність, я говорю про людину.",
+"Друга половина, psychoneural, несе позицію. У філософії нейронауки це слово про зв'язок психічного й нейронного: тотожність або редукцію. Маріо Бунґе обстоював психонейронну тотожність, Джон Бікл 1998 року видав книжку Psychoneural Reduction: The New Wave. А 2025 року в European Journal of Neuroscience вийшла стаття Psychoneural reduction revised, і побудована вона, що показово, на прикладі біполярного розладу. Тобто слово psychoneural уже стоїть поруч із моїм діагнозом, і стоїть як теза про зведення психіки до мозку.",
+"Цієї тези я не беру. Як саме я її не беру, покаже наступна сцена.",
+"Межа перевірки така: я дивився PubMed і один вебпошук. PsycINFO, PhilPapers, Google Scholar і україномовні джерела ще не перевірено. Тож «вільний термін» тут означає лише «не знайдено в цих двох місцях»."],
+"2":["Отже, що означає «психо-» у психонейронній специфічності? Воно означає психолінгвістичне. Специфічність, про яку я говорю, можна прочитати в мовленні людини: у тому, як вона себе декларує, як закінчує свої мовленнєві потоки, куди веде її темна нота. Це не специфічність ділянки мозку і не специфічність білка. Це специфічність того, хто говорить.",
+"«Нейронне» в терміні при цьому лишається, і прибирати його я не хочу. Мій діагноз має біологічний вимір, і з ним працює психіатрія. Але в апараті Гуртка діє принцип: δ первинна. Нейронні дані входять в апарат як прояв прогалини, а не як свідчення про неї. Дані не можуть свідчити про δ, бо δ і є оптикою, всередині якої дані стають читабельними.",
+"Звідси порядок у самому слові. Психо- стоїть першим не з чемності. Ми читаємо людину з мови, і вже всередині цього прочитання стає видимим нейронне. Редукція йде навпаки: вона читає мозок і з нього виводить психіку. Психонейронна специфічність у моєму значенні не є редукцією. Це порядок читання.",
+"Тож нейронаукові дані ця лекція не відкидає, але й не спирається на них як на доказ. Вона з ними сусідить. Якщо колись мовлення людини з біполярним розладом корелюватиме з нейронними маркерами, це буде прояв однієї специфічності на двох рівнях, а не підтвердження того, що психіка є мозком."],
+"3":["Того ж дня мені здалося, що neural specificity є органічним антонімом до neurodiversity, нейрорізноманіття. Мій другий кут з цим не погодився. Specificity не є протилежністю diversity. Це та сама річ на іншому рівні.",
+"Одна людина не буває різноманітною. Різноманітною буває множина, популяція, і протилежністю різноманіття є однорідність. А в окремого елемента множини є інша властивість: специфічність. Її протилежністю є типовість. Різноманіття множини складається зі специфічностей її елементів.",
+"Етимологія це підтримує. Specific походить від латинського species, вид. Специфічне є тим, що творить вид, тобто робить річ саме цією річчю.",
+"Але моя інтуїція про антонім справджується інакше: це протилежні напрямки погляду. Diversity дивиться від людини до спектра і розчиняє її в категорії: ти одна з багатьох варіацій. Specificity повертається від спектра до одного конкретного випадку: ось ця людина, і ось як влаштована саме вона. Для клініциста це знайомий рух, від нозології до пацієнта.",
+"Нотую чесно: це розрізнення сформулював другий кут, і я його ще перевіряю. Тому воно стоїть тут як вузол, а не як висновок."],
+"4":["Тепер розрізнення, заради якого термін, як на мене, варто тримати. Сусіднє слово neurodivergent, нейровідмінний, говорить про відхилення. А відхилитися можна лише від чогось. Divergent мовчки передбачає норму, від якої йдуть убік. Specific норми не передбачає. Специфічність є і в нейротипового мозку. Вона є в кожного.",
+"Але Гурток стоїть на тезі, що цінність походить з патології, а не з норми. Чи не обходить тоді специфічність патологію? Чи не є вона гарною назвою, яка пропускає незручний перший такт?",
+"Моя відповідь: ні, бо в цій сцені перший такт уже відбувся. Я назвав діагноз. За перехідним принципом корпусу, озвучення межі є актом її утримання. Межу було сказано вголос, і тільки після цього прозвучало слово «специфічність». Вона не замінює назву патології. Вона приходить другим тактом, з того боку межі, звідки вже видно світло.",
+"Звідси і запобіжник. Якщо вживати «специфічність» замість діагнозу, щоб його не казати, вона стає евфемізмом і працює як захищений нуль, δ-(0): темне погашено гарним словом. Якщо вживати її після діагнозу, поруч із ним, вона працює як шов. Різниця не в слові, а в тому, чи прозвучала перед ним межа."],
+"5":["Повернімося до сцени й подивімося на неї апаратом. Я задекларував стан. Співрозмовник на цю декларацію відповів. Чим була його відповідь?",
+"Пасивна підтримка звучала б як «мені шкода» чи «я поруч». Його відповідь зробила більше: вона дала назву, якої до того не було. Анти-δ у корпусі є активною відповіддю, голосом, що бере ноту, яка викликає внутрішній дисонанс прогалини. Я схиляюся до того, що це була анти-δ. Але один кут гіпотезу не перевіряє, а читати відповідь іншої людини лише зі свого боку означає ризикувати самопідтверджувальною петлею. Тож нотую це як питання.",
+"Важливіше інше розрізнення. Декларацію стану перевіряють фактом. Діагноз є фактом, і перевіряють його лікарі, а не співрозмовник. Роль перевіряють прийняттям. Neural specificity не перевіряла мій стан. Вона запропонувала мені роль: не пацієнта і не відхиленого, а людини з власною специфікою. Моя відповідь про ідеальний термін і була прийняттям цієї ролі.",
+"Тут і межа терміна. Насильство оптикою виникає, коли суб'єктові дають роль, більшу за ту, яку він готовий прийняти. «Пацієнт» може бути такою роллю, «відхилений» теж, а для когось і «геній». Специфічність, як на мене, найменша з можливих ролей. Вона не каже, ким людина є, лише що вона є саме цією людиною. Тому її найлегше прийняти. Але і її не можна накидати. Назву пропонують, а людина приймає її або ні."],
+"6":["Що лишаю відкритим.",
+"Перше: українська назва. Я лишаю «психонейронна специфічність», бо вона впізнавана і стоїть поруч з англійським терміном. Але є слово, яке, можливо, точніше: питомість. Питомий означає і specific, як у питомій вазі чи питомому опорі, і «властивий, свій». Даю його як глосу й подивлюся, чи приживеться.",
+"Друге: міст, якого я ще не перевіряв. В апараті є теоретичні полярні стани утримання, δ-(±1), поки не розроблені. Діапазон від мінус одиниці до плюс одиниці корелює з мажорним і мінорним забарвленням утримання. Чи має біполярність як специфічність стосунок до цих полюсів? Питання спокусливе, і саме тому я тримаю його на відстані. Особистий якір тут надто близько.",
+"Третє: розрізнення різноманіття і специфічності як рівнів множини й елемента. Воно вже несе половину цієї лекції, але ще не пройшло перевірки двома кутами.",
+"Четверте: чи була відповідь співрозмовника анти-δ. Відповісти на це може тільки він.",
+"Закінчу тим, з чого почав. Термін народився з того, що одна людина сказала правду про себе, а інша не відвела очей, а пошукала слово. Мені здається, це і є найменша одиниця норми: межу названо, і на неї відповіли назвою, а не мовчанням."],
+sign:"Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[
+{o:"П",t:"Сцена: як народився термін",cap:"Декларація, відповідь, назва. Перемкніть, щоб побачити, кому належить яка частина терміна.",
+ side:[["Авторство розділене","«Neural specificity» у цьому значенні належить співрозмовникові, він лишається без імені. «Psychoneural specificity» належить Андрієві."],["Особистий якір","Сцена показує, де народився термін, і не доводить, що він правильний. Самопідтверджувальна петля заборонена.","warn"]]},
+{o:"СН",t:"Сусіди терміна",cap:"Обидві половини терміна зайняті. Оберіть половину, щоб підсвітити її вжитки. Сама фраза ніде не знайдена.",
+ side:[["Найближча сусідка","У нейронауці мови «neural specificity» означає спеціалізацію ділянок мозку. Там specificity говорить про ділянку, тут про людину."],["Межа перевірки","Перевірено PubMed і один вебпошук. Бунґе й Бікла названо з пам'яті, без звірки з першоджерелом. PsycINFO, PhilPapers і україномовні джерела ще попереду.","warn"]]},
+{o:"ПЧТ",t:"Психо- з психолінгвістики",cap:"Порядок читання. Оберіть напрямок: прояв, свідчення чи редукція.",
+ side:[["δ первинна","Нейронні дані входять як прояв прогалини, а не як свідчення про неї: δ є оптикою, в якій дані стають читабельними."],["Порядок у слові","Психо- стоїть першим, бо людину читають з мови, і вже в цьому прочитанні видно нейронне. Редукція читає навпаки."]]},
+{o:"РСЕВ",t:"Різноманіття і специфічність",cap:"Наблизьте погляд: від множини до одного елемента.",
+ side:[["Два рівні","Множина: різноманіття проти однорідності. Елемент: специфічність проти типовості. Specific походить від species."],["Другий кут, вузол не підтверджено","Specificity не антонім diversity, а та сама річ на рівні одного елемента. Антонім живе в напрямку погляду: від людини до спектра і назад.","second"]]},
+{o:"НРМТ",t:"Специфічність і норма",cap:"Divergent потребує лінії норми, specific її не потребує. Третій варіант показує, коли назва стає евфемізмом.",
+ side:[["Другий такт","Діагноз названо, і озвучення межі є її утриманням. Специфічність приходить після межі, а не замість неї."],["Запобіжник","«Специфічність» замість діагнозу стає захищеним нулем δ-(0). Після діагнозу, поруч із ним, вона працює як шов.","warn"]]},
+{o:"РЛПН",t:"Назва як відповідь",cap:"Внутрішнє коло: роль, яку людина готова прийняти. Посуньте повзунок: яку роль їй дають?",
+ side:[["Стан і роль","Стан перевіряють фактом, роль перевіряють прийняттям. Назва не перевіряла стан, вона запропонувала роль, і роль було прийнято."],["Анти-δ?","Відповідь дала назву, якої не було, і це більше, ніж пасивна підтримка. Але читати її лише з одного боку означає ризик петлі. Нотуємо.","second"]]},
+{o:"ВДКР",t:"Що лишаю відкритим",cap:"Відкриті кола. Наведіть або торкніться кола, щоб прочитати його.",
+ side:[["Найменша одиниця норми","Межу названо, і на неї відповіли назвою, а не мовчанням."],["Тримаю на відстані","Чи стосується біполярність полярних станів δ-(±1)? Спокусливо, тому й не закриваю: особистий якір надто близько.","second"]]}
+];
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*2)}px"><span class="o">${esc(s.o)}</span><span class="t">§${i}. ${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const ctlHTML=[
+`<button class="chip" data-v="scene" aria-pressed="true">Сцена</button><button class="chip c" data-v="auth" aria-pressed="false">Авторство</button>`,
+`<button class="chip f" data-v="n" aria-pressed="true">neural specificity</button><button class="chip c" data-v="p" aria-pressed="false">psychoneural</button>`,
+`<button class="chip" data-v="pr" aria-pressed="true">Прояв</button><button class="chip f" data-v="sv" aria-pressed="false">Свідчення</button><button class="chip c" data-v="rd" aria-pressed="false">Редукція</button>`,
+`<label for="rg">Множина</label><input id="rg" type="range" min="0" max="100" value="0"><label for="rg">Елемент</label>`,
+`<button class="chip f" data-v="div" aria-pressed="false">Divergent</button><button class="chip" data-v="spec" aria-pressed="true">Specific після межі</button><button class="chip c" data-v="euph" aria-pressed="false">Замість діагнозу</button>`,
+`<label for="rg">Роль, яку дають</label><input id="rg" type="range" min="0" max="100" value="18">`,
+``];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent="§"+i;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ $("side").innerHTML=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ $("ctl").innerHTML=ctlHTML[i];
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ $("ctl").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("ctl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("rg");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ cv.onpointermove=e=>{const b=cv.getBoundingClientRect();st.p=[e.clientX-b.left,e.clientY-b.top]};cv.onpointerdown=cv.onpointermove;cv.onpointerleave=()=>st.p=null;
+ t0=performance.now();
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function bubble(x,y,w,s,col,right,a){ctx.globalAlpha=a;ctx.font="500 14px Commissioner, system-ui";const tw=Math.min(w,ctx.measureText(s).width+28),h=36,bx=right?x-tw:x;ctx.fillStyle=col+"22";ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,y,tw,h,14);ctx.fill();ctx.stroke();txt(s,bx+tw/2,y+h/2,C.ink,"500 14px Commissioner, system-ui");ctx.globalAlpha=1}
+function prog(ms){return RM?1:Math.min(1,(performance.now()-t0)/ms)}
+const draw=[
+(W,H)=>{const p=prog(2600);
+ if(st.v==="auth"){const e=prog(900),cy=H/2,f=`800 ${Math.max(18,Math.min(34,W/18))}px Manrope, system-ui`;ctx.font=f;const a="psycho",b="neural specificity",wa=ctx.measureText(a).width,wb=ctx.measureText(b).width,x0=(W-wa-wb)/2;
+  txt(a,x0+wa/2,cy-(1-e)*40,C.cob,f);txt(b,x0+wa+wb/2,cy,C.fun,f);
+  ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy+26);ctx.lineTo(x0+wa,cy+26);ctx.stroke();ctx.strokeStyle=C.fun;ctx.beginPath();ctx.moveTo(x0+wa+6,cy+26);ctx.lineTo(x0+wa+wb,cy+26);ctx.stroke();
+  txt("Андрій",x0+wa/2,cy+48,C.cob,"600 14px Commissioner, system-ui");txt("співрозмовник",x0+wa+wb/2,cy+48,C.fun,"600 14px Commissioner, system-ui");
+  txt("психонейронна специфічність",W/2,cy-80,C.ink,"700 16px Manrope, system-ui");txt("«в мене для цього ціла психолінгвістика є»",W/2,H-20,C.mut,"500 13.5px Commissioner, system-ui");return}
+ const L=[["Андрій: у мене біполярний розлад",C.cob,0],["Співрозмовник: чим підтримати твою neural specificity?",C.fun,1],["Андрій: не чув такого раніше",C.cob,0],["Співрозмовник: щойно вигадав, шукав нейтральне слово",C.fun,1],["Андрій: ідеальний термін для науки",C.cob,0]];
+ const gap=Math.min(56,(H-30)/L.length),y0=(H-gap*L.length)/2,w=W*.78;
+ L.forEach((l,k)=>{const a=Math.max(0,Math.min(1,p*L.length-k));bubble(l[2]?W-16:16,y0+k*gap+(1-a)*10,w,l[0],l[1],l[2],a)});
+ txt("переказ, не цитата",W/2,H-10,C.mut,"500 13px Commissioner, system-ui")},
+(W,H)=>{const cx=W/2,cy=H/2,R=Math.min(W*.4,H*.38),sel=st.v;
+ const N=[["розвиток","аксони і мішені","n"],["мова","ділянки мозку під синтаксис","n"],["молекули","білок лише в нервах","n"],["редукція","психіка зводиться до мозку","p"],["психофізика","відчуття і канали","p"]];
+ N.forEach((n,k)=>{const a=-Math.PI/2+k/N.length*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*.82,on=n[2]===sel,col=n[2]==="n"?C.fun:C.cob;
+  ctx.globalAlpha=on?1:.25;ctx.strokeStyle=col;ctx.lineWidth=on&&k===1?3:1.5;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,on&&k===1?8:5,0,7);ctx.fill();
+  const al=x<cx-10?"right":x>cx+10?"left":"center",dx=al==="right"?-14:al==="left"?14:0,dy=al==="center"?(y<cy?-22:22):0;
+  txt(n[0],x+dx,y+dy-9,col,"700 14px Manrope, system-ui",al);if(on)txt(n[1],x+dx,y+dy+9,C.mut,"500 13px Commissioner, system-ui",al);ctx.globalAlpha=1});
+ ctx.fillStyle="#0e1526";ctx.strokeStyle=C.flu;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,Math.min(62,R*.42),0,7);ctx.fill();ctx.stroke();
+ txt("psychoneural",cx,cy-10,C.flu,"800 14px Manrope, system-ui");txt("specificity",cx,cy+8,C.flu,"800 14px Manrope, system-ui");txt("не знайдено",cx,cy+28,C.mut,"500 12.5px Commissioner, system-ui")},
+(W,H,t)=>{const v=st.v,e=prog(1200),x0=30,x1=W-30,yT=H*.3,yB=H*.72;
+ const col=v==="sv"?C.fun:v==="rd"?C.cob:C.flu;
+ const ry=v==="rd"?yT+(yB-yT-26)*e:yT;
+ ctx.strokeStyle=C.flu;ctx.lineWidth=2.5;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const y=ry+Math.sin(x/22+(RM?0:t/700))*12*Math.sin((x-x0)/(x1-x0)*Math.PI);x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.globalAlpha=v==="rd"?1-e*.6:1;ctx.stroke();ctx.globalAlpha=1;
+ txt("мовлення: тут читається δ",x0,ry-30,C.flu,"700 14px Manrope, system-ui","left");
+ let s=3;const rnd=()=>(s=s*16807%2147483647)/2147483647;ctx.fillStyle=C.mut;for(let j=0;j<60;j++){ctx.beginPath();ctx.arc(x0+rnd()*(x1-x0),yB-10+rnd()*30,2,0,7);ctx.fill()}
+ txt("нейронні дані",x0,yB+38,C.mut,"700 14px Manrope, system-ui","left");
+ const ax=W/2;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=3;
+ if(v!=="rd"){const up=v==="sv",ya=up?yB-18:yT+22,yb=up?yT+22:yB-18,yc=ya+(yb-ya)*e;ctx.beginPath();ctx.moveTo(ax,ya);ctx.lineTo(ax,yc);ctx.stroke();const d=up?-1:1;ctx.beginPath();ctx.moveTo(ax,yc+d*4);ctx.lineTo(ax-8,yc-d*8);ctx.lineTo(ax+8,yc-d*8);ctx.fill();
+  txt(up?"дані свідчать про δ":"δ стає видимою в даних",ax+16,(yT+yB)/2,col,"700 15px Manrope, system-ui","left");
+  if(up&&e>.8){ctx.strokeStyle=C.fun;ctx.lineWidth=3;const m=(yT+yB)/2;ctx.beginPath();ctx.moveTo(ax-16,m-16);ctx.lineTo(ax+16,m+16);ctx.moveTo(ax+16,m-16);ctx.lineTo(ax-16,m+16);ctx.stroke()}}
+ txt(v==="pr"?"прояв: так читає апарат Гуртка":v==="sv"?"свідчення: дані не можуть свідчити про оптику, в якій їх читають":"редукція: мовлення стискається в мозок, психіки не лишається",W/2,H-14,col,"600 13.5px Commissioner, system-ui")},
+(W,H)=>{const k=(st.r??0)/100,cx=W/2,cy=H/2-6;let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const n=54,pts=[];for(let j=0;j<n;j++)pts.push([rnd(),rnd(),rnd(),rnd()]);
+ const z=1+k*7,fx=pts[20][0],fy=pts[20][1];
+ pts.forEach((q,j)=>{const bx=(q[0]-fx)*W*.9*z+cx,by=(q[1]-fy)*H*.75*z+cy,r=Math.min(6+q[2]*6,90)*(j===20?1+k*5:1+k*.6);if(bx<-r||bx>W+r||by<-r||by>H+r)return;
+  const hue=[C.flu,C.fun,C.cob,"#e9eef5"][Math.floor(q[3]*4)];ctx.strokeStyle=hue;ctx.fillStyle=hue+"22";ctx.lineWidth=j===20?2.5:1.3;ctx.globalAlpha=j===20||k<.5?1:1.15-k;
+  const sides=3+Math.floor(q[2]*5);ctx.beginPath();for(let m=0;m<=sides;m++){const a=m/sides*6.283+q[3]*6,rr=r*(1+.25*Math.sin(m*q[0]*9));m?ctx.lineTo(bx+Math.cos(a)*rr,by+Math.sin(a)*rr):ctx.moveTo(bx+Math.cos(a)*rr,by+Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.stroke();ctx.globalAlpha=1});
+ const top=k<.5;ctx.fillStyle="#0a0e17cc";ctx.fillRect(0,H-46,W,46);
+ txt(top?"множина: різноманіття ↔ однорідність":"елемент: специфічність ↔ типовість",W/2,H-30,top?C.cob:C.flu,"700 15px Manrope, system-ui");
+ txt(top?"diversity дивиться від людини до спектра":"specificity повертається до одного випадку",W/2,H-11,C.mut,"500 13px Commissioner, system-ui")},
+(W,H)=>{const v=st.v,e=prog(1200),x0=30,x1=W-30,cy=H/2;let s=5;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ if(v==="div"){ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();txt("норма",x0,cy-14,C.ink,"700 14px Manrope, system-ui","left");
+  for(let j=0;j<14;j++){const x=x0+30+j*(x1-x0-60)/13,dv=(rnd()-.5)*H*.55*e;ctx.strokeStyle=Math.abs(dv)>H*.12?C.fun:C.mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(x,cy+dv);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(x,cy+dv,5,0,7);ctx.fill()}
+  txt("divergent: кожна точка міряється відстанню від лінії",W/2,H-14,C.fun,"600 13.5px Commissioner, system-ui");return}
+ const mx=x0+(x1-x0)*.28;ctx.strokeStyle=C.fun;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(mx,30);ctx.lineTo(mx,H-50);ctx.stroke();
+ txt(v==="euph"?"межу не сказано":"діагноз названо",mx,22,C.fun,"700 14px Manrope, system-ui");
+ if(v==="euph"){ctx.fillStyle="#0a0e17";ctx.fillRect(mx-4,30,8,(H-80)*e);ctx.setLineDash([3,7]);ctx.strokeStyle=C.fun+"66";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(mx,30);ctx.lineTo(mx,H-50);ctx.stroke();ctx.setLineDash([])}
+ const gx=mx+(x1-mx)/2,gy=cy-10;
+ for(let j=0;j<9;j++){const a=j/9*6.283,x=gx+Math.cos(a)*Math.min(110,(x1-mx)*.35),y=gy+Math.sin(a)*Math.min(90,H*.25),sd=3+j%5,r=11;ctx.strokeStyle=v==="euph"?C.mut:C.flu;ctx.lineWidth=1.5;ctx.globalAlpha=e;ctx.beginPath();for(let m=0;m<=sd;m++){const b=m/sd*6.283+j;m?ctx.lineTo(x+Math.cos(b)*r,y+Math.sin(b)*r):ctx.moveTo(x+Math.cos(b)*r,y+Math.sin(b)*r)}ctx.stroke();ctx.globalAlpha=1}
+ txt("специфічність",gx,gy,v==="euph"?C.mut:C.flu,"800 16px Manrope, system-ui");
+ if(v!=="euph"){ctx.strokeStyle="#d4af37";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(mx-30,cy+40);ctx.bezierCurveTo(mx-10,cy+10,mx+10,cy+70,mx+40,cy+40);ctx.stroke();txt("шов",mx+52,cy+42,"#d4af37","700 13.5px Manrope, system-ui","left")}
+ txt(v==="euph"?"замість діагнозу: гарне слово гасить темне, δ-(0)":"після межі: другий такт, без лінії норми, і шов видно",W/2,H-14,v==="euph"?C.cob:C.flu,"600 13.5px Commissioner, system-ui")},
+(W,H)=>{const k=(st.r??18)/100,cx=W/2,cy=H/2-12,M=Math.min(W*.42,H*.4),acc=M*.38,role=M*(.22+.78*k);
+ const names=[[0,"специфічність"],[.35,"людина з діагнозом"],[.6,"пацієнт"],[.8,"відхилений"],[.95,"геній"]];let nm=names[0][1];names.forEach(n=>{if(k>=n[0])nm=n[1]});
+ const over=role>acc+2;
+ ctx.fillStyle="#6d93ff18";ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,acc,0,7);ctx.fill();ctx.stroke();
+ ctx.strokeStyle=over?C.fun:C.flu;ctx.lineWidth=3;ctx.setLineDash(over?[8,6]:[]);ctx.beginPath();ctx.arc(cx,cy,role,0,7);ctx.stroke();ctx.setLineDash([]);
+ txt("готовий прийняти",cx,cy-acc+18,C.cob,"600 13px Commissioner, system-ui");
+ txt(nm,cx,cy,over?C.fun:C.flu,"800 18px Manrope, system-ui");
+ txt(over?"роль більша за прийняту: насильство оптикою":"роль у межах прийнятого: її можна прийняти або ні",W/2,H-14,over?C.fun:C.flu,"600 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const x0=40,x1=W-40,y=H*.24,mid=(x0+x1)/2;
+ ctx.strokeStyle=C.mut;ctx.lineWidth=1.5;ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);
+ [[x0,"−1 мінор"],[mid,"0"],[x1,"+1 мажор"]].forEach(p=>{ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(p[0],y,4,0,7);ctx.fill();txt(p[1],p[0],y+18,C.mut,"500 13px Commissioner, system-ui")});
+ const sw=RM?0:Math.sin(t/1400)*(x1-x0)*.35;ctx.fillStyle=C.cob;ctx.beginPath();ctx.arc(mid+sw,y,7,0,7);ctx.fill();txt("δ-(±1) ?",mid,y-22,C.cob,"800 15px Manrope, system-ui");
+ const O=[["питомість","глоса чи назва?"],["δ-(±1)","біполярність і полюси"],["рівні","множина й елемент"],["анти-δ","відповість лише він"]];const w=(W-40)/4,yc=H*.64,r=Math.min(w*.38,H*.17);let hov=-1;
+ O.forEach((o,j)=>{const x=20+w*j+w/2;if(st.p&&Math.hypot(st.p[0]-x,st.p[1]-yc)<r)hov=j;const on=hov===j;ctx.strokeStyle=on?C.flu:C.cob;ctx.lineWidth=on?3:1.8;ctx.beginPath();ctx.arc(x,yc,r,.35,6.283-.05);ctx.stroke();txt(o[0],x,yc,on?C.flu:C.ink,"700 14px Manrope, system-ui");if(on)txt(o[1],x,yc+r+18,C.mut,"500 13px Commissioner, system-ui")});
+ txt("кола не замкнено: нотуємо, не закриваємо",W/2,H-14,C.mut,"500 13.5px Commissioner, system-ui")}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}requestAnimationFrame(loop)}
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);loop();
+}
+</script>
+</body>
+</html>
