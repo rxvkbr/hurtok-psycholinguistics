@@ -1,0 +1,10 @@
+/* Спільні кольори сайту. Кожна сторінка може задати свій акцент: --acc і --acc2. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--soft:#cfd7e3;--mut:#9aa6b8;--line:#243047;--hover:#ffffff0d;
+  --lime:#c8f03c;--cobalt:#6d93ff;--orange:#f0703f;--violet:#b58cff;--teal:#3cd6c0;--amber:#f5c242;--rose:#ff7aa8;
+  --acc:var(--lime);--acc2:var(--cobalt);--on-acc:#0a0e17}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f5ef;--panel:#ffffff;--sunk:#efece3;--ink:#161b24;--soft:#2d3440;--mut:#5d6675;--line:#dcd6c8;--hover:#0000000a;
+  --lime:#4f6d00;--cobalt:#2f55c9;--orange:#b8461d;--violet:#6c3fc4;--teal:#0f7f71;--amber:#946500;--rose:#b62e62;--on-acc:#ffffff}
+.theme-btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Manrope",system-ui,sans-serif;cursor:pointer}
+.theme-btn:hover{border-color:var(--acc)}
+.c-lime{--acc:var(--lime);--acc2:var(--cobalt)}.c-cobalt{--acc:var(--cobalt);--acc2:var(--teal)}.c-orange{--acc:var(--orange);--acc2:var(--amber)}
+.c-violet{--acc:var(--violet);--acc2:var(--rose)}.c-teal{--acc:var(--teal);--acc2:var(--lime)}.c-amber{--acc:var(--amber);--acc2:var(--orange)}.c-rose{--acc:var(--rose);--acc2:var(--violet)}
