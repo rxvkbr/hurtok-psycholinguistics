@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threshold and Seam</title>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE occasion, hushed: a recorded lecture, clinical calm
+   IDEA an ophthalmology exam room: slit-lamp darkness, Snellen chart as the table of contents, the eye as the threshold
+   PICTURE one large canvas figure per section, drawn like an exam plate: eye, rings, waveforms, seam
+   COLOUR slit-lamp night #0a0e17, ink #e9eef5, fluorescein #c8f03c as accent, fundus orange #f0703f as support, cobalt #4b7bff for the second angle
+   TYPE Manrope 800 display (optotype-like), Commissioner text
+   LAYOUT Snellen rail left, scene right (figure over text); phone: chart becomes a row, figure then text */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Normopsycholinguistics Circle</a><small>Lecture: threshold and seam</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Arrows <kbd>←</kbd> <kbd>→</kbd> flip through scenes, <kbd>T</kbd> opens the lecture text.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Three Conversations in One Month</h1></div>
+    <div class="nav"><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">Next →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Scene figure"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Lecture text for this scene</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0": ["Over the past month I had three conversations that, at first glance, have nothing to do with one another. The first was playful: how the Dutch manage to speak so that the Germans don't understand them. The second was metaphysical: what panpsychism is, that is, the idea that consciousness is a property of all matter. The third was entirely practical: how to build a dissertation that would connect physiology and psychology.", "When I laid these three conversations side by side, it turned out they were all about the same thing. Each of them asks where the threshold runs. In the first conversation it is the threshold between one's own and the foreign. In the second, the threshold between matter and the subject. In the third, the threshold between body and psyche. And in all three, language stands at that threshold.", "So today's lecture has one question: what does language do at the threshold? I will show three of its actions. Language can separate, it can connect, and it can sew. The first two actions we know from life. The third, in my view, is exactly what deserves to be called the norm.", "Let me recall one word from the Circle's apparatus, because it will be needed everywhere. The gap, or δ, is the distance between what a person declares about themselves and what they actually embody. The gap is not a diagnosis and not a shame. Everyone has it, because no person is fully equal to their own words. The question is always how this gap behaves."], "1": ["I'll begin with the Dutch. Around the sixth to eighth century, the High German dialects went through the so-called Second Germanic Consonant Shift. The Low Franconian dialects, from which Dutch grew, bypassed this shift. So a German listening to a Dutch speaker hears something like his own language, but altered: maken instead of machen, water instead of Wasser, tijd instead of Zeit. Familiar enough to catch on to, and foreign enough not to understand.", "For our apparatus this is an interesting state. The listener has a gap between what he hears as his own and what he actually understands. He declares to himself \"I know this\", and understanding does not come. A language that is wholly foreign gives no such gap: you simply know that you don't understand. The largest gap arises precisely on the almost-familiar.", "The second story is known as the shibboleth. The word comes from the Book of Judges: at the crossing of the Jordan, the Gileadites asked everyone to say \"shibboleth\", and the Ephraimites pronounced it \"sibboleth\" and so gave themselves away. According to a widespread legend, during the Second World War the Dutch tested suspected Germans in the same way, with the name of the town of Scheveningen. A German throat cannot reproduce the guttural Dutch \"g\".", "We Ukrainians don't need this mechanism explained. In 2022 our shibboleth became «паляниця» (palianytsia).", "What is happening here from the point of view of the apparatus? A person can declare anything at all: \"I'm one of you\", \"I'm from here\". But articulation gives away what the declaration hides. The throat becomes the place where the gap between the declared and the embodied becomes audible. The shibboleth measures the gap through the body. It is worth noticing that these are almost always the deepest, guttural sounds. In the fourth volume of the corpus I wrote that «га» (ha) is the deepest not by its place in the alphabet but by its articulation. The shibboleth works exactly where sound is least subject to will.", "Now the safeguard, and there is just one here. In the Book of Judges, people were killed for the wrong pronunciation. The shibboleth is a membrane that separates, and in history it has often become an instrument of violence. In war it is a security tool, and it is justified, because it tests the situation, not the person. But when the same logic is carried over into peaceful life and a whole person is read from their pronunciation, their worth, their right to be here, that is violence by optics. Pronunciation shows where the throat came from, not who this person is.", "So, the first action of language at the threshold: language separates. It builds the membrane of a people, inherited, chosen by no one individually, and this membrane closes outward."], "2": ["And now the opposite movement. Two people for whom English is not a native language begin speaking English with each other, and over time it stops being English. Their own words appear, twisted expressions, nicknames that no one else will understand. Neither a Briton, nor a German, nor a Dutchman can decipher them anymore.", "Psycholinguistics described this long ago. Back in 1981, Hopper, Knapp and Scott called these the personal idioms of couples. A couple produces private words with which it marks what it shares: tenderness, conflict, everyday life, jokes. For two people for whom the language is not native, the space for this is even wider. Neither of them holds on to \"correct\", because \"correct\" belongs to neither of them. So the language is moulded to fit the two.", "The mechanism is the same as with the shibboleth: language builds a boundary, and the third remains outside it. But the direction is opposite. The shibboleth is inherited, while the private language is created. The shibboleth checks who is foreign. A private language of two checks no one; it marks a space in which both are subjects. The membrane here does not close outward, it opens inward.", "In the geometry of the corpus this is the rhombus, the figure of love, where each is at once both axis and pole. A private language of two belongs to neither of them separately. It cannot be taken away and walked off with, because outside the couple it means nothing. It exists only between.", "Here is the second angle, and I want to spell it out so that we don't deceive the apparatus. Studies of personal idioms show that couples have the most of them at the stage of growing close, and that over the years there are fewer. So the number of private words does not measure the depth of the bond. It shows the active phase of building something shared, not its strength. If we start counting a couple's idioms and drawing conclusions about love from that, we will find the rhombus only because we were looking for the rhombus. A private language of two can be read as a sign that two people are building, not as proof of what has already been built.", "The second action of language at the threshold: language connects. Two people create a membrane that did not exist before them, and inside it a \"we\" appears that does not erase the two \"I\"s."], "3": ["Both previous stories silently assumed one thing: that there is a subject who speaks. The second conversation of this month called exactly that into question.", "Panpsychism holds that consciousness, or at least some germ of experience, is a fundamental property of matter, rather than something that arises from it. Contemporary versions are developed by Galen Strawson, Philip Goff, David Chalmers. The strongest of them is called Russellian monism. Physics describes only the structure and behaviour of things: how they move, how they interact. What these things are from the inside, physics does not say. And the Russellian monist answers: from the inside, that is experience.", "In this move there is a genuine parallel with the Circle's apparatus. Our principle \"δ is primary\" says that physiological data, for example heart rate variability, are a manifestation of the gap, not testimony about it. Data cannot testify about δ, because δ is itself the optics within which the data become readable. The Russellian monist does the same with physics: it gives structure, not nature. This is not a metaphor; it is the same logical move.", "But here, too, there is a gap between us and panpsychism. δ is the distance between the declared and the embodied. To have a gap, one must be able to declare. And an electron does not declare. So at the level of the gap our apparatus is relational and linguistic. The subject in it begins where declaration appears.", "Hence a fork, and I am deliberately leaving it open, because it is not yet resolved. The first path: panpsychism in its Russellian version is the metaphysical background of the corpus. Then the principle \"a person is always a subject\" extends to everything that exists, and violence by optics becomes a wider category than we thought. The second path: the corpus is anti-panpsychist. The subject is born together with the capacity to declare, and language is then not a door to an already existing consciousness but the very threshold of subjecthood. My angle leans towards the second path for one reason. If everything is a subject, then the words \"a person is always a subject, not an object\" stop distinguishing anything. But that is one angle, and one angle does not test a hypothesis. We note it.", "There is also a place where the corpus gives its own, original answer. The main problem of panpsychism is called the combination problem: if the smallest particles have experience, how do billions of little subjects add up to one big one, that is, to you? Chalmers and his colleagues look for a mechanism of fusion. The Circle's corpus answers differently: subjects do not add up, they form a geometry. The integrity of two psyches, which we denote δ=(О), rests on the homeostasis of two, and the membrane between them is visible. A healthy pentagon seeks to return to the tête-à-tête, not to fuse into a supersubject.", "And here we return to the private language of two. It is the living illustration of this answer. Two people create something shared that belongs to neither of them separately, and yet they do not fuse into one. For a couple, the combination problem is solved not by fusion but by a language that lives between.", "One caution, and it concerns science. Panpsychism is unfalsifiable. Its place in the corpus is as a metaphysical horizon, not in a dissertation as an argument. A reviewer will read it as an attempt to smuggle δ in through metaphysics, and will be right."], "4": ["The third conversation was about the dissertation, and it brings us back from metaphysics down to earth.", "Psychology and psychiatry often describe the same person, but at different levels. Psychology works with the norm and with mechanisms. Psychiatry works with pathology through diagnosis, course, treatment. Physiology is measured separately, with instruments. A bridge between these levels has been sought for a long time: Engel's biopsychosocial model, the RDoC research criteria, computational psychiatry. But what is missing is a measurable channel through which the levels are sewn together.", "My hypothesis is that this channel is language. Language is born in the body: breath, larynx, pause, tempo. And at the same time it carries the psyche: appraisal, declaration, the story about oneself. Language stands at the threshold between body and psyche just as the shibboleth stands at the threshold between one's own and the foreign.", "How should it be read? I propose to treat speech as a sequence of speech streams. Each stream is like a melody: it has a beginning, a development and an end. And in a melody the most important thing often happens in the cadence, that is, in how it ends. I see three such endings.", "Resolved cadence: the stream ends with a held value, and the sign remains. This is δ=О, completed containment. Interrupted cadence: instead of the expected resolution, a substituted value arrives. \"It was awful, but never mind, it's fine.\" The negative is cancelled by its opposite, and this is δ-(0), the defended null, which holds at the cost of effort. And fading: the stream does not end, it dissipates. The thought breaks off, the person jumps elsewhere, \"well, so, something like that\". The signs pass through the person and are not held. This is δ-0.", "A machine can find the boundary between streams simply: a pause longer than one second. But whether the thought persists after the pause is decided by content. If the thought returned, the two fragments are sewn into one stream. If it did not return, the break itself becomes data, because the unreturned thought is exactly the candidate for fading.", "Here there are two safeguards, and both are about not deceiving ourselves. The first. The machine that cuts recordings into streams must not know our apparatus. If we ask a model to look for δ, it will find δ, because it was asked to. That is exactly the self-confirming loop the corpus forbids. The machine cuts neutrally, and people read according to a manual. The second. This scheme does not falsify the gap, but our way of coding it. If there is no correlation with physiology, it is the manual that falls, not δ.", "And a third lesson, which I took from someone else's work. In 2015, Bedi's group showed that automated speech analysis predicted psychosis with one hundred percent accuracy. But there were five positive cases out of thirty-four in the sample. When the same scheme was tested on a larger cohort, the accuracy came to about eighty percent. That is still a strong result, but now an honest one. A brilliant pilot cannot be trusted until it has been tested on other people."], "5": ["Now the most important part, because it is exactly here that the three actions of language converge.", "How do you tell a person who really lived through something dark and came out of it whole from a person who simply repainted the dark as light? From the outside both sound like the positive hero of their own story. Both say \"everything is fine\". But one has contained it, and the other is defending.", "Grammar gives the answer, almost for free. In the defended null, a negative event leads to a concessive connective: «але» (but), «зате» (still / on the other hand), «нічого» (never mind). And then a null. The negative is erased and has left no trace. In completed containment, a negative event leads to a causal connective: «тому» (so, that is why), «через це» (because of this), «відтоді» (since then). And then a changed present \"I\". The negative has not vanished; it has been transformed and become part of a new picture of oneself, and from that picture a new behaviour has grown.", "So what distinguishes them is not whether there is a dark note in the story, but where it leads: into a null or into a new picture of oneself. \"It was hard, but never mind\" and \"it was hard, and since then I treat people differently\" are two different states, although both sound calm.", "This is the seam. In the corpus I call it the kintsugi principle: first the seam forms, that is, the dark passes into a new form, and only then is it decorated with gold. The seam is visible in language as a causal link. A person who has sewn it can show where exactly.", "The Ukrainian language gives more here than any other I have worked with. Verbal aspect, дієслівний вид, perfective or imperfective, is a grammatical correlate of completion. The impersonal forms in «-но» and «-то» (-no, -to), as in «було зроблено» (\"it was done\"), grammatically remove the agent, and that is a candidate marker of fading. English has no such clean signal. Researchers of speech in psychosis themselves name non-English corpora as the field's next step. For science, Ukrainian is not merely usable. At this threshold it is more sensitive than others."], "6": ["I often tell people that living a life works according to the narrative we tell ourselves. And here I have to give the floor to the second angle, because in that phrase there is a word that does not withstand its own apparatus. The word is \"exclusively\".", "If life is determined exclusively by narrative, then the body becomes only the shadow of a story, and the bridge between physiology and psyche has nothing to connect. Moreover, this version contradicts the thesis the Circle starts from when it speaks of growing up: maturity is submission to one's own nature and to the circumstances of reality. Nature and reality are not narrative.", "So the working version is this. Narrative is the channel through which the psyche steers behaviour, but within the limits set by the body and reality. For conversations with people this version is even stronger. It does not promise that rewriting the story is enough. It explains why rewriting works and where it runs up against a limit. The question of whether narrative determines everything remains open. We note it."], "7": ["Let me sum up. Language at the threshold does three things.", "It separates. The shibboleth builds the membrane of a people, and this membrane tests the body in order to expose the declaration. It is needed when security is at stake, and it becomes violence when it is used to read a person's worth.", "It connects. Two people create a private language that did not exist before them and that belongs to neither separately. The membrane opens inward, and a \"we\" appears that does not erase the two \"I\"s. This is how the corpus answers the combination problem: subjects do not fuse, they form a geometry.", "And it sews. Between body and psyche, between the dark that happened and the light that grew out of it, language leaves a seam, and this seam can be heard: in the pause, in the cadence, in the word \"so\" where the word \"but\" would have been.", "The norm, read this way, is not the absence of a gap and not a language without dark notes. The norm is a language in which the seam is visible. To see the gap honestly and, with the same gaze, to reach towards the light.", "What I leave open.", "Whether panpsychism is the metaphysical background of the corpus, or the corpus is anti-panpsychist and the subject is born together with declaration. Where the limit of smoothing lies, beyond which the seam disappears and completed containment becomes indistinguishable from the defended null. Whether narrative determines life entirely, or only within the limits of the body and reality. We note these questions and do not close them."], "sign": "Andrew Amand, Kyiv, December 2026"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[
+{o:"T",t:"Three Conversations in One Month",cap:"Three thresholds on which language stands. Hover over a ring or tap it.",
+ side:[["The lecture's question","What does language do at the threshold? It separates, connects and sews. The third action is the norm."],["The gap, δ","The distance between what a person declares about themselves and what they embody. Not a diagnosis and not a shame: everyone has it."]]},
+{o:"S",t:"Shibboleth: Language That Separates",cap:"Tap a word: Dutch against German. Familiar enough to catch on to, foreign enough not to understand.",
+ side:[["The body gives away the declaration","Anyone can say “I'm one of you”. The throat will tell the truth. The shibboleth measures the gap through articulation, and almost always with the deepest sounds."],["Safeguard","The shibboleth tests the situation, not the person. Pronunciation shows where the throat came from, not who this person is. To read a person's worth from it is violence by optics.","warn"]]},
+{o:"PL",t:"A Private Language of Two: Language That Connects",cap:"Two circles, two languages. Move the slider: between them grows something shared that neither has alone.",
+ side:[["A membrane opening inward","The same mechanism as the shibboleth, the opposite direction. The shibboleth is inherited, the private language is created. One checks the foreigner, the other marks a space where both are subjects."],["The second angle","Personal idioms are most numerous at the stage of growing close, then they dwindle. Their number shows active building, not the depth of the bond. Counting idioms to find the rhombus means deceiving the apparatus.","second"]]},
+{o:"PWS",t:"Panpsychism: Where the One Who Speaks Begins",cap:"The combination problem. How do many subjects become one? Switch the answer.",
+ side:[["The Russellian move and δ","Physics gives structure, not nature. “δ is primary” does the same with physiology: data are a manifestation of the gap, not testimony about it."],["An open fork","Panpsychism as the background of the corpus, or is the subject born together with declaration? An electron does not declare. My angle leans towards the second, but one angle does not test a hypothesis. We note it.","second"],["Caution","Panpsychism is unfalsifiable: it is a horizon of the corpus, not an argument of a dissertation.","warn"]]},
+{o:"BPLS",t:"Body and Psyche: Language as a Measurable Seam",cap:"The speech stream as a melody. Choose a cadence: this is how the stream ends.",
+ side:[["The stream boundary","A pause longer than 1 s gives a candidate for a boundary. Whether the thought returned after the pause is decided by content. An unreturned thought is itself data."],["Not deceiving ourselves","The machine cuts neutrally and does not know the apparatus, otherwise it will find δ because it was asked to. It is the manual that falls, not δ. And we do not trust a brilliant pilot: in Bedi et al. 2015 there were 5 positive cases out of 34; on a larger cohort the accuracy came to about 80%.","second"]]},
+{o:"SGLT",t:"The Seam: Where the Gap Leaves a Trace",cap:"Seam detector. Write or change a sentence: where does the dark note lead?",
+ side:[["“But” or “so”","δ-(0): the negative leads to “but, still, never mind” and then into a null. δ=О: the negative leads to “so, because of this, since then” and then to a changed “I”. What distinguishes them is not the presence of the dark, but where it leads."],["Kintsugi","First the seam forms, then it is decorated. The seam is visible in language as a causal link."]]},
+{o:"NAL",t:"Narrative and Limit",cap:"Narrative steers behaviour, but inside the limits of body and reality. Move the strength of the narrative.",
+ side:[["The second angle: the word “exclusively”","If narrative determines everything, the body becomes the shadow of a story, and the bridge has nothing to connect. And maturity, by the Circle's thesis, is submission to nature and to circumstances.","second"],["The working version","Narrative is the channel through which the psyche steers behaviour, within the limits of body and reality. Rewriting the story works, and we can see where it runs up against a limit. We note it."]]},
+{o:"TALT",t:"Three Actions of Language at the Threshold",cap:"Separates, connects, sews. Tap an action to highlight it.",
+ side:[["The norm","Not the absence of a gap and not a language without dark notes. The norm is a language in which the seam is visible. To see the gap honestly and, with the same gaze, to reach towards the light."],["What I leave open","Panpsychism or the threshold of declaration. The limit of smoothing beyond which the seam disappears. Whether narrative determines everything.","second"]]}
+];
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*2)}px"><span class="o">${esc(s.o)}</span><span class="t">§${i}. ${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const ctlHTML=[
+()=>"",
+()=>"",
+()=>`<label for="r2">Time together</label><input id="r2" type="range" min="0" max="100" value="55">`,
+()=>`<button class="chip f" data-v="merge" aria-pressed="false">Fusion into a supersubject</button><button class="chip" data-v="geo" aria-pressed="true">Geometry: rhombus</button>`,
+()=>`<button class="chip" data-v="res" aria-pressed="true">Resolved: δ=О</button><button class="chip f" data-v="int" aria-pressed="false">Interrupted: δ-(0)</button><button class="chip c" data-v="fade" aria-pressed="false">Fading: δ-0</button>`,
+()=>"",
+()=>`<label for="r6">Strength of narrative</label><input id="r6" type="range" min="0" max="100" value="60">`,
+()=>`<button class="chip f" data-v="0" aria-pressed="false">Separates</button><button class="chip" data-v="1" aria-pressed="false">Connects</button><button class="chip c" data-v="2" aria-pressed="false">Sews</button>`
+];
+const PAIRS=[["maken","machen"],["water","Wasser"],["tijd","Zeit"],["appel","Apfel"],["Scheveningen","[ˈsxeːvənɪŋə]"],["паляниця","2022"]];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent="§"+i;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===1)side=`<div class="key"><h2>The Second Germanic Consonant Shift</h2><p>The Low Franconian dialects bypassed it, so a German hears his own language, but altered.</p><div class="pairs" id="pairs">${PAIRS.map((p,j)=>`<button class="pair" data-j="${j}" aria-pressed="false"><b>${esc(p[0])}</b><span>${j<4?"in Dutch":j===4?"shibboleth":"our shibboleth: palianytsia"}</span></button>`).join("")}</div></div>`+side;
+ if(i===5)side=`<div class="key"><h2>Sentences</h2><textarea id="ta" aria-label="Sentences for the seam detector">It was hard, but never mind, it's fine.
+It was hard, and since then I treat people differently.</textarea><div class="out" id="out" style="margin-top:10px"></div><div class="legend" style="margin-top:8px"><span><i style="background:var(--fun)"></i>concessive: δ-(0)</span><span><i style="background:var(--flu)"></i>causal: δ=О</span><span><i style="background:var(--cob)"></i>agentless passive (cf. Ukrainian -no/-to)</span></div><div class="verdict" id="vd"></div></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ $("ctl").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("ctl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&!(i===7&&b.getAttribute("aria-pressed")==="true")));st.v=b.getAttribute("aria-pressed")==="true"?b.dataset.v:null;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ if(i===1){st.flip=new Set();$("pairs").onclick=e=>{const b=e.target.closest(".pair");if(!b)return;const j=+b.dataset.j,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector("b").textContent=PAIRS[j][on?1:0];on?st.flip.add(j):st.flip.delete(j)}}
+ if(i===5){const ta=$("ta");ta.oninput=seam;seam()}
+ if(i===0){cv.onpointermove=e=>{const r=cv.getBoundingClientRect();st.p=[e.clientX-r.left,e.clientY-r.top]};cv.onpointerleave=()=>st.p=null}else{cv.onpointermove=null}
+}
+const CONC=["but","still","never mind","yet","however","anyway","oh well"],CAUS=["so","because of this","since then","therefore","that is why","after that","which is why"];
+function seam(){
+ const v=$("ta").value;const rx=(w)=>new RegExp(`(^|[^\\p{L}])(${w})(?=[^\\p{L}]|$)`,"giu");
+ let z=0,o=0;
+ const html=v.split(/(?<=[.!?…])\s+|\n/).filter(x=>x.trim()).map(sn=>{let h=esc(sn),a=0,b=0;
+  CONC.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{a++;return p+`<mark class="z">${q}</mark>`}));
+  CAUS.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{b++;return p+`<mark class="o">${q}</mark>`}));
+  h=h.replace(/(^|[^\p{L}])((?:was|were|been|got)\s+\p{L}{2,}(?:ed|en|ne))(?=[^\p{L}]|$)/giu,(m,p,q)=>/\s(even|often|open|then|when|keen|need|been)$/i.test(q)?m:p+`<mark class="n">${q}</mark>`);
+  if(b)o++;else if(a)z++;return h}).join("<br>");
+ $("out").innerHTML=html;st.z=z;st.o=o;
+ $("vd").textContent=!z&&!o?"No connectives found: no seam visible yet.":z&&o?`Both movements side by side: ${o} sentence(s) sew, ${z} cancel into a null.`:o?"The dark leads to change: the seam is visible, closer to δ=О.":"The dark leads into a null: interrupted cadence, closer to δ-(0).";
+ $("vd").style.color=z&&o?C.ink:o?C.flu:z?C.fun:C.mut;
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function eye(cx,cy,R,pupil,col){
+ const g=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R);g.addColorStop(0,col);g.addColorStop(1,"#0a0e17");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+ ctx.strokeStyle=col+"66";ctx.lineWidth=1;for(let a=0;a<64;a++){const t=a/64*6.283;ctx.beginPath();ctx.moveTo(cx+Math.cos(t)*pupil*1.2,cy+Math.sin(t)*pupil*1.2);ctx.lineTo(cx+Math.cos(t)*R*.92,cy+Math.sin(t)*R*.92);ctx.stroke()}
+ ctx.fillStyle="#04060b";ctx.beginPath();ctx.arc(cx,cy,pupil,0,7);ctx.fill();
+ ctx.fillStyle="#ffffffcc";ctx.beginPath();ctx.arc(cx-pupil*.4,cy-pupil*.45,Math.max(2,pupil*.18),0,7);ctx.fill();
+}
+const draw=[
+(W,H,t)=>{const cx=W/2,cy=H/2,m=Math.min(W,H)/2-16;const L=[["own / foreign",C.fun],["matter / subject",C.cob],["body / psyche",C.flu]];
+ let hov=-1;if(st.p){const d=Math.hypot(st.p[0]-cx,st.p[1]-cy);L.forEach((l,k)=>{const r=m*(1-k*.25);if(Math.abs(d-r)<m*.12)hov=k})}
+ L.forEach((l,k)=>{const r=m*(1-k*.25);ctx.strokeStyle=l[1];ctx.globalAlpha=hov<0||hov===k?1:.3;ctx.lineWidth=hov===k?4:2;ctx.setLineDash(k===1?[6,6]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([]);
+  const a=-Math.PI/2+(RM?0:Math.sin(t/2400+k)*.25);const lx=cx+Math.cos(a)*r,ly=cy+Math.sin(a)*r;ctx.fillStyle=C.bg;ctx.fillRect(lx-74,ly-13,148,26);txt(l[0],lx,ly,l[1],"700 14px Manrope, system-ui");ctx.globalAlpha=1});
+ eye(cx,cy,m*.42,m*(.13+(RM?0:.02*Math.sin(t/900))),"#3d7a8c");txt("language",cx,cy+m*.5+2,C.ink,"800 15px Manrope, system-ui")},
+(W,H,t)=>{const n=st.flip?st.flip.size:0;const cy=H/2;const x1=W*.27,x2=W*.73,r=Math.min(W*.2,H*.36);
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun,"Dutch"],[x2,C.cob,"German"]].forEach((c,k)=>{ctx.fillStyle=c[1]+"33";ctx.beginPath();ctx.arc(c[0]+(k?-1:1)*n*r*.06,cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("Dutch",x1+n*r*.06-r*.3,cy-r-14,C.fun);txt("German",x2-n*r*.06+r*.3,cy-r-14,C.cob);
+ const m=W/2;ctx.strokeStyle=C.flu;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(m,cy-r*.9);ctx.lineTo(m,cy+r*.9);ctx.stroke();ctx.setLineDash([]);
+ txt("familiar",m,cy-12,C.ink,"700 15px Manrope, system-ui");txt("≠ understood",m,cy+12,C.flu,"700 15px Manrope, system-ui");
+ txt(n?`${n} of ${PAIRS.length} revealed: the gap between “I hear my own” and “I understand”`:"tap the words on the right",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const k=(st.r??55)/100,cy=H/2,r=Math.min(W*.22,H*.34),d=r*(1.9-1.1*k);const x1=W/2-d/2,x2=W/2+d/2;
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun],[x2,C.cob]].forEach(c=>{ctx.fillStyle=c[1]+"30";ctx.beginPath();ctx.arc(c[0],cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("I",x1-r*.55,cy,C.fun,"800 22px Manrope, system-ui");txt("I",x2+r*.55,cy,C.cob,"800 22px Manrope, system-ui");
+ const words=["we","our word","nickname","joke","not-English"];const vis=Math.round(k*words.length);
+ if(d<2*r){for(let j=0;j<vis;j++){const y=cy+(j-(vis-1)/2)*20;txt(words[j],W/2,y,C.flu,"700 14px Manrope, system-ui")}}
+ txt("the shared belongs to neither alone: no fusion, no third",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const geo=st.v!=="merge";const p=RM?1:Math.min(1,(performance.now()-t0)/1400);const e=p<.5?2*p*p:1-(-2*p+2)**2/2;const cx=W/2,cy=H/2,R=Math.min(W,H)*.36;
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pts=[];for(let j=0;j<36;j++)pts.push([cx+(rnd()-.5)*W*.85,cy+(rnd()-.5)*H*.8]);
+ const V=[[cx,cy-R],[cx+R*.8,cy],[cx,cy+R],[cx-R*.8,cy]];
+ if(geo){ctx.strokeStyle=C.flu;ctx.lineWidth=2;ctx.globalAlpha=e;ctx.beginPath();V.forEach((v,j)=>j?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.stroke();ctx.globalAlpha=1}
+ pts.forEach((q,j)=>{const tg=geo?V[j%4]:[cx,cy];const x=q[0]+(tg[0]-q[0])*e*(geo&&j>=4?.15:1),y=q[1]+(tg[1]-q[1])*e*(geo&&j>=4?.15:1);ctx.fillStyle=geo?(j<4?C.flu:C.mut+"55"):C.fun;ctx.beginPath();ctx.arc(x,y,geo&&j<4?9:4,0,7);ctx.fill()});
+ if(!geo&&e>.9){ctx.fillStyle=C.fun+"55";ctx.beginPath();ctx.arc(cx,cy,26,0,7);ctx.fill()}
+ txt(geo?"subjects do not add up, they form a geometry: δ=(О), rhombus":"micro-subjects fuse into one: here Chalmers looks for a mechanism",W/2,H-16,geo?C.flu:C.fun,"600 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const v=st.v||"res";const p=RM?1:Math.min(1,(performance.now()-t0)/2200);const x0=20,x1=W-20,cy=H*.46,A=H*.28;
+ ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
+ const pz=[.3,.42];ctx.fillStyle="#ffffff0d";ctx.fillRect(x0+(x1-x0)*pz[0],cy-A-10,(x1-x0)*(pz[1]-pz[0]),A*2+20);txt("pause > 1 s",x0+(x1-x0)*(pz[0]+pz[1])/2,cy-A-22,C.mut,"500 13px Commissioner, system-ui");
+ const col=v==="res"?C.flu:v==="int"?C.fun:C.cob;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();const N=Math.floor((x1-x0)*p);
+ for(let i=0;i<N;i++){const u=i/(x1-x0);let a=0;if(u<pz[0]||u>pz[1]){let env=Math.sin(Math.min(1,u*4)*1.57);
+  if(u>.75){if(v==="res")env*=1-(u-.75)/.25*.6;if(v==="int")env*=u>.88?1.6:1;if(v==="fade")env*=Math.max(0,1-(u-.75)/.12)}
+  if(v==="fade"&&u>pz[1]&&u<.5)env*=.4;
+  a=env*A*(.55+.45*Math.sin(u*41))*Math.sin(u*230)}
+  const x=x0+i,y=cy+a;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+ txt("beginning",x0+(x1-x0)*.1,H-44,C.mut,"500 13px Commissioner, system-ui");txt("development",x0+(x1-x0)*.6,H-44,C.mut,"500 13px Commissioner, system-ui");txt("cadence",x0+(x1-x0)*.88,H-44,col,"700 13px Manrope, system-ui");
+ const lab={res:"“…and since then I'm different”: the sign is held",int:"“…but never mind, it's fine”: counter-value",fade:"“well, so, something like that…”: the thought did not return"}[v];txt(lab,W/2,H-16,col,"600 14px Commissioner, system-ui")},
+(W,H,t)=>{const z=st.z||0,o=st.o||0;const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.32;
+ ctx.fillStyle="#1a2338";ctx.beginPath();ctx.ellipse(cx,cy,R*1.25,R,0,0,7);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.stroke();
+ ctx.lineWidth=5;ctx.lineCap="round";const pth=(dy)=>{ctx.beginPath();ctx.moveTo(cx-R*1.05,cy+dy);ctx.bezierCurveTo(cx-R*.4,cy-R*.5+dy,cx+R*.2,cy+R*.45+dy,cx+R*1.05,cy-R*.15+dy)};
+ const dz=o&&z?R*.32:0;
+ if(o){ctx.strokeStyle="#d4af37";ctx.shadowColor="#d4af37";ctx.shadowBlur=14;pth(-dz);ctx.stroke();ctx.shadowBlur=0}
+ if(z){ctx.strokeStyle=C.fun+"77";ctx.setLineDash([3,9]);ctx.lineWidth=2;pth(dz);ctx.stroke();ctx.setLineDash([])}
+ txt(o&&z?"golden seam: “so”; dotted: the crack is plastered over with “but”":o?"the seam is visible: the dark has been transformed":z?"the crack is plastered over: no trace left":"no seam visible yet",cx,H-16,o&&!z?C.flu:z&&!o?C.fun:C.mut,"600 14px Commissioner, system-ui");
+ ctx.lineCap="butt";txt("kintsugi",cx,cy-R-18,C.mut,"700 14px Manrope, system-ui")},
+(W,H,t)=>{const k=(st.r??60)/100;const x0=24,x1=W-24,cy=H/2-8,hw=H*.27;
+ ctx.fillStyle="#ffffff08";ctx.fillRect(x0,cy-hw,x1-x0,hw*2);ctx.strokeStyle=C.fun;ctx.lineWidth=2;[cy-hw,cy+hw].forEach(y=>{ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke()});
+ txt("limit of the body",x0+60,cy-hw-14,C.fun,"600 13.5px Commissioner, system-ui");txt("limit of reality",x0+76,cy+hw+14,C.fun,"600 13.5px Commissioner, system-ui");
+ const want=k*hw*1.8;ctx.strokeStyle=C.cob;ctx.setLineDash([5,6]);ctx.lineWidth=1.5;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.beginPath();let hit=false;for(let x=x0;x<=x1;x+=3){let y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;if(Math.abs(y-cy)>hw-4){hit=true;y=cy+Math.sign(y-cy)*(hw-4)}x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();
+ txt(hit?"narrative wants more than body and reality allow: here it runs up against the limit":"narrative steers behaviour within limits: rewriting works",W/2,H-14,hit?C.fun:C.flu,"600 13.5px Commissioner, system-ui");
+ const lx=Math.min(W-150,x1-70);txt("desired narrative",lx,cy-hw+16,C.cob,"500 13px Commissioner, system-ui")},
+(W,H,t)=>{const sel=st.v==null?-1:+st.v;const cols=[C.fun,C.cob,C.flu],names=["separates","connects","sews"],subs=["shibboleth","a private language of two","cadence and “so”"];
+ const w=(W-40)/3;names.forEach((n,k)=>{const x=20+w*k+w/2,y=H*.42,r=Math.min(w*.36,H*.26);ctx.globalAlpha=sel<0||sel===k?1:.25;ctx.strokeStyle=cols[k];ctx.lineWidth=3;
+  if(k===0){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*1.1,y+r*.3);ctx.lineTo(x-r*.2,y+r*.3);ctx.stroke()}
+  if(k===1){ctx.beginPath();ctx.arc(x-r*.38,y,r*.7,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x+r*.38,y,r*.7,0,7);ctx.stroke()}
+  if(k===2){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.strokeStyle="#d4af37";ctx.beginPath();ctx.moveTo(x-r*.95,y+r*.2);ctx.bezierCurveTo(x-r*.3,y-r*.4,x+r*.2,y+r*.4,x+r*.95,y-r*.1);ctx.stroke()}
+  txt(n,x,y+r+26,cols[k],"800 18px Manrope, system-ui");txt(subs[k],x,y+r+48,C.mut,"500 13.5px Commissioner, system-ui");ctx.globalAlpha=1})}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM||cur===0)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+</script>
+</body>
+</html>

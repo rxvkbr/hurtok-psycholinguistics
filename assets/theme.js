@@ -6,9 +6,9 @@
   function set(t) { root.dataset.theme = t; try { localStorage.setItem(K, t); } catch (e) {} label(); }
   function label() {
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-      var light = root.dataset.theme === "light";
-      b.textContent = light ? "☾ Темна" : "☀ Світла";
-      b.setAttribute("aria-label", light ? "Увімкнути темну тему" : "Увімкнути світлу тему");
+      var light = root.dataset.theme === "light", en = (root.lang || "").indexOf("en") === 0;
+      b.textContent = light ? (en ? "☾ Dark" : "☾ Темна") : (en ? "☀ Light" : "☀ Світла");
+      b.setAttribute("aria-label", light ? (en ? "Switch to dark theme" : "Увімкнути темну тему") : (en ? "Switch to light theme" : "Увімкнути світлу тему"));
     });
   }
   root.dataset.theme = get();

@@ -1,47 +1,227 @@
 {
-  "site": "https://andrew-amand.webflow.io/psycholinguistics/all-articles",
-  "base": "https://andrew-amand.webflow.io",
-  "ua": [
-    ["Первинна Аксіома Психолінгвістики", "/psyholingvistyka/pervinna-aksioma-psiholingvistiki", "ZQyVi6FBHkk"],
-    ["Психолінгвістична Архітектура Свідомості", "/psyholingvistyka/psiholingvistichna-struktura-svidomosti", "Z9fOHIRUFBk"],
-    ["Метафікція та конструювання «поточної правди» про себе", "/psyholingvistyka/metafikciya-ta-konstruyuvannya-potochnoyi-pravdi-pro-sebe", "GTEiSvyLALU"],
-    ["Ясновидіння, або Сприйняття інформації поза метафікційними елементами", "/psyholingvistyka/yasnovydinnia-abo-spriynyattya-informaciyi-poza-metafikciynimi-elementami", "vOgDDtn3vqM"],
-    ["Враження, або Зовнішнє порушення бар'єрів Его", "/psyholingvistyka/vrazhennya-abo-zovnishnie-porushennya-bar-ieriv-ego-mehanizmi-fiziologiya-patologiya-y-apercepciya", "8AcndRX9Jo4"],
-    ["Сучасні Закляття, або Приховані сенси слів", "/psyholingvistyka/suchasni-zaklyattya-abo-prihovani-sensi-sliv", "z7DvQZEPyL0"],
-    ["Розвиток ґендеру та його вираження, або Транс-/цис- маскулінність/фемінність", "/psyholingvistyka/rozvitok-g-enderu-ta-yogo-virazhennya-abo-trans--cis--maskulinnist-feminnist", "64mXYaXzKAU"],
-    ["Тотемізм в українській мові, або Про колективне несвідоме", "/psyholingvistyka/totemizm-v-ukrainskii-movi-abo-pro-kolektivne-nesvidome", "2a-1cjasQqM"],
-    ["Як нас всіх пробудила Корона, або Про ольфакторний психолінгвістичний reset в колективному несвідомому", "/psyholingvistyka/yak-nas-vsih-probudyla-korona", "dQ0AbWWlLXA"],
-    ["Градація Саморуйнівних Паттернів", "/psyholingvistyka/gradaciya-samoruinivnih-patterniv", "9c3ata2PDlw"],
-    ["Самогазлайтинг та Саморуйнування, або Про тренувальні механізми мозку", "/psyholingvistyka/samogazlayting-ta-camoruynuvannya", "_WMVHGqZO5g"],
-    ["Sky Ferreira — «Everything is Embarrassing»: Психолінгвістична гра займенниками", "/psyholingvistyka/sky-ferreira----everything-is-embarrassing-psiholingvistichna-gra-zaymennikami", "TEKgShkD5kQ"],
-    ["Homo ludens, або Гра як інструмент перевірки меж реальності", "/psyholingvistyka/homo-ludens", "PhjfPs6T6cI"],
-    ["Редукція як захисний механізм психіки, або Як ми применшуємо будь-що", "/psyholingvistyka/redukciya-yak-zahysnyi-mehanizm-psihiky", null],
-    ["Behold! або Як ми несвідомо привертаємо увагу", "/psyholingvistyka/behold", null],
-    ["Криптографія мовлення, або Як ми приховуємо інформацію в словах", "/psyholingvistyka/kriptografiya-movlennya-abo-yak-mi-prihovuiemo-informaciyu-v-slovah", "0WrXDs7-0qs"],
-    ["Сузір'я Психеї, або Як наші травми зцілюються", "/psyholingvistyka/suzir-ya-psiheyi", "PpbqA0Y2rmE"],
-    ["Батько як демонічна фігура, або Про мовні бар'єри", "/psyholingvistyka/batko-yak-demonichna-figura-abo-pro-movni-bar-ieri", null],
-    ["On the works of John Waters — Hairspray 1988", "/psyholingvistyka/on-the-works-of-john-waters", null],
-    ["Рецензія на виставу «Володар мух» в Дикому театрі · 30.8.25", "/psyholingvistyka/recenziya-na-vistavu-volodar-muh-v-dikomu-teatri-30-8-25", null],
-    ["Death is letting go of control over your body · 31.8.2025", "/psyholingvistyka/death-is-letting-go-of-control-over-your-body-31-8-2025", null],
-    ["Ґендерні студії, або Всі жінки — Ґейкині · 2.9.2025", "/psyholingvistyka/g-enderni-studiyi-abo-vsi-zhinki----g-eykini-1-9-2025", null],
-    ["Межовий розлад особистості з точки зору психолінгвістики", "/psyholingvistyka/mezhovyi-rozlad-osobystosti", null],
-    ["Перший Психолінгвістичний Диктант", "/psyholingvistyka/pershiy-psiholingvistichniy-diktant", null]
+ "site": "https://andrew-amand.webflow.io/psycholinguistics/all-articles",
+ "base": "https://andrew-amand.webflow.io",
+ "ua": [
+  [
+   "Первинна Аксіома Психолінгвістики",
+   "/psyholingvistyka/pervinna-aksioma-psiholingvistiki",
+   "ZQyVi6FBHkk",
+   "The Primary Axiom of Psycholinguistics"
   ],
-  "en": [
-    ["The Primary Axiom of Psycholinguistics: Every Action, Move, and Thought are an Act of Communication", "/psycholinguistics/primary-axiom-of-psycholinguistics", "ILvHnrpdtTA"],
-    ["The Psycholinguistic Architecture of Consciousness: Understanding the Prism Metaphor", "/psycholinguistics/the-psycholinguistic-architecture-of-consciousness-understanding-the-prism-metaphor", "WsWQsilcXuw"],
-    ["Mechanics of Perception in Artificial and Biological Models", "/psycholinguistics/mechanics-of-perception-in-artificial-and-biological-models", null],
-    ["Metafiction and the Construction of “Current Truth” About Oneself", "/psycholinguistics/metafiction-and-the-construction-of-current-truth-about-oneself", "paikiFx9zhk"],
-    ["Clairvoyance: Perception and Information Processing Beyond Metafictional Elements", "/psycholinguistics/clairvoyance-perception-and-information-processing-beyond-metafictional-elements", null],
-    ["Religious Symbols Across Cultures and How Sacred Optics Shape Human Perception", "/psycholinguistics/religious-symbols-across-cultures-and-how-sacred-optics-shape-human-perception", null],
-    ["Memory Creation and Suppression as Key Learning Mechanisms of the Psyche", "/psycholinguistics/memory-creation-and-suppression-as-key-learning-mechanisms-of-the-psyche", null],
-    ["Attention as a Main Psychointeractive Currency", "/psycholinguistics/attention-as-a-main-psychointeractive-currency", null],
-    ["Information Coding in Speech Articulation: Neural Mechanisms of Artistic Performance", "/psycholinguistics/information-coding-in-speech-articulation", null],
-    ["Auditory Perception, Sound Reception, and Wordbuilding", "/psycholinguistics/auditory-perception-sound-reception-and-wordbuilding", null],
-    ["Speech Patterns — Norm and Pathology", "/psycholinguistics/speech-patterns-norm-and-pathology", null],
-    ["The Emotional Weight of Words Across Cultures", "/psycholinguistics/emotional-weight-of-words-across-cultures", null],
-    ["Media as Psycholinguistic Outlets", "/psycholinguistics/media-as-psycholinguistic-outlets", null],
-    ["Trans-/Cis- Masculinity/Femininity: Gender Development and Expression", "/psycholinguistics/trans--cis--masculinity-femininity-gender-development-and-expression", null],
-    ["Gradation of Self-Destructive Patterns: From Timid to Extreme", "/psycholinguistics/gradation-of-self-destructive-patterns", null]
+  [
+   "Психолінгвістична Архітектура Свідомості",
+   "/psyholingvistyka/psiholingvistichna-struktura-svidomosti",
+   "Z9fOHIRUFBk",
+   "The Psycholinguistic Architecture of Consciousness"
+  ],
+  [
+   "Метафікція та конструювання «поточної правди» про себе",
+   "/psyholingvistyka/metafikciya-ta-konstruyuvannya-potochnoyi-pravdi-pro-sebe",
+   "GTEiSvyLALU",
+   "Metafiction and the Construction of a “Current Truth” About Oneself"
+  ],
+  [
+   "Ясновидіння, або Сприйняття інформації поза метафікційними елементами",
+   "/psyholingvistyka/yasnovydinnia-abo-spriynyattya-informaciyi-poza-metafikciynimi-elementami",
+   "vOgDDtn3vqM",
+   "Clairvoyance, or Perceiving Information Beyond Metafictional Elements"
+  ],
+  [
+   "Враження, або Зовнішнє порушення бар'єрів Его",
+   "/psyholingvistyka/vrazhennya-abo-zovnishnie-porushennya-bar-ieriv-ego-mehanizmi-fiziologiya-patologiya-y-apercepciya",
+   "8AcndRX9Jo4",
+   "Impression, or the External Breach of the Ego's Barriers"
+  ],
+  [
+   "Сучасні Закляття, або Приховані сенси слів",
+   "/psyholingvistyka/suchasni-zaklyattya-abo-prihovani-sensi-sliv",
+   "z7DvQZEPyL0",
+   "Modern Spells, or the Hidden Meanings of Words"
+  ],
+  [
+   "Розвиток ґендеру та його вираження, або Транс-/цис- маскулінність/фемінність",
+   "/psyholingvistyka/rozvitok-g-enderu-ta-yogo-virazhennya-abo-trans--cis--maskulinnist-feminnist",
+   "64mXYaXzKAU",
+   "Gender Development and Expression, or Trans-/Cis- Masculinity/Femininity"
+  ],
+  [
+   "Тотемізм в українській мові, або Про колективне несвідоме",
+   "/psyholingvistyka/totemizm-v-ukrainskii-movi-abo-pro-kolektivne-nesvidome",
+   "2a-1cjasQqM",
+   "Totemism in the Ukrainian Language, or On the Collective Unconscious"
+  ],
+  [
+   "Як нас всіх пробудила Корона, або Про ольфакторний психолінгвістичний reset в колективному несвідомому",
+   "/psyholingvistyka/yak-nas-vsih-probudyla-korona",
+   "dQ0AbWWlLXA",
+   "How Corona Woke Us All Up, or An Olfactory Psycholinguistic Reset in the Collective Unconscious"
+  ],
+  [
+   "Градація Саморуйнівних Паттернів",
+   "/psyholingvistyka/gradaciya-samoruinivnih-patterniv",
+   "9c3ata2PDlw",
+   "The Gradation of Self-Destructive Patterns"
+  ],
+  [
+   "Самогазлайтинг та Саморуйнування, або Про тренувальні механізми мозку",
+   "/psyholingvistyka/samogazlayting-ta-camoruynuvannya",
+   "_WMVHGqZO5g",
+   "Self-Gaslighting and Self-Destruction, or the Brain's Training Mechanisms"
+  ],
+  [
+   "Sky Ferreira — «Everything is Embarrassing»: Психолінгвістична гра займенниками",
+   "/psyholingvistyka/sky-ferreira----everything-is-embarrassing-psiholingvistichna-gra-zaymennikami",
+   "TEKgShkD5kQ",
+   "Sky Ferreira — “Everything is Embarrassing”: a Psycholinguistic Play of Pronouns"
+  ],
+  [
+   "Homo ludens, або Гра як інструмент перевірки меж реальності",
+   "/psyholingvistyka/homo-ludens",
+   "PhjfPs6T6cI",
+   "Homo ludens, or Play as a Tool for Testing the Limits of Reality"
+  ],
+  [
+   "Редукція як захисний механізм психіки, або Як ми применшуємо будь-що",
+   "/psyholingvistyka/redukciya-yak-zahysnyi-mehanizm-psihiky",
+   null,
+   "Reduction as a Defence Mechanism of the Psyche, or How We Belittle Anything"
+  ],
+  [
+   "Behold! або Як ми несвідомо привертаємо увагу",
+   "/psyholingvistyka/behold",
+   null,
+   "Behold! or How We Unconsciously Attract Attention"
+  ],
+  [
+   "Криптографія мовлення, або Як ми приховуємо інформацію в словах",
+   "/psyholingvistyka/kriptografiya-movlennya-abo-yak-mi-prihovuiemo-informaciyu-v-slovah",
+   "0WrXDs7-0qs",
+   "The Cryptography of Speech, or How We Hide Information in Words"
+  ],
+  [
+   "Сузір'я Психеї, або Як наші травми зцілюються",
+   "/psyholingvistyka/suzir-ya-psiheyi",
+   "PpbqA0Y2rmE",
+   "The Constellation of the Psyche, or How Our Traumas Heal"
+  ],
+  [
+   "Батько як демонічна фігура, або Про мовні бар'єри",
+   "/psyholingvistyka/batko-yak-demonichna-figura-abo-pro-movni-bar-ieri",
+   null,
+   "The Father as a Demonic Figure, or On Language Barriers"
+  ],
+  [
+   "On the works of John Waters — Hairspray 1988",
+   "/psyholingvistyka/on-the-works-of-john-waters",
+   null,
+   "On the works of John Waters — Hairspray 1988"
+  ],
+  [
+   "Рецензія на виставу «Володар мух» в Дикому театрі · 30.8.25",
+   "/psyholingvistyka/recenziya-na-vistavu-volodar-muh-v-dikomu-teatri-30-8-25",
+   null,
+   "A Review of “Lord of the Flies” at the Wild Theatre · 30.8.25"
+  ],
+  [
+   "Death is letting go of control over your body · 31.8.2025",
+   "/psyholingvistyka/death-is-letting-go-of-control-over-your-body-31-8-2025",
+   null,
+   "Death is letting go of control over your body · 31.8.2025"
+  ],
+  [
+   "Ґендерні студії, або Всі жінки — Ґейкині · 2.9.2025",
+   "/psyholingvistyka/g-enderni-studiyi-abo-vsi-zhinki----g-eykini-1-9-2025",
+   null,
+   "Gender Studies, or «Всі жінки — Ґейкині» · 2.9.2025"
+  ],
+  [
+   "Межовий розлад особистості з точки зору психолінгвістики",
+   "/psyholingvistyka/mezhovyi-rozlad-osobystosti",
+   null,
+   "Borderline Personality Disorder from a Psycholinguistic Perspective"
+  ],
+  [
+   "Перший Психолінгвістичний Диктант",
+   "/psyholingvistyka/pershiy-psiholingvistichniy-diktant",
+   null,
+   "The First Psycholinguistic Dictation"
   ]
+ ],
+ "en": [
+  [
+   "The Primary Axiom of Psycholinguistics: Every Action, Move, and Thought are an Act of Communication",
+   "/psycholinguistics/primary-axiom-of-psycholinguistics",
+   "ILvHnrpdtTA"
+  ],
+  [
+   "The Psycholinguistic Architecture of Consciousness: Understanding the Prism Metaphor",
+   "/psycholinguistics/the-psycholinguistic-architecture-of-consciousness-understanding-the-prism-metaphor",
+   "WsWQsilcXuw"
+  ],
+  [
+   "Mechanics of Perception in Artificial and Biological Models",
+   "/psycholinguistics/mechanics-of-perception-in-artificial-and-biological-models",
+   null
+  ],
+  [
+   "Metafiction and the Construction of “Current Truth” About Oneself",
+   "/psycholinguistics/metafiction-and-the-construction-of-current-truth-about-oneself",
+   "paikiFx9zhk"
+  ],
+  [
+   "Clairvoyance: Perception and Information Processing Beyond Metafictional Elements",
+   "/psycholinguistics/clairvoyance-perception-and-information-processing-beyond-metafictional-elements",
+   null
+  ],
+  [
+   "Religious Symbols Across Cultures and How Sacred Optics Shape Human Perception",
+   "/psycholinguistics/religious-symbols-across-cultures-and-how-sacred-optics-shape-human-perception",
+   null
+  ],
+  [
+   "Memory Creation and Suppression as Key Learning Mechanisms of the Psyche",
+   "/psycholinguistics/memory-creation-and-suppression-as-key-learning-mechanisms-of-the-psyche",
+   null
+  ],
+  [
+   "Attention as a Main Psychointeractive Currency",
+   "/psycholinguistics/attention-as-a-main-psychointeractive-currency",
+   null
+  ],
+  [
+   "Information Coding in Speech Articulation: Neural Mechanisms of Artistic Performance",
+   "/psycholinguistics/information-coding-in-speech-articulation",
+   null
+  ],
+  [
+   "Auditory Perception, Sound Reception, and Wordbuilding",
+   "/psycholinguistics/auditory-perception-sound-reception-and-wordbuilding",
+   null
+  ],
+  [
+   "Speech Patterns — Norm and Pathology",
+   "/psycholinguistics/speech-patterns-norm-and-pathology",
+   null
+  ],
+  [
+   "The Emotional Weight of Words Across Cultures",
+   "/psycholinguistics/emotional-weight-of-words-across-cultures",
+   null
+  ],
+  [
+   "Media as Psycholinguistic Outlets",
+   "/psycholinguistics/media-as-psycholinguistic-outlets",
+   null
+  ],
+  [
+   "Trans-/Cis- Masculinity/Femininity: Gender Development and Expression",
+   "/psycholinguistics/trans--cis--masculinity-femininity-gender-development-and-expression",
+   null
+  ],
+  [
+   "Gradation of Self-Destructive Patterns: From Timid to Extreme",
+   "/psycholinguistics/gradation-of-self-destructive-patterns",
+   null
+  ]
+ ]
 }

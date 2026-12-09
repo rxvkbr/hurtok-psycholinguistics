@@ -8,3 +8,4 @@
 .theme-btn:hover{border-color:var(--acc)}
 .c-lime{--acc:var(--lime);--acc2:var(--cobalt)}.c-cobalt{--acc:var(--cobalt);--acc2:var(--teal)}.c-orange{--acc:var(--orange);--acc2:var(--amber)}
 .c-violet{--acc:var(--violet);--acc2:var(--rose)}.c-teal{--acc:var(--teal);--acc2:var(--lime)}.c-amber{--acc:var(--amber);--acc2:var(--orange)}.c-rose{--acc:var(--rose);--acc2:var(--violet)}
+a.theme-btn{display:inline-flex;align-items:center;text-decoration:none}

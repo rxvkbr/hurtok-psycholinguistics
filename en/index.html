@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Normopsycholinguistics Circle: lectures</title>
+<meta name="description" content="An open library of interactive lectures, articles, corpus volumes and videos from Andrew Amand's podcast “Normopsycholinguistics Circle”.">
+<meta property="og:title" content="Normopsycholinguistics Circle">
+<meta property="og:description" content="Interactive lectures, articles, corpus volumes and videos, open to everyone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxvkbr.github.io/hurtok-psycholinguistics/en/">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="uk" href="../">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(90% 50% at 50% 0%,color-mix(in srgb,var(--cobalt) 14%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:17px/1.65 "Commissioner",system-ui,sans-serif;transition:background-color .2s,color .2s}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px clamp(18px,5vw,40px) 64px}
+.topbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:18px}
+.snellen{display:grid;gap:2px;justify-items:start;margin-bottom:26px;letter-spacing:.12em}
+.snellen span{font:800 1em/1 "Manrope",sans-serif}
+.snellen span:nth-child(1){font-size:54px;color:var(--lime)}
+.snellen span:nth-child(2){font-size:34px;color:var(--cobalt)}
+.snellen span:nth-child(3){font-size:21px;color:var(--orange)}
+.snellen span:nth-child(4){font-size:13px;color:var(--violet)}
+h1{font:800 clamp(32px,5.4vw,58px)/1.04 "Manrope",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);max-width:62ch;margin:0}
+.lede em{color:var(--lime);font-style:normal;font-weight:600}
+.meta{color:var(--mut);font-size:14.5px;margin-top:16px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{--acc:var(--c);display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);text-decoration:none;font:700 14px "Manrope",sans-serif}
+.jump a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+section{margin-top:58px}
+section>h2{display:flex;align-items:center;gap:12px;font:800 14px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+section>h2::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--acc)}
+.cycle{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.cycle b{color:var(--ink);font-weight:600}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:20px 22px;display:grid;gap:8px;align-content:start;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -18px var(--acc)}
+.card.next{border-style:dashed;border-left-style:solid}
+.tag{font:700 12.5px "Manrope",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.card h3{font:800 clamp(20px,2.6vw,26px)/1.18 "Manrope",sans-serif;margin:0}
+.card h3 small{display:block;font:500 16px "Commissioner",sans-serif;color:var(--mut);margin-top:4px}
+.card p{margin:0;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--sunk)}
+.btn.primary{border-color:var(--acc);color:var(--on-acc);background:var(--acc)}
+.btn:hover{border-color:var(--acc)}
+.btn.ghost{color:var(--mut);border-style:dashed}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.three div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--soft)}
+.three b{display:block;color:var(--c);font:800 15px "Manrope",sans-serif}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.about{background:var(--sunk);border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:var(--soft)}
+.about p{margin:0 0 10px}.about p:last-child{margin:0}
+footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="theme-btn" href="../" hreflang="uk" style="display:inline-flex;align-items:center;text-decoration:none">UA</a><button class="theme-btn" data-theme-toggle>Theme</button></div>
+  <header>
+    <div class="snellen" aria-hidden="true"><span>C</span><span>I R</span><span>C L E</span><span>N O R M</span></div>
+    <h1>Normopsycholinguistics Circle</h1>
+    <p class="lede">An open library of lectures, articles, corpus volumes and videos. Every new lecture here is <em>interactive</em>: scenes with figures, navigation by a Snellen chart, and next to it the article and the reading script.</p>
+    <p class="meta">Andrew Amand · the Circle was declared publicly on 26 May 2026 · the videos are in Ukrainian, the texts are translated</p>
+    <nav class="jump" aria-label="Sections">
+      <a href="#tsykl-3" style="--c:var(--lime)">Cycle III · now</a>
+      <a href="#tsykl-2" style="--c:var(--cobalt)">Cycle II</a>
+      <a href="#tsykl-1" style="--c:var(--violet)">Cycle I · 2025</a>
+      <a href="video/" style="--c:var(--orange)">Video archive</a>
+      <a href="#deklaratsii" style="--c:var(--rose)">Declarations</a>
+    </nav>
+  </header>
+
+  <section id="tsykl-3" class="c-lime">
+    <h2>Cycle III · winter 2026</h2>
+    <p class="cycle">The third cycle opened with the recording on psychoneural specificity. Up the spiral, towards scientific levels. Each lecture has three parts:</p>
+    <div class="three">
+      <div style="--c:var(--lime)"><b>Page</b>what you see in the recording</div>
+      <div style="--c:var(--cobalt)"><b>Article</b>the Circle's scholarly work</div>
+      <div style="--c:var(--orange)"><b>Script</b>for reading from a tablet</div>
+    </div>
+    <div class="grid">
+      <article class="card c-lime">
+        <div class="tag">Lecture 1 · Recorded · Volume 3, article 6 · December 2026</div>
+        <h3>Psychoneural Specificity<small>A Name for a Single Case</small></h3>
+        <p>How the term was born, its scientific neighbours, the order of reading the psycho- and the neural, diversity versus specificity, the norm, the role, and violence by optics.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/psykhoneironna-spetsyfichnist/">Lecture page</a>
+          <a class="btn" href="statti/psykhoneironna-spetsyfichnist/">Article</a>
+          <a class="btn" href="skrypty/psykhoneironna-spetsyfichnist/">Tablet script</a>
+          <a class="btn" href="https://youtu.be/4ufLFWqDGgQ">▶ Recording (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card next c-orange">
+        <div class="tag">Lecture 2 · Next, not yet recorded</div>
+        <h3>Threshold and Seam<small>Where Language Separates, Connects and Sews</small></h3>
+        <p>The shibboleth, a private language of two, panpsychism and the combination problem, the cadence of the speech stream, a seam detector in a sentence, narrative within the limits of the body.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/porig-i-shov/">Lecture page</a>
+          <a class="btn" href="statti/porig-i-shov/">Article</a>
+          <a class="btn" href="skrypty/porig-i-shov/">Tablet script</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tsykl-2" class="c-cobalt">
+    <h2>Cycle II · from 26 May 2026</h2>
+    <p class="cycle">The “Normopsycholinguistics Circle” podcast, declared on 26 May 2026: ten video lectures and the volumes of the corpus, each on its own page and in its own colour.</p>
+    <div class="grid" style="margin-bottom:16px">
+      <article class="card c-cobalt">
+        <div class="tag">10 video lectures · podcast on YouTube · in Ukrainian</div>
+        <h3>Video lectures of the second cycle<small>From “Adaptation” to “Why I Write Science in Ukrainian”</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="video/#tsykl-2">Watch</a>
+          <a class="btn" href="https://www.youtube.com/playlist?list=PLAYNLv2scx_kSu8CZ6How7Ii9yMtcU4Jg">Podcast ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="grid two">
+<!--TOMY-->
+    </div>
+  </section>
+
+  <section id="tsykl-1" class="c-violet">
+    <h2>Cycle I · summer 2025</h2>
+    <p class="cycle">“Psycholinguistics 101”: the first cycle, from which the Circle grew. My first website was its showcase.</p>
+    <div class="grid">
+      <article class="card c-violet">
+        <div class="tag">39 articles · in English and Ukrainian · 18 videos</div>
+        <h3>Psycholinguistics 101<small>The primary axiom, the architecture of consciousness, metafiction, spells, totemism…</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="tsykl-1/">All articles and videos of the cycle</a>
+          <a class="btn" href="https://andrew-amand.webflow.io/psycholinguistics/all-articles">First website ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="video" class="c-orange">
+    <h2>Video archive</h2>
+    <div class="grid">
+      <article class="card c-orange">
+        <div class="tag">58 recordings on YouTube · in Ukrainian</div>
+        <h3>All the Circle's lectures on video<small>Cycles I–III and the “Psycholinguistics Circle” podcast</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="video/">Watch</a>
+          <a class="btn" href="https://www.youtube.com/@andrew_amand">Channel ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="deklaratsii" class="c-rose">
+    <h2>Declarations</h2>
+    <p class="cycle">The value documents on which the corpus stands.</p>
+    <div class="grid">
+<!--DEKL-->
+    </div>
+  </section>
+
+  <section class="c-teal">
+    <h2>About the Circle</h2>
+    <div class="about">
+      <p>The aim of the Circle is to build the corpus of normopsycholinguistics.</p>
+      <p>Our value apparatus is the declaration of pathopsycholinguistics, because value has to come from pathology, not from the norm. This is the author's view.</p>
+    </div>
+  </section>
+
+  <footer>© Andrew Amand. The materials are open for reading and sharing with a link to the author. · <a href="https://github.com/rxvkbr/hurtok-psycholinguistics">Site source on GitHub</a></footer>
+</div>
+</body>
+</html>

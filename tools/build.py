@@ -19,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["index.html", "404.html", "favicon.svg", "assets", "lektsii", "teksty", ".nojekyll"]
+COPY = ["404.html", "favicon.svg", "assets", "teksty", ".nojekyll"]
 
 
 def front_matter(text):
@@ -35,25 +35,26 @@ def front_matter(text):
 
 
 PAGE = """<!DOCTYPE html>
-<html lang="uk" class="{color}">
+<html lang="{lang}" class="{color}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Гурток нормопсихолінгвістики</title>
+<title>{title} · {t_site}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<script src="../../assets/theme.js"></script>
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<script src="{up}assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/base.css">
-<link rel="stylesheet" href="../../assets/read.css">
+<link rel="stylesheet" href="{up}assets/base.css">
+<link rel="stylesheet" href="{up}assets/read.css">
+{alternate}
 </head>
 <body>
 <div class="bar" id="bar"></div>
 <div class="app">
 <aside>
-  <div class="top"><a class="home" href="../../">← Гурток</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
+  <div class="top"><a class="home" href="../../">{t_home_short}</a><span><a class="theme-btn lang" href="{alt}" hreflang="{alt_lang}">{alt_label}</a> <button class="theme-btn" data-theme-toggle>Тема</button></span></div>
   {related}
   {toc}
 </aside>
@@ -67,7 +68,7 @@ PAGE = """<!DOCTYPE html>
 </article></main>
 </div>
 <div class="scrim" id="scrim"></div>
-<button class="navbtn" id="navbtn" aria-controls="side" aria-expanded="false">☰ Зміст<small id="where"></small></button>
+<button class="navbtn" id="navbtn" aria-controls="side" aria-expanded="false">☰ {t_toc}<small id="where"></small></button>
 <script>
 const side=document.querySelector("aside"),scrim=document.getElementById("scrim"),btn=document.getElementById("navbtn"),where=document.getElementById("where");
 side.id="side";
@@ -92,13 +93,13 @@ addEventListener("scroll",spy,{{passive:true}});spy();
 """
 
 SCRIPT = """<!DOCTYPE html>
-<html lang="uk">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Скрипт: {title}</title>
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>{t_script}: {title}</title>
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=PT+Serif:wght@400;700&display=swap">
@@ -123,11 +124,12 @@ p{{margin:0 0 1em}}
 </head>
 <body>
 <header>
-  <a href="../../" aria-label="До каталогу">←</a>
+  <a href="../../" aria-label="{t_back}">←</a>
   <span class="t">{title}</span>
-  <button id="minus" aria-label="Менший шрифт">A−</button>
-  <button id="plus" aria-label="Більший шрифт">A+</button>
-  <button id="theme" aria-label="Світла або темна тема">Тема</button>
+  <button id="minus" aria-label="{t_smaller}">A−</button>
+  <button id="plus" aria-label="{t_bigger}">A+</button>
+  <button id="theme" aria-label="{t_theme}">{t_theme_short}</button>
+  <a href="{alt}" hreflang="{alt_lang}">{alt_label}</a>
   {demo}
 </header>
 <nav class="jump" id="jump"></nav>
@@ -165,7 +167,7 @@ CARD = """    <article class="card c-{color}">
       <div class="tag">{kicker}</div>
       <h3>{title}{sub}</h3>
       {desc}
-      <div class="actions"><a class="btn primary" href="{folder}/{slug}/">Читати</a></div>
+      <div class="actions"><a class="btn primary" href="{folder}/{slug}/">{t_read}</a></div>
     </article>"""
 
 
@@ -188,32 +190,79 @@ def decorate(body):
     return "".join(p if p.startswith("<") else p.replace("δ", '<span class="d">δ</span>') for p in parts)
 
 
+UI = {
+    "uk": dict(t_site="Гурток нормопсихолінгвістики", t_home="← Гурток нормопсихолінгвістики", t_home_short="← Гурток",
+               t_toc="Зміст", t_read="Читати", t_script="Скрипт", t_back="До каталогу", t_smaller="Менший шрифт",
+               t_bigger="Більший шрифт", t_theme="Світла або темна тема", t_theme_short="Тема", t_demo="Сторінка ↗",
+               rel_lektsii="Сторінка для запису", rel_statti="Стаття", rel_skrypty="Скрипт для планшета",
+               rec_play="Відтворити запис лекції", rec_label="Запис лекції", play="Відтворити",
+               alt_lang="en", alt_label="EN", empty="Скоро з'явиться."),
+    "en": dict(t_site="Normopsycholinguistics Circle", t_home="← Normopsycholinguistics Circle", t_home_short="← Circle",
+               t_toc="Contents", t_read="Read", t_script="Script", t_back="Back to catalogue", t_smaller="Smaller text",
+               t_bigger="Larger text", t_theme="Light or dark theme", t_theme_short="Theme", t_demo="Page ↗",
+               rel_lektsii="Recording page", rel_statti="Article", rel_skrypty="Tablet script",
+               rec_play="Play the lecture recording", rec_label="Lecture recording", play="Play",
+               alt_lang="uk", alt_label="UA", empty="Coming soon."),
+}
+CTX = {}  # поточна мова: lang, src, dst, up
+
+
+def set_lang(lang):
+    CTX.clear()
+    CTX.update(lang=lang, ui=UI[lang],
+               src=ROOT if lang == "uk" else ROOT / "en",
+               dst=OUT if lang == "uk" else OUT / "en",
+               up="../../" if lang == "uk" else "../../../",
+               up1="../" if lang == "uk" else "../../")
+
+
+def alt_href(rel, depth, always=False):
+    """Посилання на ту саму сторінку іншою мовою; якщо її немає — на головну іншої мови."""
+    back = "../" * depth
+    if CTX["lang"] == "uk":
+        target = OUT / "en" / rel
+        exists = always or (ROOT / "en" / rel).exists() or (ROOT / "en" / (rel.rstrip("/") + ".md")).exists()
+        return back + "en/" + (rel if exists else "")
+    exists = always or (ROOT / rel).exists() or (ROOT / (rel.rstrip("/") + ".md")).exists()
+    return back + "../" + (rel if exists else "")
+
+
+def fmt(template, rel, depth, always=False, **kw):
+    ui = CTX["ui"]
+    alt = alt_href(rel, depth, always)
+    return template.format(lang=CTX["lang"], up=CTX["up"], up1=CTX["up1"], alt=alt,
+                           alternate=f'<link rel="alternate" hreflang="{ui["alt_lang"]}" href="{alt}">',
+                           **{k: v for k, v in ui.items()}, **kw)
+
+
 def related_links(meta, here):
     """Посилання між трьома частинами однієї лекції: сторінка, стаття, скрипт."""
     slug = meta.get("lecture")
     if not slug:
         return ""
-    items = [("lektsii", "Сторінка для запису"), ("statti", "Стаття"), ("skrypty", "Скрипт для планшета")]
-    links = [f'<a href="../../{d}/{slug}/">{name}</a>' for d, name in items
-             if d != here and ((ROOT / d / slug).is_dir() or (ROOT / d / f"{slug}.md").exists())]
+    ui, src = CTX["ui"], CTX["src"]
+    links = [f'<a href="../../{d}/{slug}/">{ui["rel_" + d]}</a>' for d in ("lektsii", "statti", "skrypty")
+             if d != here and ((src / d / slug).is_dir() or (src / d / f"{slug}.md").exists())]
     return '<div class="rel">' + "".join(links) + "</div>" if links else ""
 
 
 def video_block(vid):
     if not vid:
         return ""
-    return ('<div class="rec"><button data-id="' + vid + '" aria-label="Відтворити запис лекції" '
+    ui = CTX["ui"]
+    return ('<div class="rec"><button data-id="' + vid + '" aria-label="' + ui["rec_play"] + '" '
             'style="background-image:url(https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg)"></button>'
-            '<p>Запис лекції · <a href="https://youtu.be/' + vid + '">YouTube ↗</a></p></div>'
+            '<p>' + ui["rec_label"] + ' · <a href="https://youtu.be/' + vid + '">YouTube ↗</a></p></div>'
             '<script>document.querySelectorAll(".rec button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");'
             'f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1";f.allow="autoplay; encrypted-media; fullscreen";'
-            'f.allowFullscreen=true;f.title="Запис лекції";b.replaceWith(f);});</script>')
+            'f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.replaceWith(f);});</script>')
 
 
 def render(folder, template):
     """Перетворює folder/*.md на сторінки folder/<назва>/index.html. Повертає список (slug, meta)."""
     done = []
-    files = [f for f in sorted((ROOT / folder).glob("*.md")) if f.name.lower() != "readme.md"]
+    src, dst = CTX["src"], CTX["dst"]
+    files = [f for f in sorted((src / folder).glob("*.md")) if f.name.lower() != "readme.md"]
     for i, f in enumerate(files):
         meta, text = front_matter(f.read_text(encoding="utf-8"))
         slug = f.stem
@@ -224,9 +273,9 @@ def render(folder, template):
         color = pick_color(folder, slug, meta, i)
         meta["_color"] = color
         lec = meta.get("lecture")
-        demo = (f'<a href="../../lektsii/{lec}/" target="_blank" rel="noopener">Сторінка ↗</a>'
-                if lec and (ROOT / "lektsii" / lec).is_dir() else "")
-        page = template.format(
+        demo = (f'<a href="../../lektsii/{lec}/" target="_blank" rel="noopener">{CTX["ui"]["t_demo"]}</a>'
+                if lec and (src / "lektsii" / lec).is_dir() else "")
+        page = fmt(template, f"{folder}/{slug}/", 2,
             title=e("title") or slug,
             color="c-" + color,
             desc=e("description"),
@@ -239,7 +288,7 @@ def render(folder, template):
             body=body,
             sign=f'<p class="sign">{e("sign")}</p>' if meta.get("sign") else "",
         )
-        out = OUT / folder / slug / "index.html"
+        out = dst / folder / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         done.append((slug, meta))
@@ -252,6 +301,7 @@ def build_cards(folder):
         e = lambda k: html.escape(meta.get(k, ""))
         cards.append(CARD.format(
             kicker=e("kicker"), title=e("title") or slug, slug=slug, folder=folder, color=meta.get("_color", "lime"),
+            t_read=CTX["ui"]["t_read"],
             sub=f'<small>{e("subtitle")}</small>' if meta.get("subtitle") else "",
             desc=f'<p>{e("description")}</p>' if meta.get("description") else "",
         ))
@@ -259,14 +309,14 @@ def build_cards(folder):
 
 
 LIST = """<!DOCTYPE html>
-<html lang="uk" class="{color}">
+<html lang="{lang}" class="{color}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Гурток нормопсихолінгвістики</title>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/base.css">
+<title>{title} · {t_site}</title>
+<link rel="icon" href="{up1}favicon.svg" type="image/svg+xml">
+<script src="{up1}assets/theme.js"></script>
+<link rel="stylesheet" href="{up1}assets/base.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Commissioner:wght@400;500;600&display=swap">
@@ -297,7 +347,7 @@ h2:nth-of-type(even){{color:var(--acc2)}}
 </style>
 </head>
 <body><div class="wrap">
-<div class="top"><a class="home" href="../">← Гурток нормопсихолінгвістики</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
+<div class="top"><a class="home" href="../">{t_home}</a><span><a class="theme-btn" href="{alt}" hreflang="{alt_lang}">{alt_label}</a> <button class="theme-btn" data-theme-toggle>Тема</button></span></div>
 <h1>{title}</h1>
 <p class="lede">{lede}</p>
 {body}
@@ -316,42 +366,91 @@ document.querySelectorAll(".v button[data-id]").forEach(b=>b.addEventListener("c
 
 def tile(vid, title):
     t = html.escape(title)
-    return (f'<div class="v"><button data-id="{vid}" aria-label="Відтворити: {t}" '
+    return (f'<div class="v"><button data-id="{vid}" aria-label="{CTX["ui"]["play"]}: {t}" '
             f'style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"></button><p>{t}</p></div>')
 
 
 def build_video():
     d = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8"))
+    en = CTX["lang"] == "en"
     body = ""
     for g in d["groups"]:
-        body += f'<h2>{html.escape(g["title"])}</h2><p class="note">{html.escape(g.get("note",""))}</p><div class="grid">'
-        body += "".join(tile(v, t) for v, t in g["videos"]) + "</div>"
-    body += f'<p><a class="cta" href="{d["channel"]}">Увесь канал на YouTube</a></p>'
-    out = OUT / "video" / "index.html"
+        title, note = (g.get("title_en", g["title"]), g.get("note_en", g.get("note", ""))) if en else (g["title"], g.get("note", ""))
+        body += f'<h2 id="{g.get("id","")}">{html.escape(title)}</h2><p class="note">{html.escape(note)}</p><div class="grid">'
+        body += "".join(tile(v[0], v[2] if en and len(v) > 2 else v[1]) for v in g["videos"]) + "</div>"
+    body += f'<p><a class="cta" href="{d["channel"]}">{"The whole channel on YouTube" if en else "Увесь канал на YouTube"}</a></p>'
+    out = CTX["dst"] / "video" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LIST.format(title="Відеоархів", color="c-orange",
-        lede="Записи лекцій Гуртка з YouTube. Відео вантажиться лише після натискання.", body=body), encoding="utf-8")
+    out.write_text(fmt(LIST, "video/", 1, always=True, title="Video archive" if en else "Відеоархів", color="c-orange",
+        lede=("Recordings of the Circle's lectures on YouTube, in Ukrainian. A video loads only when you press play."
+              if en else "Записи лекцій Гуртка з YouTube. Відео вантажиться лише після натискання."), body=body), encoding="utf-8")
     return sum(len(g["videos"]) for g in d["groups"])
 
 
 def build_cycle1():
     d = json.loads((ROOT / "data" / "tsykl-1.json").read_text(encoding="utf-8"))
+    en = CTX["lang"] == "en"
     def rows(items):
         r = '<ul class="list">'
-        for t, path, vid in items:
-            links = f'<a href="{d["base"]}{path}">Текст</a>'
+        for it in items:
+            t, path, vid = it[0], it[1], it[2]
+            if en and len(it) > 3:
+                t = it[3]
+            links = f'<a href="{d["base"]}{path}">{"Text" if en else "Текст"}</a>'
             if vid:
-                links += f' <a href="https://www.youtube.com/watch?v={vid}">Відео</a>'
+                links += f' <a href="https://www.youtube.com/watch?v={vid}">{"Video" if en else "Відео"}</a>'
             r += f'<li><span class="t">{html.escape(t)}</span><span class="a">{links}</span></li>'
         return r + "</ul>"
-    body = ('<p><a class="cta" href="' + d["site"] + '">Відкрити перший сайт</a></p>'
-            '<h2>Українською</h2>' + rows(d["ua"]) + '<h2>English</h2>' + rows(d["en"]))
-    out = OUT / "tsykl-1" / "index.html"
+    if en:
+        body = ('<p><a class="cta" href="' + d["site"] + '">Open the first site</a></p>'
+                '<h2>In English</h2>' + rows(d["en"]) + '<h2>In Ukrainian (titles translated)</h2>' + rows(d["ua"]))
+        title, lede = "Cycle I · summer 2025", "“Psycholinguistics 101”: the first cycle, from which the Circle grew. The texts live on my first website and the recordings on YouTube."
+    else:
+        body = ('<p><a class="cta" href="' + d["site"] + '">Відкрити перший сайт</a></p>'
+                '<h2>Українською</h2>' + rows(d["ua"]) + '<h2>English</h2>' + rows(d["en"]))
+        title, lede = "Цикл I · літо 2025", "«Психолінгвістика 101»: перший цикл, з якого виріс Гурток. Тексти лежать на моєму першому сайті, а записи на YouTube."
+    out = CTX["dst"] / "tsykl-1" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LIST.format(title="Цикл I · літо 2025", color="c-violet",
-        lede="«Психолінгвістика 101»: перший цикл, з якого виріс Гурток. Тексти лежать на моєму першому сайті, а записи на YouTube.",
-        body=body), encoding="utf-8")
+    out.write_text(fmt(LIST, "tsykl-1/", 1, always=True, title=title, color="c-violet", lede=lede, body=body), encoding="utf-8")
     return len(d["ua"]) + len(d["en"])
+
+
+LANG_LINK = ('<a href="{href}" hreflang="{hl}" style="position:fixed;top:14px;right:14px;z-index:50;'
+             'padding:8px 14px;border-radius:999px;background:#111827;color:#e9eef5;border:1px solid #243047;'
+             'font:700 13px Manrope,system-ui,sans-serif;text-decoration:none">{label}</a>')
+
+
+def copy_lectures():
+    """Сторінки лекцій копіюються як є, плюс кнопка мови в куті."""
+    src, dst = CTX["src"] / "lektsii", CTX["dst"] / "lektsii"
+    if not src.is_dir():
+        return
+    for d in sorted(p for p in src.iterdir() if p.is_dir()):
+        h = (d / "index.html").read_text(encoding="utf-8")
+        rel = f"lektsii/{d.name}/"
+        link = LANG_LINK.format(href=alt_href(rel, 2), hl=CTX["ui"]["alt_lang"], label=CTX["ui"]["alt_label"])
+        h = h.replace("</body>", link + "\n</body>", 1)
+        (dst / d.name).mkdir(parents=True, exist_ok=True)
+        (dst / d.name / "index.html").write_text(h, encoding="utf-8")
+
+
+def build_lang(lang):
+    set_lang(lang)
+    src, dst = CTX["src"], CTX["dst"]
+    dst.mkdir(parents=True, exist_ok=True)
+    copy_lectures()
+    statti = render("statti", PAGE)
+    skrypty = render("skrypty", SCRIPT)
+    nvid = build_video()
+    ncyc = build_cycle1()
+    cards = build_cards("tomy")
+    dekl = build_cards("deklaratsii")
+    empty = f'    <p class="cycle">{CTX["ui"]["empty"]}</p>'
+    page = (src / "index.html").read_text(encoding="utf-8")
+    page = page.replace("<!--TOMY-->", "\n".join(cards) or empty)
+    page = page.replace("<!--DEKL-->", "\n".join(dekl) or empty)
+    (dst / "index.html").write_text(page, encoding="utf-8")
+    print(f"[{lang}] {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів, {len(dekl)} декларацій, {nvid} відео, {ncyc} статей циклу I")
 
 
 def main():
@@ -364,19 +463,10 @@ def main():
             shutil.copytree(src, OUT / name)
         elif src.exists():
             shutil.copy2(src, OUT / name)
-    statti = render("statti", PAGE)
-    skrypty = render("skrypty", SCRIPT)
-    nvid = build_video()
-    ncyc = build_cycle1()
-    cards = build_cards("tomy")
-    dekl = build_cards("deklaratsii")
-    index = OUT / "index.html"
-    empty = '    <p class="cycle">Скоро з\'явиться.</p>'
-    page = index.read_text(encoding="utf-8")
-    page = page.replace("<!--TOMY-->", "\n".join(cards) or empty)
-    page = page.replace("<!--DEKL-->", "\n".join(dekl) or empty)
-    index.write_text(page, encoding="utf-8")
-    print(f"Готово: {len(statti)} статей, {len(skrypty)} скриптів, {len(cards)} томів, {len(dekl)} декларацій, {nvid} відео, {ncyc} статей циклу I → {OUT}")
+    build_lang("uk")
+    if (ROOT / "en" / "index.html").exists():
+        build_lang("en")
+    print(f"Готово → {OUT}")
 
 
 if __name__ == "__main__":
