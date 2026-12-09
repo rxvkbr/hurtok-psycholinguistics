@@ -76,7 +76,7 @@
 | нульова дистанція | zero distance |
 | дужка, подвійна дужка | bracket, double bracket |
 | момент зацікавлення | moment of interest |
-| перегин | inflection (Том I), bend (Том II) — звести до одного |
+| перегин | transition point (рішення Андрія 09.12.2026; «дно перегину» = the bottom of the transition) |
 | емпатична рамка | empathic frame |
 | недоторканність D | inviolability of D |
 | метакут / метачитач | meta-angle / meta-reader |
@@ -87,7 +87,7 @@
 | нуль-контейнування | null-containment |
 | розприсвоєння | dis-appropriation |
 | самозасвідчення | self-attestation |
-| рівні Р1/Р2/Р3 | levels L1/L2/L3 |
+| рівні Р1/Р2/Р3 | levels R1/R2/R3 (R = reading level; L зайнята віссю λ) |
 | Свідок-опора / Свідок-зайвий | the Witness as support / the Witness as superfluous |
 | σ-агентний перехід | σ-agent transition |
 | заклинання | spell |

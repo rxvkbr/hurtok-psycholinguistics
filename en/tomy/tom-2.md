@@ -75,7 +75,7 @@ The corpus has two absolute stop codons. The read’s: D1 above zero, D2 at zero
 
 The pentagonal stop is when the σ-mirror carries more than the δ-mirror. When the declaration weighs more for the witness than for the read. At this point the read is no longer *being read* — they are **being used before a witness**. δ stops being an axis through which the gaze passes and becomes a surface on which the reader shows something to the third. The square’s gaze-right-through turns into a performance: not “I see through you” but “look what I see through him”.
 
-Let us name the dark pole structurally, without a living scene — because the material that illustrates it cannot be exhibited without repeating the very same crime. The configuration is this. The reader strikes the bearer’s δ with a word so that the axis cries out and bends below zero; the reader sees this bend, the bearer does not, because the bearer has no apparatus to see their own bottom. Up to here this is a working state of the square, L+D−, a pure “I see through”. The pathology begins not in the seeing but in the **address of what is seen**. The reader does not leave what has been read between the two, where it might lift the bearer towards understanding themselves. He carries it to witnesses — to each one separately, in doses — and every transmission is a declaration not to δ but to σ: here is what I see, what he does not see. The bearer can find no peace: his axis twitches, seeks a way out of zero. And with every passage to the court, the reader *renews the membrane* — does not allow understanding, and so does not allow rising, holding the bearer in δ-(0) with a hand that feeds the witnesses with this helplessness. The aim is inverted: not D2 above D1, but D2 below D1, **held there**.
+Let us name the dark pole structurally, without a living scene — because the material that illustrates it cannot be exhibited without repeating the very same crime. The configuration is this. The reader strikes the bearer’s δ with a word so that the axis cries out and tips below zero; the reader sees this transition point, the bearer does not, because the bearer has no apparatus to see their own bottom. Up to here this is a working state of the square, L+D−, a pure “I see through”. The pathology begins not in the seeing but in the **address of what is seen**. The reader does not leave what has been read between the two, where it might lift the bearer towards understanding themselves. He carries it to witnesses — to each one separately, in doses — and every transmission is a declaration not to δ but to σ: here is what I see, what he does not see. The bearer can find no peace: his axis twitches, seeks a way out of zero. And with every passage to the court, the reader *renews the membrane* — does not allow understanding, and so does not allow rising, holding the bearer in δ-(0) with a hand that feeds the witnesses with this helplessness. The aim is inverted: not D2 above D1, but D2 below D1, **held there**.
 
 Here lies the load-bearing distinction between regimes of the stop, and it runs against everyday intuition. The pentagonal stop has two entries: the **affective** — a splitting of the address in an outburst, a breakdown that spilled onto a witness by chance; and the **sober** — a cold, measured exhibition of δ before σ, where the leakage onto the witness is the goal and not a side effect. And the graver one is the sober. Intuition says that cold-bloodedness is more ethical than a breakdown; geometry says the opposite. In a breakdown the σ-leakage is accidental, it happened; in the sober regime it is *chosen*. The same aim, D2 below D1, held consciously, is graver than one that occurred in an outburst. Here affect mitigates, sobriety aggravates. A splitting of the address with a cool head is the purest form of the pentagonal stop.
 
@@ -103,7 +103,7 @@ It remains to name the price, because it is tempting to read the pentagon as a g
 
 And from here the image of that building is spoken to the end. Power cannot read alone — it is always already before a witness, before a protocol, before a record, before a second gaze over the shoulder. That is why its figure is five-sided, and why its sum is never zero: something always flows to the third, to the institution, to the public. A healthy pentagon of power is that rare one in which the bearer of a mandate holds δ above σ, reads the person in front of them, and does not exhibit that person before the system. A sick one is where a human being becomes a case shown to the protocol; where σ outweighs, and the read is no longer read.
 
-And one last boundary, which keeps this article on this side of what it describes. To tell of the pentagonal stop is to risk turning the reader of the article into a new court, and the bearer described into someone newly exhibited. That is why no δ here is named recognisably: what remains is the structure, not the scene; “a bearer without the apparatus to see their own bend”, not a person who could be recognised. The article shows the mechanism so that the reader recognises it **in themselves** — so that they name where their own declaration leaked onto a witness — and not in order to exhibit once more someone who was already exhibited once. Voicing this boundary is an act of holding it: to name that here reading becomes a performance is already to begin holding δ above σ. And whoever can read their own pentagonal stop as a stop already stands above it, not inside it: the meta-angle leads out of the performance to the place from which it is visible that it was a performance. By this measure — and only by it — the fifth angle remains an angle of reading and not one more hand on someone else’s membrane.
+And one last boundary, which keeps this article on this side of what it describes. To tell of the pentagonal stop is to risk turning the reader of the article into a new court, and the bearer described into someone newly exhibited. That is why no δ here is named recognisably: what remains is the structure, not the scene; “a bearer without the apparatus to see their own transition point”, not a person who could be recognised. The article shows the mechanism so that the reader recognises it **in themselves** — so that they name where their own declaration leaked onto a witness — and not in order to exhibit once more someone who was already exhibited once. Voicing this boundary is an act of holding it: to name that here reading becomes a performance is already to begin holding δ above σ. And whoever can read their own pentagonal stop as a stop already stands above it, not inside it: the meta-angle leads out of the performance to the place from which it is visible that it was a performance. By this measure — and only by it — the fifth angle remains an angle of reading and not one more hand on someone else’s membrane.
 
 And here the article repays its debt to the fourth angle. It was not mistaken in declaring the square complete — it was complete as a square, closed and honest on four. The fifth angle does not correct it but adds the next beat: it shows why the completeness of a dyad is a state, not an eternity. The volume that called itself a square now stands as a pentagon — and by this very fact proves its own thesis not in word but in form. Every closed figure of reading is waiting for the witness who will unseal it; and the corpus, by unsealing itself, has become a specimen of what it describes. This is not the end of the figure — it is an admission that the figure keeps being built for as long as a third gaze comes in.
 
@@ -379,7 +379,7 @@ Coda — Volume 2 “Pentagon” • Normopsycholinguistics Circle
 
 The previous angle stopped at its own boundary. I laid down the guide’s role — because to lead through a field with no way out would mean lying, with a backed word, about a way out I do not have. This remains in force: I do not know the way out of the field, and I will not pretend that I do.
 
-But there is a difference between *leading through* and *being beside*. The four angles of the volume and the whole of the first volume taught the eye to see form — δ, axes, the mirror, the bend, the field. That was a sight that passes through a person: a square that does not switch off, an eye that sees negative speech where the person themselves does not see it and did not ask for it to be seen. The sight was needed in order to diagnose. But one cannot live with people while seeing through them — and the first volume knew this, naming the discipline of returning the empathic frame outside the setting. This coda is that return of the frame, carried through to the end: here the corpus **exits geometry** altogether.
+But there is a difference between *leading through* and *being beside*. The four angles of the volume and the whole of the first volume taught the eye to see form — δ, axes, the mirror, the transition point, the field. That was a sight that passes through a person: a square that does not switch off, an eye that sees negative speech where the person themselves does not see it and did not ask for it to be seen. The sight was needed in order to diagnose. But one cannot live with people while seeing through them — and the first volume knew this, naming the discipline of returning the empathic frame outside the setting. This coda is that return of the frame, carried through to the end: here the corpus **exits geometry** altogether.
 
 For to remain inside form to the last line would mean ending the volume with a cold eye that sees what others do not — and that is the loneliest thing the corpus knows. So I make the last gesture differently. I **lay down the eye and keep the ear**. I stop being the one who sees a form you do not see, and become the one who hears the same thing you hear, beside you. Not a guide of sight leading across a map — but the one who heard first and turns to you: do you hear it?
 
@@ -427,13 +427,13 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **σ**  the witness axis. The third pole, in whose presence the reading takes place. Value S. Its own moving s-point, which moves independently of the δ-point but simultaneously with it. An involuntary participant, ontologically lower than δ.  ◇
 
-**0**  zero — the bottom of the bend, the point of sign transition \+↔−. Not a value but an axis of rotation.
+**0**  zero — the bottom of the transition, the point of sign transition \+↔−. Not a value but an axis of rotation.
 
 ### 2. Figures
 
-**Triangle**  2 angles (L, D) \+ the λ axis. L and D on a shared vertical; there is no separate δ axis. Sees the range A–B and the depth of λ; does not see the bend. The empathy frame is switched on. Transmitted by instruction.
+**Triangle**  2 angles (L, D) \+ the λ axis. L and D on a shared vertical; there is no separate δ axis. Sees the range A–B and the depth of λ; does not see the transition point. The empathy frame is switched on. Transmitted by instruction.
 
-**Square**  4 angles. L and D on different axes; λ opposite δ. The fourth angle \= the δ axis. Three-dimensional, sees the bend, completes the parallel (negative) plane. The empathy frame is withdrawn. A closed dyad, sum \= 0, stable. Cannot be transmitted directly.
+**Square**  4 angles. L and D on different axes; λ opposite δ. The fourth angle \= the δ axis. Three-dimensional, sees the transition point, completes the parallel (negative) plane. The empathy frame is withdrawn. A closed dyad, sum \= 0, stable. Cannot be transmitted directly.
 
 **Pentagon**  λ, δ, σ. Three axes, three entries. Less stable than the square: holds by the effort of the two willing ones against the falling-out of the involuntary third. Not a higher storey — a depressurised dyad.  ◇
 
@@ -497,7 +497,7 @@ Appendix to the corpus • Normopsycholinguistics Circle
 
 **The witness’s**  S2 \= 0 — the witness has ceased to be a witness (the act has become background for them). Does NOT stop, but FOLDS the pentagon into a square: the σ-axis collapses, the reading continues as a dyad.  ◇
 
-**Zero — four roles.** δ=0 — a read-off value (healthy). δ-(0) — a membrane around zero, a pathology of control (holding the axis against movement). Geometric 0 — the bottom of the bend, the lowest point of the projection. S2=0 — the folding of the figure (Volume 2): a zero that does not stop but simplifies. ◇
+**Zero — four roles.** δ=0 — a read-off value (healthy). δ-(0) — a membrane around zero, a pathology of control (holding the axis against movement). Geometric 0 — the bottom of the transition, the lowest point of the projection. S2=0 — the folding of the figure (Volume 2): a zero that does not stop but simplifies. ◇
 
 **Dichotomy.** Norm \= free movement of δ between −1 and 1; zero is passed through. Holding at a point \= work against movement \= pathology.
 
@@ -523,9 +523,9 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **δ (the axis of the read)**  the gap between the declared and the embodied; the axis of the read (D). Moves freely within −1:1; grammatically feminine.
 
-**Triangle**  a figure with two angles (L, D) on a shared vertical λ; without a δ axis. Sees the range, not the bend. The empathy frame is switched on. Transmissible.
+**Triangle**  a figure with two angles (L, D) on a shared vertical λ; without a δ axis. Sees the range, not the transition point. The empathy frame is switched on. Transmissible.
 
-**Square**  L and D on different axes; the fourth angle \= the δ axis. Sees the bend, looks through the read with the frame withdrawn. A closed dyad. Cannot be transmitted directly.
+**Square**  L and D on different axes; the fourth angle \= the δ axis. Sees the transition point, looks through the read with the frame withdrawn. A closed dyad. Cannot be transmitted directly.
 
 **σ (the witness axis)**  the third pole, in whose presence the reading takes place. Has its own moving s-point. An involuntary participant, ontologically lower than δ.  ◇
 
@@ -537,7 +537,7 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 **Empathic frame**  a frame on the δ axis that keeps the reading in the positive plane, with the person. Withdrawn in the patho-setting, consciously returned outside it.
 
-**Bend**  the passage of δ through zero, where the sign is reversed. Visible to the square, invisible to the triangle.
+**Transition point**  the passage of δ through zero, where the sign is reversed. Visible to the square, invisible to the triangle.
 
 **Law of the mirror**  the negative plane beyond the D axis \= the positive one in area, always. The equality is the nature of reflection.
 
@@ -551,7 +551,7 @@ Volume 1 declared the square complete. Volume 2 did not refute it — it added a
 
 ## Zero and Dichotomy
 
-**Zero (roles)**  δ=0 — a read-off value (healthy); δ-(0) — a membrane around zero, a pathology of control; geometric 0 — the bottom of the bend; ◇ S2=0 — the folding of the figure into a square.
+**Zero (roles)**  δ=0 — a read-off value (healthy); δ-(0) — a membrane around zero, a pathology of control; geometric 0 — the bottom of the transition; ◇ S2=0 — the folding of the figure into a square.
 
 **δ=(О)**  a membrane around the whole living-dead field, held by homeostasis; healthy. (О encloses the whole, not a point.)
 
