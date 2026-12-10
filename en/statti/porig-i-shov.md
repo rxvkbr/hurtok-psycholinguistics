@@ -3,7 +3,7 @@ title: Threshold and Seam
 subtitle: Where Language Separates, Connects and Sews
 kicker: Article · Cycle III
 lecture: porig-i-shov
-sign: Andrew Amand, Kyiv, December 2026
+sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 
 ## §0. Three Conversations in One Month
