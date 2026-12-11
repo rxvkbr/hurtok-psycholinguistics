@@ -3,6 +3,7 @@ title: Поріг і шов
 subtitle: Де мова відділяє, з'єднує і зшиває
 kicker: Стаття · Цикл III
 lecture: porig-i-shov
+video: VjrsRtD-2pk
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 
