@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сторож і той, кого люблять</title>
+<meta name="claude:search" content="Інтерактивна лекція «Сторож і той, кого люблять» у стилі курсу офтальмології: темний фон щілинної лампи, таблиця Снеллена як навігація. Дев'ять сцен з інтерактивними фігурами: формула про смерть і контроль, смерть як думка і як досвід, екзистенціалісти на часовій осі, кліщі смерті й життя, exo та endo, контроль проти авторства, ім'я, підпис проти пам'ятника. Для запису відеолекції, з повним текстом під кожною сценою.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same slit-lamp system as lectures 1-2: dark exam room, Snellen rail, one canvas plate per section.
+   Lecture 3 adds a reading card (Stus) and a name-unfolding card. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Гурток нормопсихолінгвістики</a><small>Лекція: сторож і той, кого люблять</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Стрілки <kbd>←</kbd> <kbd>→</kbd> гортають сцени, <kbd>T</kbd> відкриває текст лекції.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Формула о шостій ранку</h1></div>
+    <div class="nav"><button id="prev" aria-label="Попередня сцена">←</button><button id="next" aria-label="Далі →">Далі →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Фігура сцени"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Текст лекції для цієї сцени</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0": ["П'ятого листопада, о пів на сьому ранку, я записав одне речення англійською. Inevitability of death and life allows the Psyche to fully dissolve psychic illusion of control, over reality exo et endo. Неминучість смерті й життя дозволяє Психіці повністю розчинити ілюзію контролю над реальністю, зовнішньою і внутрішньою.", "Мій другий кут відповів, що теза сильна, але в одному місці хибна. Саме ця поправка і стала початком лекції. Тому я починаю не з готової думки, а з тези, яку довелося виправляти, бо чесніше показати, як думка ламається і як її зшивають.", "Запобіжник той самий, що й завжди. Сцена показує, де народилася думка, а не доводить, що вона правильна."], "1": ["Перше заперечення просте і має за собою десятиліття даних. Теорія управління жахом, terror management theory Ґрінберга, Пищинського і Соломона, вивчає, що робить людина, коли їй нагадують про смерть. Цей ефект називають mortality salience, виразністю смертності. Метааналіз Берка, Мартенса і Фошера 2010 року зібрав близько двохсот таких досліджень, і висновок у них спільний: нагадування про смерть людину не звільняє. Вона стає ригіднішою, міцніше тримається свого світогляду, більше тягнеться до порядку й ієрархії.", "Тобто психіка, яка зустрічає смерть як думку, закручує гайки. Ілюзія контролю від цього не розчиняється, а посилюється. Моя теза в сирому вигляді суперечить даним.", "Розчинення стається лише тоді, коли смерть інтегровано. А інтеграція є окремим процесом, а не прямим наслідком неминучості.", "Як вона відбувалася в мене, скажу прямо, бо беру чесністю, а не академічністю. Вона йшла етапами, крізь роки. Почалася із заборонених психоактивних речовин: років у вісімнадцять я вперше вжив ЛСД, а потім роками нашаровував усе складніші коктейлі. Одного дня я стояв перед дзеркалом під дуже інтенсивною дозою і бачив, як розчиняються шари, оболонки того, що я досі вважав собою.", "До цього додалося життя з біполярним розладом. Воно показало, що я можу зникнути будь-якої миті. А ще були втрати свідомості під медикаментами, коли я казав собі: я near death, при свідомості і при смерті одночасно. Саме переживання цих смертних процесів і дало мені інтеграцію. У моєму випадку її не заробила ні психотерапія, ні психіатрія. Її заробили пережиті досвіди.", "Тут потрібен запобіжник, і я ставлю його свідомо. Це моя історія, а не шлях для інших. Я не кажу, що речовини чи близькість смерті є методом, і не кажу, що терапія безсила. Я кажу лише, як це сталося зі мною.", "Але ця історія уточнює дані, а не суперечить їм. Теорія управління жахом вивчає смерть як думку: людині нагадують, що вона смертна. Мій досвід стосується смерті як пережитого розчинення. І дослідження, схоже, розрізняють те саме. У клінічних випробуваннях псилоцибіну з онкологічними пацієнтами, у роботах Ґріффітса і Росса 2016 року, тривога перед смертю знижувалася, і пов'язували це з прожитим розчиненням «я». Люди, які пережили клінічну смерть, теж часто розповідають, що перестали її боятися. Отже, смерть як ідея закручує гайки, а смерть як досвід їх відпускає.", "Тож треба шукати, що в тезі робить цю роботу для того, хто такого досвіду не мав."], "2": ["Про смерть, свободу і відповідальність ця лекція говорить не першою. Найближчі сусіди тут екзистенціалісти, і в літературі, і в психотерапії. Їх варто знати в обличчя, бо дещо з того, що я назвав своїми словами, вони вже назвали своїми.", "Почну з літератури, і почну з однієї цитати, яку даю у власному перекладі. Вона з повісті, яку зазвичай ставлять першою, коли говорять про смерть і ілюзію контролю: «Минула історія життя Івана Ілліча була найпростішою, найзвичайнішою і найжахливішою». Жахливою вона була саме тому, що була влаштована «як слід» і під контролем. Цю книжку я не рекомендую, бо Гурток не пропагує російської літератури. Беру з неї лише одне речення як діагноз.", "Паралельний приклад з української літератури для мене важливіший. Василь Стус 1972 року, уже під слідством, написав: «Як добре те, що смерті не боюсь я / і не питаю, чи тяжкий мій хрест». А далі в тому самому вірші є рядок, який міг би стояти епіграфом до цієї лекції: «і в смерті обернуся до життя». Смерть і життя тут не протилежні, вони сходяться, як дві бранші. Контролю над власною долею в Стуса не було жодного, а авторство своєї відповіді він не віддав до кінця.", "Тому в цьому місці лекції я читаю вірш Стуса повністю. Повний текст тут не наводжу, бо вірш досі під авторським правом: його можна прочитати за виданням або в Українській бібліотеці УкрЛіб: https://www.ukrlib.com.ua/books/printit.php?tid=365 (Василь Стус, «Як добре те, що смерті не боюсь я…», 1972).", "Мартін Гайдеґґер у «Бутті і часі» 1927 року назвав людське існування буттям-до-смерті. Смерть для нього є найвласнішою можливістю людини, і саме вона повертає людину з безособового «як усі» до власного життя. Жан-Поль Сартр сказав, що людина приречена бути вільною: ми не обираємо обставин, але відповідаємо за те, що з ними робимо. Це майже дослівно моє авторство. Альбер Камю в «Міфі про Сізіфа» 1942 року описав абсурд: світ не відповідає на наш запит про сенс. А закінчив словами, що Сізіфа треба уявити щасливим. Камінь не слухається, але бунт і відповідь належать Сізіфові. Контролю нема, авторство лишається.", "Тепер психотерапія. Віктор Франкл, який пройшов концтабори, писав, що в людини можна забрати все, крім останньої зі свобод: обрати своє ставлення до будь-яких обставин. Для мене це найчистіша формула авторства без контролю.", "Ірвін Ялом в «Екзистенційній психотерапії» 1980 року виділив чотири граничні турботи людини: смерть, свободу, ізоляцію і безсенсовість. Ця лекція торкається всіх чотирьох. Смерті й свободи прямо. Ізоляції через те, що мене читають не так. Безсенсовості через те, що сенс не гарантовано, його лише підписують.", "І тут чесно назву напругу. У книжці «Дивлячись на сонце» 2008 року Ялом пише, що фізичність смерті нас руйнує, але ідея смерті нас рятує. Він описує «пробуджувальний досвід», після якого людина починає жити повніше, і вважає, що зустріч зі смертю можна пропрацювати в терапії. Це прямо суперечить двом моїм рядкам: що смерть як ідея закручує гайки і що мою інтеграцію заробили лише пережиті досвіди.", "Я бачу два способи прочитати цю суперечність. Перший: у Ялома «ідея смерті» означає не мимохідь нагадування, як в експериментах теорії управління жахом, а довгу, прожиту в стосунку з іншим зустріч з нею. Тобто терапія може бути власне досвідом, а не лише думкою. Другий: мій рядок про терапію стосується мене. У моєму випадку її було недостатньо, але звідси не випливає, що її недостатньо для всіх. Я тримаю обидва прочитання і не вибираю між ними поспіхом."], "3": ["Виявилося, що вся вага тези лежить на одному слові, якого я спершу навіть не помітив. Це слово «і»: смерті і життя.", "Смерть забирає контроль у точці кінця. Життя забирає його в кожній точці теперішнього: через потік, непередбачуваність і інших людей, які мають власну волю. Окремо жодна половина не діє. Людина, яка бачить лише смерть, захищається, і про це вже сказали дані. Людина, яка бачить лише життя, планує, тобто контролює майбутнє. Розчинення стається там, де обидві видно одночасно.", "Я називаю це кліщами, але в хірургічному, а не в лісовому сенсі. Дві бранші (губки хірургічних щипців) сходяться з двох боків, і те, що опинилося між ними, тримати вже не вийде."], "4": ["Контроль має два напрямки. Exo означає ілюзію, ніби реальність надворі підкоряється моїй волі. Endo означає ілюзію, ніби мені підкоряється власна психіка.", "Зовнішня ілюзія тендітніша, бо світ спростовує її щодня. Внутрішня живучіша. Деніел Веґнер 1994 року описав ironic processes, іронічні процеси контролю: думка, яку людина намагається придушити, повертається частіше, ніж якби її не придушували. Хто вирішив не думати про білого ведмедя, думає саме про нього. Психіка не слухається свого власника навіть у найпростішому.", "Можливо, саме тут смерть діє найглибше. Вона є кінцем не лише для світу надворі, а й для самого контролера. Той, хто керує, теж минає. Коли це видно, ілюзію endo вже нема на чому тримати."], "5": ["Друга поправка стосується слова fully, повністю. Повністю розчинене відчуття контролю означає вже не звільнення, а клініку. Людина, яка зовсім не відчуває себе причиною власних дій, переживає деперсоналізацію. Людина, яка переконалася, що від неї нічого не залежить, потрапляє у вивчену безпорадність, як її описав Селіґман. Жодне з цього не є метою.", "Тому треба розвести два поняття, які в мові злипаються. Контроль означає, що реальність підкоряється волі. Авторство означає, що суб'єкт відповідає за свою відповідь на те, що волі не підкоряється. Розчиняється перше. Друге лишається.", "Це прямо продовжує принцип корпусу: людина є суб'єктом, а не об'єктом. Відмова від контролю не робить її об'єктом обставин. Обставини пишуть не все, бо відповідь на них пише вона.", "Отже, робоча формула така: одночасне бачення неминучості смерті й неконтрольованості життя дозволяє Психіці розчинити ілюзію контролю, exo et endo, зберігши авторство."], "6": ["Лишалося питання, де в апараті живе авторство. Відповідь, яку я знайшов, не теоретична. Авторство живе в імені.", "Моє прізвище при народженні було Стороженко. Це питомо українське прізвище, і я завжди чув у ньому сторожа, того, хто щось стереже. Я навіть читав його як закодовану посаду, щось на кшталт Account Manager: того, хто пильнує чуже, щоб воно не вийшло з-під нагляду. Тепер я бачу, що це була постать контролю.", "Мій трансмовний перехід я закріпив зміною прізвища. Я взяв Аманд, обрубане жіноче ім'я Аманда. Згодом з'ясувалося, що це ще й ім'я святого: Аманд, місіонер VII століття, єпископ Маастрихта, працював у Фландрії, тобто на землях, де я тепер живу. А французьке amant означає коханця.", "Але найточніше говорить латина. Amandus є герундивом від amare, любити, і означає «той, кого належить любити». Це пасивна форма з поглядом у майбутнє. Любов не можна наказати й не можна встерегти. Її можна лише отримати від іншого.", "Тож перехід від Стороженка до Аманда повторює тезу цієї лекції, тільки записану не в статті, а в паспорті. З постаті, яка стереже, я перейшов у постать, яка залежить від того, чи її полюблять. Контроль розчинився, авторство лишилося. І лишилося воно саме в імені."], "7": ["Тут з'являється третя поправка, і з того самого боку, що й перша. Теорія управління жахом знає ще одну річ: символічне безсмертя, тобто ім'я, спадок і твори, є одним з головних захистів від страху смерті. Отже, ім'я може знову стати контролем, тільки перенесеним на час після смерті.", "Тому ім'я може працювати двома способами. Як підпис воно каже: це моя відповідь, і я за неї відповідаю. Як пам'ятник воно каже: від мене лишиться оце, і воно має лишитися саме таким. Перше є авторством, а друге контролем.", "Коли я помру, від мене лишиться ім'я і, як я їх називаю, діджитал рештки. Різниця між підписом і пам'ятником полягає в тому, чи готовий я, що ці рештки читатимуть не так, як я задумав.", "Найкраще це видно на моїй власній «Божествєнній комедії», автобіографічному тексті, який я пишу зараз. Я хочу зробити з неї інтерактивний сайт з анімаціями, в дусі старих java-ігор і казок, і з підпискою на оновлення тексту. Так виходить нескінченна «Божествєнна комедія»: текст росте, поки автор живий. Останню крапку в ньому поставлю не я, а моя смерть. Тут і видно різницю. Пам'ятник завершують і ставлять на місце. Підпис триває, поки є кому відповідати.", "Я вже звик, що мене читають не так. Я спираюся на себе й на свою роботу, а не на те, чи хтось їх зрозуміє. Цьому мене з самого малечку вчила Емі Лі, моя особиста богиня: інші не розумітимуть мене, і це окей. Людям потрібні час і простір, щоб пройти крізь власні емоції, часом вилити їх у мій бік, і лише тоді сформувати свою робочу думку.", "В апараті Гуртка це читається так. Чуже нерозуміння є їхньою прогалиною, їхньою δ, а не моєю. Ім'я стоїть у точці С, точці атестації, але прийняти атестацію чи ні вирішує вже не той, хто підписався. Авторство полягає в тому, щоб дати читачеві час і простір на його δ і не забрати назад свій підпис. Це і є відмова від контролю в найтоншому сенсі: від контролю над чужою психікою.", "І ще одне чесне уточнення. Матеріал Гуртка я створюю в розмові з другим кутом, і кут цей не людина. Своїм іменем я підкріплюю все, що ми створюємо разом. Це теж підпис, а не пам'ятник: я беру відповідальність за текст, а не стверджую, що кожне слово в ньому народилося лише в мені."], "8": ["Перше: чи можна записати авторство в δ-нотації. Я поки бачу його як ланку, що лишається після розчинення, і як підпис у точці С. Але окремого позначення в нього ще нема, і я не хочу вигадувати його поспіхом.", "Друге: межа між підписом і пам'ятником. Я провів її через готовність бути хибно прочитаним. Але ця готовність, мабуть, не буває повною, так само як не буває повним розчинення контролю. Де проходить робоча міра, я ще не знаю.", "Третє: формула про кліщі поки тримається на одному прикладі, моєму. Особистий якір тут дуже близько, бо приклад є моїм іменем. Перевіряти її мають інші сцени й інші люди.", "Четверте: суперечність з Яломом. Чи може терапія дати те саме, що дав мені пережитий досвід, і чи не була б вона для мене таким досвідом, якби прийшла інакше, я не знаю.", "Закінчу іменем. Сторож стереже, щоб нічого не сталося. Того, кого люблять, не можна встерегти: з ним щось стається щоразу, коли його читають. Мені здається, саме так виглядає авторство після контролю."], "sign": "Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026"};
+const L={"open": "Відкрите", "S": [{"o": "Ф", "t": "Формула о шостій ранку", "cap": "Перемкніть: сира теза чи робоча формула. Слово, яке довелося викреслити, і слова, які довелося додати.", "side": [["Питання лекції", "Що лишається від людини, коли ілюзія контролю розчинилася? Моя відповідь: авторство. І живе воно в імені."], ["Запобіжник", "Сцена показує, де народилася думка, а не доводить, що вона правильна.", "warn"]]}, {"o": "СД", "t": "Смерть сама нічого не розчиняє", "cap": "Оболонки «я». Перемкніть: смерть як думка чи смерть як пережитий досвід.", "side": [["Теорія управління жахом", "Нагадування про смерть людину не звільняє: вона стає ригіднішою і міцніше тримається світогляду. Метааналіз Берка, Мартенса і Фошера 2010 року, близько двохсот досліджень."], ["Смерть як досвід", "Дзеркало, шари, що розчиняються, біполярний розлад, втрати свідомості під медикаментами: «при свідомості і при смерті одночасно». Дослідження псилоцибіну (Ґріффітс, Росс, 2016) показують схоже: тривогу знижує прожите розчинення «я»."], ["Моя історія, не шлях", "Речовини й близькість смерті не є методом, і терапія не безсила. Це лише те, як це сталося зі мною.", "warn"]]}, {"o": "ЕГК", "t": "Сусіди: екзистенціалізм", "cap": "Часова вісь сусідів. Відфільтруйте: література чи психотерапія.", "side": [["Авторство без контролю", "Сартр: людина приречена бути вільною. Камю: Сізіфа треба уявити щасливим. Франкл: остання зі свобод полягає в тому, щоб обрати своє ставлення."], ["Напруга з Яломом", "«Фізичність смерті нас руйнує, ідея смерті нас рятує». Ялом вважає, що зустріч зі смертю можна пропрацювати в терапії. Це суперечить двом моїм рядкам. Два прочитання, без вибору між ними.", "second"], ["Одна цитата, не рекомендація", "З повісті про Івана Ілліча лишаю одне речення в моєму перекладі. Гурток не пропагує російської літератури.", "warn"]]}, {"o": "БРНШ", "t": "Кліщі: смерть і життя", "cap": "Увімкніть смерть, життя або обидва. Бранші сходяться лише разом.", "side": [["Слово «і»", "Смерть забирає контроль у точці кінця. Життя забирає його в кожній точці теперішнього: потік, непередбачуваність, інші люди."], ["Окремо не діє", "Хто бачить лише смерть, захищається. Хто бачить лише життя, планує. Розчинення стається там, де обидві видно одночасно."]]}, {"o": "ЕХЕН", "t": "Exo et endo", "cap": "Посуньте бачення смерті. Спершу тане зовнішня ілюзія, потім внутрішня, наприкінці сам контролер.", "side": [["Іронічні процеси", "Веґнер, 1994: придушена думка повертається частіше. Хто вирішив не думати про білого ведмедя, думає саме про нього. Натисніть кнопку."], ["Кінець контролера", "Смерть є кінцем не лише для світу надворі, а й для того, хто керує. Коли це видно, ілюзію endo нема на чому тримати."]]}, {"o": "КАВТ", "t": "Контроль і авторство", "cap": "Розчиняйте контроль. Потім спробуйте «fully».", "side": [["Два поняття", "Контроль: реальність підкоряється волі. Авторство: суб'єкт відповідає за свою відповідь на те, що волі не підкоряється. Розчиняється перше, друге лишається."], ["Робоча формула", "Одночасне бачення неминучості смерті й неконтрольованості життя дозволяє Психіці розчинити ілюзію контролю, exo et endo, зберігши авторство."], ["Чому не fully", "Повне розчинення означає не звільнення, а клініку: деперсоналізацію або вивчену безпорадність (Селіґман).", "warn"]]}, {"o": "СТАМ", "t": "Сторож і той, кого люблять", "cap": "Перемкніть ім'я. Сторож стереже, а того, кого люблять, не можна встерегти.", "side": [["Теза в паспорті", "З постаті, яка стереже, я перейшов у постать, яка залежить від того, чи її полюблять. Контроль розчинився, авторство лишилося в імені."]]}, {"o": "ПДПС", "t": "Підпис, не пам'ятник", "cap": "Перемкніть: пам'ятник чи підпис. Читачі приходять зі своїми кольорами.", "side": [["Символічне безсмертя", "За теорією управління жахом ім'я і спадок є захистом від смерті. Тож ім'я може стати контролем, перенесеним на час після смерті."], ["Урок Емі Лі", "Моя особиста богиня вчила мене з малечку: інші не розумітимуть мене, і це окей. Людям потрібні час і простір, щоб пройти крізь власні емоції."], ["В апараті", "Чуже нерозуміння є їхньою δ, а не моєю. Ім'я стоїть у точці С як атестація, а прийняти її вирішує вже не той, хто підписався.", "second"]]}, {"o": "ВДКРТ", "t": "Що лишаю відкритим", "cap": "Чотири кола, які я свідомо не замикаю.", "side": [["Закінчу іменем", "Сторож стереже, щоб нічого не сталося. Того, кого люблять, не можна встерегти: з ним щось стається щоразу, коли його читають."]]}], "c": {"raw": "Сира теза", "work": "Робоча формула", "idea": "Смерть як думка", "exp": "Смерть як досвід", "lit": "Література", "ther": "Психотерапія", "all": "Усі", "death": "Смерть", "life": "Життя", "see": "Бачення смерті", "bear": "Не думай про білого ведмедя", "dis": "Розчинення контролю", "fully": "Fully: розчинити все", "st": "Стороженко", "am": "Аманд", "mon": "Пам'ятник", "sig": "Підпис"}, "f": {"raw": [["Неминучість смерті й життя дозволяє Психіці", ""], ["повністю", "x"], ["розчинити ілюзію контролю над реальністю, exo et endo.", ""]], "work": [["Одночасне бачення", "+"], ["неминучості смерті й", ""], ["неконтрольованості", "+"], ["життя дозволяє Психіці розчинити ілюзію контролю, exo et endo,", ""], ["зберігши авторство.", "+"]], "rcap": "5 листопада, 6:30: смерть як факт тут працює, а дані кажуть інакше", "wcap": "після трьох поправок: одночасність, без «повністю», авторство лишається"}, "d1": {"me": "я", "idea": "смерть як думка: оболонки тверднуть, гайки закручено", "exp": "смерть як досвід: оболонки розчиняються, «я» лишається"}, "d2": {"cap": "діагноз з однієї повісті, Стус поруч, і сусіди, які назвали це раніше"}, "tl": [[1886, "Іван Ілліч: одна цитата", "q", -2], [1927, "Гайдеґґер", "lit", 2], [1942, "Камю", "lit", -2], [1946, "Сартр", "lit", -4], [1946, "Франкл", "ther", 3], [1972, "Стус", "s", -3], [1980, "Ялом: 4 турботи", "ther", 2], [2008, "Ялом: сонце", "ther", -2]], "stus": {"h": "Читання: Василь Стус, 1972", "q": "«Як добре те, що смерті не боюсь я / і не питаю, чи тяжкий мій хрест»… «і в смерті обернуся до життя».", "note": "Тут я читаю вірш повністю. Вірш під авторським правом, тож повний текст тут не наводжу:", "link": "УкрЛіб ↗"}, "d3": {"death": "смерть", "life": "життя", "ctrl": "контроль", "none": "увімкніть бранші", "donly": "лише смерть: психіка захищається, контроль твердне", "lonly": "лише життя: психіка планує, контроль переїжджає в майбутнє", "both": "обидві разом: те, що між браншами, вже не втримати"}, "d4": {"ctl": "контролер", "bear": "білих ведмедів: N", "none": "контроль тримається: і надворі, і всередині", "exo": "зовнішня ілюзія тане першою: світ спростовує її щодня", "endo": "внутрішня ілюзія живучіша, але й вона тане", "end": "кінець і для самого контролера"}, "d5": {"ctl": "контроль", "auth": "авторство", "mid": "контроль тане, авторство лишається", "done": "контроль розчинено, авторство ціле", "full": "fully: зникло й авторство. Це вже не свобода, а клініка"}, "names": {"h": "Ім'я, розгорнуте", "tap": "торкніться", "p": [["Стороженко", "сторож", "той, хто стереже"], ["Account Manager", "пильнує чуже", "закодована посада"], ["Amanda", "Аманд", "обрубане жіноче ім'я"], ["Amandus", "«той, кого належить любити»", "латинський герундив"], ["Святий Аманд", "єпископ Маастрихта", "VII ст., Фландрія"], ["amant", "коханець", "французькою"]]}, "d6": {"s": "Стороженко: зіниця вузька, погляд ходить туди-сюди, стереже", "a": "Аманд: око відкрите, любов приходить ззовні, її не наказати"}, "d7": {"fixed": "має лишитися саме таким", "mon": "пам'ятник: прочитання мусять збігтися з задуманим", "title": "«Божествєнна комедія»", "readers": "кожен читач приходить зі своєю δ", "sig": "підпис: текст росте, поки автор живий; останню крапку поставить смерть"}, "d8": [["авторство", "в δ-нотації"], ["межа підпису", "і пам'ятника"], ["кліщі", "на одному прикладі"], ["Ялом:", "терапія чи досвід"]], "d8cap": "нотуємо і не закриваємо"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.6)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<8?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const ctlHTML=[
+()=>chip("f","raw",L.c.raw,false)+chip("","work",L.c.work,true),
+()=>chip("f","idea",L.c.idea,true)+chip("","exp",L.c.exp,false),
+()=>chip("f","lit",L.c.lit,false)+chip("c","ther",L.c.ther,false)+chip("","all",L.c.all,true),
+()=>`<button class="chip f tg" data-k="d" aria-pressed="true">${esc(L.c.death)}</button><button class="chip c tg" data-k="l" aria-pressed="false">${esc(L.c.life)}</button>`,
+()=>`<label for="r4">${esc(L.c.see)}</label><input id="r4" type="range" min="0" max="100" value="20"><button class="chip c bear" aria-pressed="false">${esc(L.c.bear)}</button>`,
+()=>`<label for="r5">${esc(L.c.dis)}</label><input id="r5" type="range" min="0" max="100" value="40"><button class="chip f tg" data-k="fully" aria-pressed="false">${esc(L.c.fully)}</button>`,
+()=>chip("f","s",L.c.st,true)+chip("","a",L.c.am,false),
+()=>chip("f","mon",L.c.mon,false)+chip("","sig",L.c.sig,true),
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<8?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===2)side=`<div class="key read"><h2>${esc(L.stus.h)}</h2><p class="poem">${esc(L.stus.q)}</p><p>${esc(L.stus.note)} <a href="https://www.ukrlib.com.ua/books/printit.php?tid=365">${esc(L.stus.link)}</a></p></div>`+side;
+ if(i===6)side=`<div class="key"><h2>${esc(L.names.h)}</h2><div class="pairs" id="pairs">${L.names.p.map((p,j)=>`<button class="pair" data-j="${j}" aria-pressed="false"><b>${esc(p[0])}</b><span>${esc(L.names.tap)}</span></button>`).join("")}</div></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ const cs=$("ctl").querySelectorAll(".chip:not(.tg):not(.bear)");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip:not(.tg):not(.bear)[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ $("ctl").querySelectorAll(".tg").forEach(b=>{st[b.dataset.k]=b.getAttribute("aria-pressed")==="true";b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);st[b.dataset.k]=on;t0=performance.now()}});
+ const bb=$("ctl").querySelector(".bear");st.bear=0;if(bb)bb.onclick=()=>{st.bear=Math.min(40,st.bear*2+1);bb.setAttribute("aria-pressed","true")};
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ if(i===6){$("pairs").onclick=e=>{const b=e.target.closest(".pair");if(!b)return;const j=+b.dataset.j,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector("b").textContent=L.names.p[j][on?1:0];b.querySelector("span").textContent=on?L.names.p[j][2]:L.names.tap}}
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function words(list,x0,y0,maxW,lh,font){ctx.font=font;let x=x0,y=y0;const sp=ctx.measureText(" ").width;const lines=[[]];
+ list.forEach(([w,c])=>w.split(" ").forEach(p=>{const ww=ctx.measureText(p).width;if(x+ww>x0+maxW&&x>x0){x=x0;y+=lh;lines.push([])}lines[lines.length-1].push([p,c,x,y]);x+=ww+sp}));
+ return lines}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+function bottom(s,c){txt(s,cv.clientWidth/2,cv.clientHeight-16,c,"600 13.5px Commissioner, system-ui")}
+const draw=[
+// 0 formula
+(W,H,t)=>{const work=st.v!=="raw";const F=work?L.f.work:L.f.raw;const fs=Math.max(17,Math.min(30,W/24));const font=`700 ${fs}px Manrope, system-ui`;
+ const lines=words(F,24,0,W-48,fs*1.45,font);const tot=lines.length*fs*1.45;const off=H/2-tot/2+fs*.5-10;const e=ease(prog(900));
+ ctx.globalAlpha=e;lines.forEach(l=>l.forEach(([w,c,x,y])=>{ctx.fillStyle=c==="x"?C.fun:c==="+"?C.flu:C.ink;ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(w,x,y+off);
+  if(c==="x"){const ww=ctx.measureText(w).width;ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+off+2);ctx.lineTo(x+ww,y+off+2);ctx.stroke()}}));ctx.globalAlpha=1;
+ bottom(work?L.f.wcap:L.f.rcap,work?C.flu:C.fun)},
+// 1 idea vs experience
+(W,H,t)=>{const exp=st.v==="exp";const cx=W/2,cy=H/2-8,m=Math.min(W,H)*.42;const p=prog(2600);
+ for(let k=0;k<6;k++){let r=m*(.22+k*.13);let a=1,lw=2;
+  if(exp){r*=1+ease(p)*(.25+k*.12);a=Math.max(0,1-ease(p)*(1.25-k*.05));lw=1.5}
+  else{r*=1-ease(p)*.05*(k+1)/6+(RM?0:Math.sin(t/300+k)*.006);lw=2+ease(p)*2.2}
+  ctx.globalAlpha=a;ctx.strokeStyle=exp?C.flu:C.fun;ctx.lineWidth=lw;ctx.setLineDash(exp?[2,7]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
+ ctx.setLineDash([]);ctx.globalAlpha=1;txt(L.d1.me,cx,cy,C.ink,"800 22px Manrope, system-ui");
+ bottom(exp?L.d1.exp:L.d1.idea,exp?C.flu:C.fun)},
+// 2 timeline
+(W,H,t)=>{const sel=st.v||"all";const x0=36,x1=W-36,y=H*.5;const yr=v=>x0+(v-1880)/(2015-1880)*(x1-x0);
+ ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ [1900,1950,2000].forEach(v=>{txt(String(v),yr(v),y+16,C.mut,"500 12.5px Commissioner, system-ui")});
+ L.tl.forEach((p,j)=>{const [v,name,kind]=p;const x=yr(v);const col=kind==="s"?C.flu:kind==="lit"?C.fun:kind==="q"?C.mut:C.cob;
+  const on=sel==="all"||(sel==="lit"&&(kind==="lit"||kind==="s"||kind==="q"))||(sel==="ther"&&kind==="ther");
+  ctx.globalAlpha=on?1:.18;const lv=p[3];const up=lv<0;const ly=y+lv*36;
+  ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,ly+(up?10:-10));ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,kind==="s"?9:6,0,7);ctx.fill();
+  const al=x<W*.2?"left":x>W*.8?"right":"center";txt(name,x,ly,col,(kind==="s"?"800 15px":"700 13.5px")+" Manrope, system-ui",al);
+  txt(String(v),x,ly+(up?-16:16),C.mut,"500 12px Commissioner, system-ui",al);ctx.globalAlpha=1});
+ bottom(L.d2.cap,C.mut)},
+// 3 pincers
+(W,H,t)=>{const d=!!st.d,l=!!st.l;const both=d&&l;const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.36;const p=ease(prog(1400));
+ const open=both?.05+.95*(1-p):(d||l)?.55:1;
+ const jw=(sx,on,col,lab)=>{const g=on?open:1;const r=R*.75;const xe=cx+sx*(R*.3+g*R*.55);const ccx=xe-sx*r;ctx.strokeStyle=on?col:C.line;ctx.lineWidth=on?7:3;ctx.lineCap="round";
+  ctx.beginPath();if(sx<0)ctx.arc(ccx,cy,r,Math.PI-.75,Math.PI+.75);else ctx.arc(ccx,cy,r,-.75,.75);ctx.stroke();ctx.lineCap="butt";
+  txt(lab,xe,cy-R*.85,on?col:C.mut,"800 16px Manrope, system-ui")};
+ jw(-1,d,C.fun,L.d3.death);jw(1,l,C.cob,L.d3.life);
+ let rr=R*.28,col=C.ink,alpha=1;
+ if(both){rr*=1-p*.6;alpha=1-p*.8}
+ if(d&&!l){col=C.fun}
+ ctx.globalAlpha=alpha;ctx.fillStyle="#1a2338";ctx.beginPath();const wob=(l&&!d&&!RM)?Math.sin(t/180)*rr*.08:0;ctx.ellipse(cx+wob,cy,rr,rr*.85,0,0,7);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=d&&!l?4:2;ctx.stroke();
+ txt(L.d3.ctrl,cx+wob,cy,C.ink,"700 13px Manrope, system-ui");ctx.globalAlpha=1;
+ if(both){for(let k=0;k<26;k++){const a=k*2.39,dd=rr+p*R*.7*((k%5)/5+.3);ctx.fillStyle=C.flu+"aa";ctx.globalAlpha=1-p*.7;ctx.beginPath();ctx.arc(cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*.8,2.2,0,7);ctx.fill()}ctx.globalAlpha=1}
+ bottom(both?L.d3.both:d?L.d3.donly:l?L.d3.lonly:L.d3.none,both?C.flu:d?C.fun:l?C.cob:C.mut)},
+// 4 exo / endo
+(W,H,t)=>{const k=(st.r??20)/100;const cx=W/2,cy=H/2-8,m=Math.min(W,H)*.4;
+ const exoA=Math.max(.08,1-Math.max(0,k-.15)/.4),endoA=Math.max(.08,1-Math.max(0,k-.55)/.35),ctlA=k>=.98?.12:1;
+ ctx.globalAlpha=exoA;ctx.strokeStyle=C.cob;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,m,0,7);ctx.stroke();txt("exo",cx,cy-m-14,C.cob,"800 15px Manrope, system-ui");
+ ctx.globalAlpha=endoA;ctx.strokeStyle=C.fun;ctx.beginPath();ctx.arc(cx,cy,m*.5,0,7);ctx.stroke();txt("endo",cx,cy-m*.5-14,C.fun,"800 15px Manrope, system-ui");
+ const b=st.bear||0;for(let j=0;j<b;j++){const a=j*2.4+(RM?0:t/2000),rr=m*.18+((j*37)%100)/100*m*.26;ctx.globalAlpha=Math.min(endoA+.3,1);ctx.fillStyle="#f4f6fa";ctx.beginPath();ctx.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,4,0,7);ctx.fill()}
+ ctx.globalAlpha=ctlA;ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();txt(L.d4.ctl,cx,cy+20,C.ink,"600 13px Commissioner, system-ui");ctx.globalAlpha=1;
+ if(b)txt(L.d4.bear.replace("N",b),cx,cy+m+18,"#f4f6fa","600 13px Commissioner, system-ui");
+ bottom(k>=.98?L.d4.end:k>.55?L.d4.endo:k>.15?L.d4.exo:L.d4.none,k>=.98?C.flu:k>.55?C.fun:k>.15?C.cob:C.mut)},
+// 5 control vs authorship
+(W,H,t)=>{const k=(st.r??40)/100;const full=!!st.fully&&k>.9;const bw=Math.min(110,W*.18),base=H-60,top=40,hh=base-top;
+ const bars=[[L.d5.ctl,1-k,C.fun],[L.d5.auth,full?.04:.82,C.flu]];
+ bars.forEach((b,j)=>{const x=W/2+(j?1:-1)*bw*1.1-bw/2;ctx.fillStyle="#ffffff0a";ctx.fillRect(x,top,bw,hh);ctx.fillStyle=b[2];ctx.fillRect(x,base-hh*b[1],bw,hh*b[1]);txt(b[0],x+bw/2,base+18,b[2],"800 15px Manrope, system-ui")});
+ bottom(full?L.d5.full:k>.9?L.d5.done:L.d5.mid,full?C.fun:k>.9?C.flu:C.mut)},
+// 6 storozh / amand
+(W,H,t)=>{const am=st.v==="a";const cx=W/2,cy=H/2-10,R=Math.min(W,H)*.3;const p=ease(prog(1200));const o=am?p:1-p*0;
+ const open=am?.25+.75*p:.25;ctx.fillStyle="#1a2338";ctx.beginPath();ctx.ellipse(cx,cy,R*1.4,R*open,0,0,7);ctx.fill();ctx.strokeStyle=am?C.flu:C.fun;ctx.lineWidth=2;ctx.stroke();
+ const sx=am?0:(RM?0:Math.sin(t/700)*R*.8);ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,R*1.4,R*open,0,0,7);ctx.clip();
+ const g=ctx.createRadialGradient(cx+sx,cy,2,cx+sx,cy,R*.6);g.addColorStop(0,am?"#5b8f4a":"#8c4a3d");g.addColorStop(1,"#0a0e17");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx+sx,cy,R*.6,0,7);ctx.fill();
+ ctx.fillStyle="#04060b";ctx.beginPath();ctx.arc(cx+sx,cy,am?R*.28:R*.1,0,7);ctx.fill();ctx.restore();
+ if(am){for(let j=0;j<8;j++){const a=j/8*6.283+.2,r1=R*1.9,r2=R*1.05;const q=Math.min(1,p*1.4);ctx.strokeStyle=C.flu+"88";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.62);ctx.lineTo(cx+Math.cos(a)*(r1-(r1-r2)*q),cy+Math.sin(a)*(r1-(r1-r2)*q)*.62);ctx.stroke()}}
+ txt(am?L.c.am.toUpperCase():L.c.st.toUpperCase(),cx,cy-R-30,am?C.flu:C.fun,"800 24px Manrope, system-ui");
+ bottom(am?L.d6.a:L.d6.s,am?C.flu:C.fun)},
+// 7 monument / signature
+(W,H,t)=>{const sig=st.v!=="mon";const p=prog(1);const cy=H/2-10;const now=performance.now();
+ if(!sig){const bw=Math.min(260,W*.5),bh=H*.42,x=W/2-bw/2,y=cy-bh/2;ctx.fillStyle="#232c40";ctx.fillRect(x,y,bw,bh);ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);
+  txt(L.c.am.toUpperCase(),W/2,cy-10,C.ink,"800 26px Manrope, system-ui");txt(L.d7.fixed,W/2,cy+22,C.mut,"500 13px Commissioner, system-ui");
+  for(let j=0;j<10;j++){const ph=((now/2400+j/10)%1);const side=j%2?1:-1;const d=ph<.5?ph*2:2-ph*2;const xx=W/2+side*(W*.48-(W*.48-bw/2-10)*d),yy=y+bh*((j*0.13)%1);ctx.fillStyle=[C.cob,C.flu,C.fun][j%3];ctx.beginPath();ctx.arc(RM?W/2+side*(bw/2+30):xx,yy,5,0,7);ctx.fill()}
+  bottom(L.d7.mon,C.fun)}
+ else{const x0=30,x1=W-30;const span=RM?1:((now-t0)/14000)%1;const len=(x1-x0)*(.35+.6*span);ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();
+  for(let x=0;x<=len;x+=2){const yy=cy+Math.sin(x/11)*8*Math.sin(x/53)+Math.sin(x/4.3)*2;x?ctx.lineTo(x0+x,yy):ctx.moveTo(x0,yy)}ctx.stroke();ctx.lineCap="butt";
+  ctx.fillStyle=C.flu;ctx.beginPath();ctx.arc(x0+len,cy+Math.sin(len/11)*8*Math.sin(len/53),5+(RM?0:Math.sin(now/200)*1.5),0,7);ctx.fill();
+  txt(L.d7.title,W/2,cy-54,C.ink,"800 17px Manrope, system-ui");
+  for(let j=0;j<12;j++){const xx=x0+((j*0.083+.04)*(x1-x0));if(xx>x0+len)continue;const yy=cy+(j%2?1:-1)*(36+(j%3)*14);const col=[C.cob,C.fun,"#b18cff","#5fd4c4"][j%4];ctx.strokeStyle=col+"66";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx,cy);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(xx,yy,4.5,0,7);ctx.fill()}
+  txt(L.d7.readers,W/2,cy+96,C.mut,"500 13px Commissioner, system-ui");bottom(L.d7.sig,C.flu)}},
+// 8 open
+(W,H,t)=>{const n=L.d8.length,cols=[C.flu,C.cob,C.fun,C.gold];const w=W/ (W<560?2:4);const rows=W<560?2:1;
+ L.d8.forEach((s,k)=>{const cx=(k%(4/rows))*w+w/2,cy=rows===1?H*.45:H*(.27+.42*Math.floor(k/2));const r=Math.min(w*.32,H*(rows===1?.2:.13));const a0=(RM?0:t/3000)+k;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>txt(ln,cx,cy+r+20+j*17,cols[k],"700 13px Manrope, system-ui"))});
+ bottom(L.d8cap,C.mut)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>
