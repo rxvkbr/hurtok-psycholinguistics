@@ -3,6 +3,7 @@ title: The Guardian and the One Who Is Loved
 subtitle: Control and Authorship
 kicker: Article · Cycle III
 lecture: storozh-i-toi-koho-liubliat
+video: LKMJxxqUghE
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 

@@ -3,6 +3,7 @@ title: Сторож і той, кого люблять
 subtitle: Контроль і авторство
 kicker: Стаття · Цикл III
 lecture: storozh-i-toi-koho-liubliat
+video: LKMJxxqUghE
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 
