@@ -93,7 +93,7 @@ addEventListener("scroll",spy,{{passive:true}});spy();
 """
 
 SCRIPT = """<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" class="{mood}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -106,6 +106,10 @@ SCRIPT = """<!DOCTYPE html>
 <style>
 :root{{--bg:#0a0e17;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--panel:#111827;--flu:#c8f03c;--fun:#f0703f;--fs:26px}}
 :root.light{{--bg:#f6f4ee;--ink:#151a22;--mut:#5d6675;--line:#d9d4c7;--panel:#ffffff;--flu:#4d6b00;--fun:#b8461d}}
+:root.mood-pink,:root.mood-pink.light{{--bg:#0b0c16;--ink:#ece9f1;--mut:#a39cb0;--line:#2b2840;--panel:#141423;--flu:#c8f03c;--fun:#f0703f}}
+:root.mood-pink body{{background:radial-gradient(70vw 60vh at 100% 0,#5c22482e,transparent 70%) fixed,radial-gradient(60vw 60vh at 0 100%,#5c224824,transparent 70%) fixed,var(--bg)}}
+:root.mood-pink header,:root.mood-pink nav.jump{{background:#0b0c16e6;backdrop-filter:blur(6px)}}
+:root.mood-pink #theme{{display:none}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.62 "PT Serif",Georgia,serif;-webkit-text-size-adjust:100%}}
 header{{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 16px "Manrope",system-ui,sans-serif}}
@@ -277,7 +281,8 @@ def render(folder, template):
                 if lec and (src / "lektsii" / lec).is_dir() else "")
         page = fmt(template, f"{folder}/{slug}/", 2,
             title=e("title") or slug,
-            color="c-" + color,
+            color="c-" + color + (" mood-pink" if meta.get("mood") == "pink" else ""),
+            mood="mood-pink" if meta.get("mood") == "pink" else "",
             desc=e("description"),
             kicker=e("kicker"),
             sub=f'<p class="sub">{e("subtitle")}</p>' if meta.get("subtitle") else "",

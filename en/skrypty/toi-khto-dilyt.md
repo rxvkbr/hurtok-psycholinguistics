@@ -3,6 +3,7 @@ title: The One Who Divides
 subtitle: The Father as a Demonic Figure by Necessity
 kicker: Tablet script
 lecture: toi-khto-dilyt
+mood: pink
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 

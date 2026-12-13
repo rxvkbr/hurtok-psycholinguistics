@@ -3,6 +3,7 @@ title: The One Who Divides
 subtitle: The Father as a Demonic Figure by Necessity
 kicker: Article · Cycle III
 lecture: toi-khto-dilyt
+mood: pink
 video: FmbRX2FGD6w
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---

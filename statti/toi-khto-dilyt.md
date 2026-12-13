@@ -3,6 +3,7 @@ title: Той, хто ділить
 subtitle: Батько як вимушено демонічна фігура
 kicker: Стаття · Цикл III
 lecture: toi-khto-dilyt
+mood: pink
 video: FmbRX2FGD6w
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
