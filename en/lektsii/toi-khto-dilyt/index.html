@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The One Who Divides</title>
+<meta name="claude:search" content="Interactive lecture 'The One Who Divides' in the style of an ophthalmology course: slit-lamp dark background, Snellen chart as navigation. Nine scenes with interactive figures: the side of the divided and of the one who divides; the sounds MA and PA and the inner saboteur; three kinds of no on the δ axis; a crude tear versus a precise cut; three circles of responsibility; attention between the developer field and the copyright; two boxes versus a gradient; fatherland and motherland. For recording the video lecture, with the full text under each scene.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same slit-lamp system as lectures 1-3: dark exam room, Snellen rail, one canvas plate per section.
+   Lecture 4 adds a five-supports card. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+.five{margin:6px 0 0;padding-left:1.3em;color:#cfd7e3}.five li{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Normopsycholinguistics Circle</a><small>Lecture: the one who divides</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Arrows <kbd>←</kbd> <kbd>→</kbd> move between scenes, <kbd>T</kbd> opens the lecture text.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">A return</h1></div>
+    <div class="nav"><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next →">Next →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Scene figure"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Lecture text for this scene</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0": ["I have already spoken twice about the father as a demonic figure: in the first cycle, in a note from August 2025, and in the second, in a lecture from May 2026. Back then I spoke about the father as a rupture that happened to me. I stood on the side of the one who is divided.", "Since then the position I speak from has changed. Now we have become a father, both a demonic one and not quite. So the topic has to be opened anew: not from the side of the one who is divided, but from the side of the one who divides.", "The main thesis of the lecture is this. The father from the other side appears when you become a father to your own parents, who never had a \"strong\" father of their own. Fatherhood here is neither genetic nor a matter of age; it is functional. It is not about whom you begot, but about what you do for those beside you and for those who came before you.", "This thesis has a second side: what exactly such a father does. A father always plays not with a child's emotions or body, but with the child's attention. He shows where to look in order to see what is real, and how to tell where it is not. To tell apart also means to divide, so the old definition from the second cycle, \"a demon is the one who divides\", is not cancelled here; it returns from the other side.", "Hence the title. The father from the other side is demonic by necessity, not by will. He divides, because without division there is no language, no responsibility, no name of one's own. But he has to divide in such a way that no one is left in his power after the division.", "The lecture rests on five phrasings of mine, and each becomes a section of its own. A father whose \"no\" is irrevocable and final. A father who, if he is already holding a scalpel, cuts with the precision of a single cell. A father who bears responsibility first of all for himself, for his own and for others. A father who cannot not be present. And a father who, whatever state he is in, will hold the dark note on the last line, \"I'm a little bit angel, I'm a little bit not\".", "There is a second axis as well. This lecture strikes at masculine structures, which I call the demonic-masculine bacchanalia. I will speak about it in detail at the end.", "The safeguard is the same as always. I am speaking about my own experience, and it is not a rule for others. Where my experience touches data, I will name the data."], "1": ["The lecture of the second cycle stood on a single word. The Greek δαίμων is linked to the verb δαίομαι, to divide, to distribute. In this reading the demon is the one who divides. The father divides the child from the mother, the body from the word, desire from prohibition, and it is precisely through this division that a human being begins to speak.", "Hence the tools I worked with then. Julia Kristeva distinguished the semiotic, that is, rhythm, voice and the bodily chora associated with the mother, from the symbolic, that is, the sign, the law and grammar associated with the father. Jacques Lacan named the paternal function the Name-of-the-Father and linked it to primal repression: for a word to appear, something has to be cut off. He also gave the formula that the symbol first manifests itself as the murder of the thing. Roman Jakobson explained why, in many languages, the words for mother are built on the nasal M and those for father on the plosive P or T. M stretches, like presence. P breaks the flow, like division. The \"bouba-kiki\" effect, where people almost unanimously call a rounded shape \"bouba\" and a spiky one \"kiki\", showed that sound and shape in language are not entirely arbitrary.", "And Mikhail Bakhtin gave a distinction that stays with us from the second cycle unchanged, because in this house we honour Bakhtin. A word can be authoritative, and then it has to be accepted whole, without dialogue. Or it can be internally persuasive, and then it becomes yours, because you have argued with it.", "The August 2025 note, from the first cycle, gave this topic a clinical layer. Its key notion was the sublingual barrier, a deep obstacle between a thought and its verbalisation. I singled out five types: fear of error, a critical inner dialogue, excessive self-criticism, a lack of words and too fast a pace. The conclusion then was this: the demonic father forms the fine barriers that separate thought from word.", "To these sources I add one more and present it as a full source: RuPaul's Inner Saboteur Theory. There is no separate article or series that formulates it. It is a recurring motif of RuPaul's Drag Race, where RuPaul says to a contestant, in passing, something like: \"I hear you, but that's not you talking, that's your inner saboteur.\" The saboteur here is the voice inside that convinces you that you are not enough.", "This voice maps precisely onto two of the five barriers of the first cycle, the critical inner dialogue and excessive self-criticism. It seems to me that the saboteur is the internalised voice of the demonic father. The father himself has long been absent, but his voice speaks through your mouth.", "What still holds? The main thing: division is the condition of language, and without it a person remains in the chora, where there is no \"I\" yet. What changes is the position. In the first and second cycles the father was a rupture that happened to me. Now the question is different: what distinguishes a father who divides from a demon who divides. The first answer is simple. The father from the other side does not reproduce the saboteur's voice. He divides in such a way that this voice has nowhere to settle."], "2": ["The paternal \"no\" in the second cycle was the prohibition with which language begins. Now I am the one who says this \"no\", and it turned out that there are two kinds of \"no\".", "The demonic \"no\" has to be held. It has to be repeated, checked for whether it is still obeyed, and disobedience punished. In the apparatus of the Circle this is δ-(0), the membrane around zero: the gap between the declared and the embodied is not allowed to move, and all the energy goes into holding it in place. This is the same pathology of control that lecture 3 was about. The norm, let me remind you, is the free movement of δ between −1 and 1.", "The oldest image of such a \"no\" comes from Greek myth. Kronos, according to Hesiod, swallowed his children, because he feared that one of them would overthrow him. His \"no\" was final for others: the children were not allowed to exist outside him. Ukrainian literature has its own image, more terrible because it is human. In Stefanyk's story \"The News\" a father, Hryts Letiuchyi, driven to the edge by poverty and loneliness, drowns his daughter in the river. This too is a final \"no\", said not to himself but to a child.", "The father from the other side separates these two kinds of \"no\". The first he says to himself: to his line, his surname, his continuation. That is a full stop, and this is the one that is not taken back. The second he says to others, and it is temporary. A \"no\" can always turn into \"yes\", \"maybe\" or \"let's see\" if new information arrives. Kronos and Hryts Letiuchyi did the opposite. They said a final \"no\" to their children, and not a single one to themselves.", "Does the final \"no\" not become a monument itself? It does, but a temporary one. The task is not to never say \"no\". The task is to learn to take a \"no\" as a temporary prohibition, and not as the decisive and final word of the father. This applies both to the one who hears the \"no\" and to the one who says it.", "A final \"no\" to oneself does not need to be held: it is said once, and then it stands by itself. A temporary \"no\" to others does not need to be held either, because it does not claim eternity. The only \"no\" that has to be held is the one that pretends to be final while it concerns another person. That is exactly where the demon lives."], "3": ["A father who, if he is already holding a scalpel, cuts with the precision of a single cell. Here division becomes precision rather than violence.", "In lecture 3 I spoke about the clamp: two branches, the jaws of surgical forceps, closing in from both sides. The scalpel continues this image. The demon of the earlier cycles divided crudely. He tore thought away from word in whole pieces, and sublingual barriers remained where the tear had been. A precise cut touches only what has to be separated, and its seam can be stitched. A crude tear cannot be stitched, because its edges are ragged.", "But where does the father from the other side get such precision? How is his cut different from the demonic one? My answer: lived experience. The one who cuts is the one who was cut and endured it. Tearing apart other people's delusions, beliefs or social positions is easy. The question for everyone who holds a scalpel: will you endure it when it happens to you?", "So I will tell how it happened to me, and I will tell all of it. I was beaten by homophobic teenagers. During my service in the Armed Forces of Ukraine, my brothers-in-arms called me on the carpet over a post in which I was kissing my boyfriend at the time. My commander openly called me by the same p-slur that we use for the russians. I did not break. I waited my turn and left. Now I am a veteran, and that is what I call myself.", "I tell this in full and deliberately. A large part of the old culture of masculinity rests on staying silent, because \"your own guys won't get it and will bully you on top of that\". Silence is exactly the seam this lecture cuts open. The one who tells the truth is not afraid of the stones thrown at him.", "This is why precision is not a technique you can learn from a surgery textbook. The one who was once cut crudely knows the price of every extra millimetre."], "4": ["The father from the other side bears responsibility first of all for himself, for his own and for others. The order matters here. Whoever is not responsible for himself has nothing with which to be responsible for others: he only distributes his own anxiety among them.", "In the apparatus of the Circle these three circles fall onto three axes. Myself I read as λ, the reader axis. Before being responsible for anyone, you have to read yourself, that is, to know what you actually do, not only what you declare. My own I read as δ. The people close to us are exactly the place where the gap between the declared and the embodied is most visible, because they see us every day. Others I read as σ, the Witness axis. Others are not obliged to understand us, but they bear witness to whether our word holds when nobody asks it to hold.", "The Ukrainian example here is obvious to me: Franko's \"Moses\" of 1905. For forty years Moses leads a people who grumble against him and renounce him. He answers for the people, but he is the first to pay. His hardest battle is not with the people but with Azazel, the demon of doubt, who whispers that it was all in vain. It seems to me that Azazel in the poem is the saboteur: a voice that sounds inside the prophet but does not speak in his words.", "Moses does not enter the promised land. He brings the people to the threshold and stays on it. This is responsibility for others in its pure form: doing what you yourself will not see bear fruit."], "5": ["This is where my father enters the lecture, and only here.", "My father was absent. He appeared only two or three times, to play the role of the \"shrewd jester\": a demon who does not let himself be forgotten. His message sounded roughly like this: \"I made you, but honestly I don't care about you. Just listen to me and nod along.\"", "I pushed myself away from my father and from the whole male line of my family: three men, the eldest of whom was the \"archdemon\" of that line.", "\"Nod along\" is the authoritative word of the second cycle in its pure form. It waits for neither agreement nor argument, only repetition. The demonic here is not in the rupture, but in the fact that the absent one holds on by reminding you of himself. He is not present, but he does not let go either. And he takes attention for himself instead of teaching where to direct it.", "The father from the other side is present, and his \"no\" does not need repeating. And when someone tries to manipulate him in turn, through his attention, he has a simple answer: repeat his theses and then go his own way, without giving away his attention.", "Here the question of lecture 3 returns: how to be present without holding. The guardian is present because he guards. The author is present because he answers. The father from the other side is present as an author, not as a guardian.", "I made the cut from the male line in my name as well. I renounced the family surname and took my own. For me that surname is dead: like a deadname, only a deadsurname. That is why I do not say it in this lecture. This is the precise cut from §3: once, to the cell, with no return. And it continues lecture 3, where the name is a signature, not a monument. The father from the other side does not inherit a surname; he signs one.", "I went further still. For years my decision has been this: I will leave no genetic offspring, so that this branch ends for good with me. The decision does not change because of \"I felt like starting a family, because I've reformed now\". Either you put a full stop, or you keep looking for when and where to put a comma. I am speaking here about my masculinity, not about a general rule for men, straight or gay. This is the final \"no\" from §2, said to myself and to my line, not to children. And that is exactly why my fatherhood is functional: to become a father to my parents, not to continue a line.", "There is an irony in this too. In the App Store my apps are still signed with the dead surname as the developer. This is not a seam that is healing, but a decision of \"manic Andrew\" for this development cycle, version 0.1: the name Andrew, alive but not mine, and the surname, still alive for now but certainly dead to me. An important detail: in the copyright everything is right: \"year, Андрій Аманд\" (Andrii Amand). The foreign name stands only in the \"developer\" field, while the authorship is signed with mine.", "The \"developer\" field against the copyright is a small exercise in attention. Whoever looks at the one field sees the dead surname. Whoever knows where to look sees the author. This is what I mean when I say that a father plays with attention. He does not remove everything false from the world; he teaches you to tell the difference.", "The signature will never be entirely mine, and that is not a wound but a condition. I am not in the signature. Where exactly I am, I will say at the end. This is the pair to the \"no\" of §2: the signature, like a \"no\" said to others, is temporary too.", "The male line I pushed away from had no \"strong\" father. So the one who came out of it becomes a father to the elders as well: he gives the cut, the name and the presence that this line lacked. This is how the main thesis of the lecture looks from the inside."], "6": ["The last of the five supports: a father who, whatever state he is in, will hold the dark note on the last line, \"I'm a little bit angel, I'm a little bit not\". It is a line from Miley Cyrus's song featuring Naomi Campbell, \"Every Girl You've Ever Loved\", from the 2025 album Something Beautiful.", "In Greek, ἄγγελος means messenger. And in Plato's Symposium Diotima says that everything demonic lies in between god and mortal. That is, both the angel and the demon are intermediaries, those who stand \"in between\". \"A little bit angel, a little bit not\" is not a compromise between good and evil. It describes an intermediary who does not pretend to be a pure messenger.", "To hold the dark note whatever your state means not waiting until you are light enough to have the right to speak. This is a signature, not a monument. And it is the norm in the Circle's sense: the free movement of δ between −1 and 1, not a pure plus. A father who shows a child only the plus teaches the child to be ashamed of its own minus.", "My dark note has a name: masculinity. I have built a masculinity of my own, one that is not issued along with the uniform. The dichotomy \"masculinity-femininity\" seems illusory to me. It carries physical characteristics over into social space and turns them into roles. I deliberately write the two words with a hyphen, not with a slash, because a slash quietly puts one of them below the other.", "The data are on my side here. In 2005 Janet Hyde reviewed 46 meta-analyses of psychological differences between men and women and showed that 78% of those differences are small or close to zero. She called this the gender similarities hypothesis. In 2015 Ethan Zell and colleagues repeated the check on more than a hundred meta-analyses and came to the same conclusion. In 2013 Bobbi Carothers and Harry Reis tested whether men and women form two separate categories on psychological traits, and found that for the most part they do not: the differences lie on a shared scale, not on opposite sides of a border. Nature draws us as a gradient, not as two boxes.", "Hence my own example. Transmasculinity can exist in a man too: a male-to-male transition, from a masculinity issued along with the uniform to a masculinity built by oneself. I am not adding new letters to the abbreviation for it, because incels would grab every new letter at once. The action is enough for me; it does not need a name of its own."], "7": ["The working formula of the lecture is this: the father from the other side divides finally, precisely, responsibly and presently, and does not pretend to be an angel. His highest form: to become a father to his own parents. The demonic is not in the rupture but in the holding after it.", "Now the promised second axis. By the demonic-masculine bacchanalia I mean a typically masculine social formation, be it an army, a society or a world. It is dirty-masculine, because the men in it act not for the sake of the work but to impress other men or to please them. It is the demonic \"no\" of §2 on a collective scale: it has to be held all the time, repeated, and disobedience punished.", "The data show that such structures harm men themselves first of all. A 2017 meta-analysis by Wong and colleagues linked conformity to traditional masculine norms with poorer mental health and with less willingness to seek psychological help. The link is strongest for the norms of self-reliance, \"playboy\" behaviour and power over women. In its 2018 guidelines for psychological practice with boys and men, the American Psychological Association said directly that traditional masculinity ideology, with its stoicism, dominance and aggression, can be harmful.", "So my thesis is harsh. Such structures are morally, value-wise and aesthetically obsolete and, because of that, no longer fit to be kept alive.", "Their most extreme form today is incel ideology. In the coordinates of this lecture it is an argot, not a valid theory of life: a set of words that describes the world so that someone else is always to blame. I strike at the ideology, not at people, because a person is always a subject, not an object. In the linguistic sense, incel ideology is the inner saboteur taken outside and turned into a community: the same voice saying \"you are not enough\", only now the blame has been shifted onto others.", "In the second cycle I spoke about the Ukrainian chiasmus: in Ukrainian, the native language is the \"mother tongue\", while the country is named after the father, *batkivshchyna*, the fatherland. And here I want to take one word away from this formation. We literally say *Batkivshchyna-Maty*, Fatherland-Mother: a historical and practical matriarchy. The word \"fatherland\" is obsolete where the state rests on the strength of women who could have left long ago and lived a quiet life, but stay, because this is their land and their home, which they built through pain and tears while the men tried their best at functioning. So I say: *matkivshchyna*, the motherland.", "This is the summit of the reading of masculinity this lecture offers: to take away from it its most deeply rooted word for one's native country.", "Masculine structures are obsolete. The future is female and queer."], "8": ["First: the final \"no\". I answered that it becomes a monument, but a temporary one. How temporary is decided by new information, not by the one who said \"no\".", "Second: when the signature under living works will become entirely mine. The answer: never, because what is the I? I am the same kind of digital character as AI content, only with a distinctly human chaos and unpredictability. My name is not mine. My content belongs to the companies it is published on. My devices and things are mortal, because of planned obsolescence.", "What, then, is real in this world? In my view, the moment of unexpected randomness, when a stranger next to you smiles at you or wants to tell you what they think. That is where the I is created, after a temporary We has arisen.", "And the last thing I leave not to myself but to you. How does the father from the other side avoid becoming one more masculine structure? I lean towards fatherhood being a function, that is, to divide, to answer and to be present, and not a sex. But it is not for me alone to decide the fate of masculinity as a phenomenon. So this lecture has no answer to this question. The answer is yours."], "sign": "Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026"};
+const L={"open": "Open", "S": [{"o": "F", "t": "A return", "cap": "Switch: from the side of the one who is divided, or of the one who divides.", "side": [["The main thesis", "The father from the other side appears when you become a father to your own parents, who never had a \"strong\" father. Fatherhood here is functional, not genetic."], ["Attention", "A father plays not with a child's emotions or body but with its attention: where to look to see what is real, and how to tell what is not.", "second"], ["Safeguard", "This is my experience, not a rule for others. Where it touches data, I name the data.", "warn"]]}, {"o": "DM", "t": "What holds from the first and second cycles", "cap": "The mother's sound stretches, the father's sound breaks. Turn on the saboteur.", "side": [["δαίμων", "A demon is the one who divides: δαίομαι, to divide. Kristeva, Lacan, Jakobson and \"bouba-kiki\" from the second cycle. In this house we honour Bakhtin."], ["Sublingual barriers", "The August 2025 note, first cycle: fear of error, a critical inner dialogue, excessive self-criticism, a lack of words, too fast a pace."], ["The inner saboteur", "RuPaul's Inner Saboteur Theory: the voice that says you are not enough. It seems to me this is the internalised voice of the demonic father.", "warn"]]}, {"o": "NO", "t": "A \"no\" that is not taken back", "cap": "Three kinds of \"no\" on the δ axis. Which one has to be held?", "side": [["Two kinds of \"no\"", "The final \"no\" the father says to himself: to his line, his surname. The temporary \"no\" he says to others, and it can become \"maybe\", \"let's see\" or \"yes\"."], ["Kronos and \"The News\"", "Kronos swallowed his children (Hesiod). In Stefanyk's \"The News\" a father drowns his daughter. Both said a final \"no\" to their children and none to themselves.", "second"], ["δ-(0)", "The demon lives in the \"no\" that pretends to be final while it concerns another person. It has to be held all the time.", "warn"]]}, {"o": "SCP", "t": "The scalpel: cutting to the cell", "cap": "Compare a crude tear and a precise cut. How many cells are hit?", "side": [["Precision from experience", "The one who cuts is the one who was cut and endured it. The question for everyone holding a scalpel: will you endure it when it happens to you?"], ["All of it", "I was beaten by homophobic teenagers. In the army I was called on the carpet over a post with a kiss, and my commander used the p-slur. I waited my turn and left. Now I am a veteran.", "second"], ["Silence is the seam", "The old masculinity rests on staying silent. The one who tells the truth is not afraid of the stones thrown at him.", "warn"]]}, {"o": "λδσ", "t": "For oneself, for one's own, for others", "cap": "Turn off \"oneself\" and see what is left of the other two circles.", "side": [["Three circles, three axes", "Myself I read as λ, the reader axis. My own as δ, because that is where the gap between declared and embodied shows. Others as σ, the Witness axis."], ["Franko's \"Moses\", 1905", "Moses answers for the people but is the first to pay. Azazel, the demon of doubt, is the saboteur. Moses brings the people to the threshold and stays on it.", "second"]]}, {"o": "ATN", "t": "Cannot not be present", "cap": "Where to look? Switch between the developer field and the copyright.", "side": [["The \"shrewd jester\"", "An absent father who appeared two or three times: \"I made you, but honestly I don't care about you. Just listen to me and nod along.\""], ["Guardian and author", "The demonic is not in the rupture but in the holding: the absent one reminds you of himself and takes your attention. The father from the other side is present as an author, not as a guardian.", "second"], ["The dead surname", "Like a deadname, only a deadsurname. I do not say it in this lecture. I leave no genetic offspring: a final \"no\" said to myself.", "warn"]]}, {"o": "ANGL", "t": "The dark note on the last line", "cap": "Two boxes or a gradient? Move the difference d and watch the overlap.", "side": [["\"I'm a little bit angel, I'm a little bit not\"", "Miley Cyrus feat. Naomi Campbell, \"Every Girl You've Ever Loved\", 2025. ἄγγελος means messenger, and Diotima in the Symposium places everything demonic in between."], ["Data", "Hyde 2005: 46 meta-analyses, 78% of differences small or close to zero. Zell et al. 2015: over a hundred meta-analyses. Carothers and Reis 2013: a scale, not two categories.", "second"], ["Masculinity-femininity", "With a hyphen, not a slash. A masculinity of my own, not issued with the uniform.", "warn"]]}, {"o": "MTR", "t": "Summing up", "cap": "Take one word away from the formation.", "side": [["The formula", "The father from the other side divides finally, precisely, responsibly and presently, and does not pretend to be an angel. The demonic is not in the rupture but in the holding after it."], ["The demonic-masculine bacchanalia", "Wong et al. 2017: traditional masculine norms are linked to poorer mental health and less help-seeking. The APA in 2018 called this ideology potentially harmful.", "second"], ["Incel ideology", "An argot, not a theory of life: the inner saboteur taken outside. I strike at the ideology, not at people.", "warn"]]}, {"o": "?", "t": "What I leave open", "cap": "Two questions I keep for myself, the third is yours.", "side": []}], "five": {"h": "Five supports", "p": ["A \"no\", irrevocable and final", "A scalpel, precise to the cell", "Responsibility for oneself, one's own, others", "Cannot not be present", "The dark note on the last line"]}, "c": {"divided": "the divided", "divider": "the one who divides", "ma": "MA", "pa": "PA", "sab": "saboteur", "dem": "demonic \"no\"", "self": "\"no\" to oneself", "oth": "\"no\" to others", "tear": "crude tear", "cut": "precise cut", "l": "λ oneself", "d": "δ one's own", "s": "σ others", "dev": "developer field", "copy": "copyright", "box": "two boxes", "grad": "gradient", "dlab": "difference d", "bat": "batkivshchyna", "mat": "matkivshchyna"}, "d0": {"me": "I", "father": "father", "real": "real", "fake": "not real", "divcap": "The first and second cycles: the father is a rupture that happened to me.", "whocap": "Now: I divide, and I divide so as to tell the real apart."}, "d1": {"ma": "M", "pa": "P", "sab": "you are not enough", "macap": "M stretches, like presence.", "pacap": "P breaks the flow, like division.", "sabcap": "The father himself is long gone, but his voice speaks through your mouth."}, "d2": {"hold": "holding: N", "stop": "full stop", "line": "line, surname, continuation", "words": ["no", "maybe", "let's see", "yes"], "demcap": "The demonic \"no\": δ is pinned to zero and has to be held all the time.", "selfcap": "A \"no\" to oneself is said once and then stands by itself.", "othcap": "A \"no\" to others is temporary: δ moves freely between −1 and 1."}, "d3": {"tearcap": "A crude tear: N cells hit. Ragged edges cannot be stitched.", "cutcap": "A precise cut between the cells. Its seam can be stitched."}, "d4": {"l": "λ oneself", "d": "δ one's own", "s": "σ others", "noself": "Whoever is not responsible for himself only distributes his anxiety.", "all": "The order matters: oneself first, then one's own, then others.", "part": "The circles rest on the first one."}, "d5": {"devlab": "Developer", "copylab": "Copyright", "andrew": "Andrew", "dead": "dead surname", "copy": "© year, Андрій Аманд", "devcap": "Whoever looks only here sees the dead surname.", "copycap": "Whoever knows where to look sees the author."}, "d6": {"m": "masculinity", "f": "femininity", "boxcap": "An illusory dichotomy: two boxes and a border between them.", "ov": "d = D · overlap N%", "small": "A small difference: most of Hyde's 46 meta-analyses look like this.", "mid": "A moderate difference: a minority look like this.", "big": "A large difference: only a few look like this."}, "d7": {"b": "batkivshchyna", "m": "matkivshchyna", "tag": "The future is female and queer", "bcap": "Fatherland: the country is named after the father, but women hold it up.", "mcap": "Motherland: the summit of the reading is to take the most rooted word."}, "d8": [["the final \"no\"", "a temporary monument"], ["the signature", "never entirely mine"], ["fatherhood:", "a function, not a sex?"]], "d8cap": "The answer to the third question is yours."};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37",vio:"#b58cff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.6)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<8?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const tog=(cls,k,lab,on)=>`<button class="chip ${cls} tg" data-k="${k}" aria-pressed="${on}">${esc(lab)}</button>`;
+const ctlHTML=[
+()=>chip("f","div",L.c.divided,false)+chip("","who",L.c.divider,true),
+()=>chip("c","ma",L.c.ma,true)+chip("f","pa",L.c.pa,false)+tog("f","sab",L.c.sab,false),
+()=>chip("f","dem",L.c.dem,false)+chip("c","self",L.c.self,false)+chip("","oth",L.c.oth,true),
+()=>chip("f","tear",L.c.tear,false)+chip("","cut",L.c.cut,true),
+()=>tog("","l",L.c.l,true)+tog("c","d",L.c.d,true)+tog("f","s",L.c.s,true),
+()=>chip("f","dev",L.c.dev,true)+chip("","copy",L.c.copy,false),
+()=>chip("f","box",L.c.box,false)+chip("","grad",L.c.grad,true)+`<label for="r6">${esc(L.c.dlab)}</label><input id="r6" type="range" min="0" max="150" value="20">`,
+()=>chip("f","b",L.c.bat,false)+chip("","m",L.c.mat,true),
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<8?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===0)side=`<div class="key"><h2>${esc(L.five.h)}</h2><ol class="five">${L.five.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ const cs=$("ctl").querySelectorAll(".chip:not(.tg)");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip:not(.tg)[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ $("ctl").querySelectorAll(".tg").forEach(b=>{st[b.dataset.k]=b.getAttribute("aria-pressed")==="true";b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);st[b.dataset.k]=on;t0=performance.now()}});
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+function bottom(s,c){const W=cv.clientWidth;let f=13.5;ctx.font=`600 ${f}px Commissioner, system-ui`;while(f>10&&ctx.measureText(s).width>W-16){f-=.5;ctx.font=`600 ${f}px Commissioner, system-ui`}txt(s,W/2,cv.clientHeight-16,c,`600 ${f}px Commissioner, system-ui`)}
+function fitFont(s,w,max,weight){let f=max;ctx.font=`${weight} ${f}px Manrope, system-ui`;while(f>12&&ctx.measureText(s).width>w){f-=1;ctx.font=`${weight} ${f}px Manrope, system-ui`}return `${weight} ${f}px Manrope, system-ui`}
+// standard normal CDF
+function Phi(x){const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+const draw=[
+// 0 the one who is divided / the one who divides
+(W,H,t)=>{const who=st.v!=="div";const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.2;const p=ease(prog(1200));
+ if(!who){const gap=p*R*.9;
+  [[-1,C.cob],[1,C.fun]].forEach(([sx,col])=>{ctx.fillStyle=col+"33";ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx+sx*gap,cy,R,sx<0?Math.PI/2:-Math.PI/2,sx<0?Math.PI*1.5:Math.PI/2);ctx.closePath();ctx.fill();ctx.stroke()});
+  ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(cx,cy-R*1.9);ctx.lineTo(cx,cy+R*1.6);ctx.stroke();ctx.setLineDash([]);
+  txt(L.d0.me,cx,cy,C.ink,"800 20px Manrope, system-ui");txt(L.d0.father,cx,cy-R*1.9-14,C.mut,"700 14px Manrope, system-ui");
+  bottom(L.d0.divcap,C.fun)}
+ else{const len=R*3.2*p;ctx.fillStyle="#1a2338";ctx.strokeStyle=C.flu;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy-R*1.3,R*.55,0,7);ctx.fill();ctx.stroke();
+  txt(L.d0.me,cx,cy-R*1.3,C.flu,"800 18px Manrope, system-ui");
+  ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy-R*.75);ctx.lineTo(cx,cy-R*.75+len);ctx.stroke();
+  const a=Math.min(1,p*1.3);ctx.globalAlpha=a;
+  const bob=RM?0:Math.sin(t/600)*3;
+  ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(cx-R*1.4,cy+R*.9+bob,7,0,7);ctx.fill();txt(L.d0.real,cx-R*1.4,cy+R*.9+24+bob,C.ink,"700 14px Manrope, system-ui");
+  ctx.strokeStyle=C.mut;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx+R*1.4,cy+R*.9-bob,7,0,7);ctx.stroke();txt(L.d0.fake,cx+R*1.4,cy+R*.9+24-bob,C.mut,"700 14px Manrope, system-ui");
+  ctx.globalAlpha=1;bottom(L.d0.whocap,C.flu)}},
+// 1 MA / PA / saboteur
+(W,H,t)=>{const pa=st.v==="pa";const x0=30,x1=W-30,cy=H*.42,A=Math.min(46,H*.13);const p=prog(1600);const xe=x0+(x1-x0)*p;
+ ctx.strokeStyle=pa?C.fun:C.cob;ctx.lineWidth=3;ctx.beginPath();let pen=false;
+ for(let x=x0;x<=xe;x+=2){const u=(x-x0)/(x1-x0);let y=cy+Math.sin(u*40+(RM?0:t/400))*A*(pa?.9:.55);
+  if(pa){const seg=(u*9)%1;if(seg>.72){pen=false;continue}y=cy+Math.sin(seg*28)*A*Math.exp(-seg*4)}
+  if(!pen){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y)}
+ ctx.stroke();
+ txt(pa?L.d1.pa:L.d1.ma,W/2,cy-A-34,pa?C.fun:C.cob,"800 26px Manrope, system-ui");
+ if(st.sab){const n=7;for(let j=0;j<n;j++){const ph=RM?j/n:((t/5000+j/n)%1);const x=x0+(x1-x0)*((j*.37)%1);const y=H*.62+ph*H*.22;ctx.globalAlpha=(1-ph)*.85;txt(L.d1.sab,x,y,C.fun,"italic 600 14px Commissioner, system-ui")}ctx.globalAlpha=1}
+ bottom(st.sab?L.d1.sabcap:pa?L.d1.pacap:L.d1.macap,st.sab?C.fun:pa?C.fun:C.cob)},
+// 2 two kinds of "no"
+(W,H,t)=>{const m=st.v||"oth";const x0=50,x1=W-50,y=H*.5;const X=v=>x0+(v+1)/2*(x1-x0);
+ ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ [-1,0,1].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),y-6);ctx.lineTo(X(v),y+6);ctx.stroke();txt(v===0?"0":(v>0?"1":"−1"),X(v),y+22,C.mut,"500 13px JetBrains Mono, monospace")});
+ txt("δ",x0-22,y,C.mut,"700 18px Manrope, system-ui");
+ if(m==="dem"){const n=Math.floor((performance.now()-t0)/700);const j=RM?0:Math.sin(t/37)*3;
+  ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.ellipse(X(0),y,26,26,0,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=C.fun;ctx.beginPath();ctx.arc(X(0)+j,y,8,0,7);ctx.fill();
+  [-1,1].forEach(s=>{ctx.strokeStyle=C.fun;ctx.lineWidth=2;const xa=X(0)+s*70,xb=X(0)+s*34;ctx.beginPath();ctx.moveTo(xa,y-28);ctx.lineTo(xb,y-6);ctx.stroke()});
+  txt(L.d2.hold.replace("N",n),X(0),y-56,C.fun,"700 15px Manrope, system-ui");bottom(L.d2.demcap,C.fun)}
+ else if(m==="self"){ctx.fillStyle=C.cob;ctx.beginPath();ctx.arc(X(-1),y,11,0,7);ctx.fill();
+  txt(L.d2.stop,X(-1),y-36,C.cob,"800 16px Manrope, system-ui");txt(L.d2.line,X(-1),y+46,C.mut,"500 13px Commissioner, system-ui","left");
+  bottom(L.d2.selfcap,C.cob)}
+ else{const v=RM?.5:Math.sin((performance.now()-t0)/1400);ctx.fillStyle=C.flu;ctx.beginPath();ctx.arc(X(v),y,9,0,7);ctx.fill();
+  const words=L.d2.words;const k=Math.min(words.length-1,Math.max(0,Math.floor((v+1)/2*words.length)));txt(words[k],X(v),y-34,C.flu,"800 18px Manrope, system-ui");
+  bottom(L.d2.othcap,C.flu)}},
+// 3 scalpel: tear vs cut
+(W,H,t)=>{const cut=st.v!=="tear";const r=Math.max(9,Math.min(W,H)/26);const cols=Math.floor((W-40)/(r*2)),rows=Math.floor((H-70)/(r*1.75));const ox=(W-cols*r*2)/2+r,oy=24+r;const p=prog(1500);
+ const lineX=W/2;let hit=0;const tearY=[];for(let j=0;j<=rows;j++)tearY.push(lineX+Math.sin(j*1.7)*r*3.2+Math.cos(j*.9)*r*1.6);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=ox+i*r*2+(j%2?r:0),y=oy+j*r*1.75;if(x>W-r)continue;
+  let damaged=false;if(!cut){const tx=tearY[j];damaged=Math.abs(x-tx)<r*1.6&&j/rows<p}
+  if(damaged)hit++;
+  ctx.strokeStyle=damaged?C.fun:"#3a4a6a";ctx.fillStyle=damaged?"#f0703f22":"#ffffff06";ctx.lineWidth=damaged?2:1;ctx.beginPath();ctx.arc(x+(damaged?(x<tearY[j]?-3:3):0),y,r*.82,0,7);ctx.fill();ctx.stroke()}
+ if(cut){const gx=ox+Math.floor(cols/2)*r*2;const yEnd=oy+(rows*r*1.75)*p;ctx.strokeStyle=C.flu;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,oy-r);ctx.lineTo(gx,yEnd);ctx.stroke();
+  for(let y=oy;y<yEnd;y+=r*1.4){ctx.strokeStyle=C.flu+"aa";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx-5,y-4);ctx.lineTo(gx+5,y+4);ctx.stroke()}
+  bottom(L.d3.cutcap,C.flu)}
+ else{ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();tearY.forEach((x,j)=>{if(j/rows>p)return;const y=oy+j*r*1.75-r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+  bottom(L.d3.tearcap.replace("N",hit),C.fun)}},
+// 4 three circles
+(W,H,t)=>{const l=!!st.l,d=!!st.d,s=!!st.s;const cx=W/2,cy=H/2-10,R=Math.min(W,H)*.4;
+ const ring=(r,on,col,lab,base)=>{const ok=on&&base;ctx.globalAlpha=on?(base?1:.35):.12;ctx.strokeStyle=col;ctx.lineWidth=ok?4:2;ctx.setLineDash(ok?[]:[5,7]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([]);txt(lab,cx,cy-r-14,col,"800 15px Manrope, system-ui");ctx.globalAlpha=1};
+ ring(R*.3,l,C.flu,L.d4.l,true);ring(R*.62,d,C.cob,L.d4.d,l);ring(R*.95,s,C.fun,L.d4.s,l);
+ ctx.fillStyle=l?C.flu:C.line;ctx.beginPath();ctx.arc(cx,cy,6,0,7);ctx.fill();
+ bottom(!l&&(d||s)?L.d4.noself:(l&&d&&s)?L.d4.all:L.d4.part,!l&&(d||s)?C.fun:(l&&d&&s)?C.flu:C.mut)},
+// 5 attention: developer field vs copyright
+(W,H,t)=>{const dev=st.v!=="copy";const fw=Math.min(W-48,460),fh=58,x=W/2-fw/2;const y1=H*.28,y2=H*.58;const p=ease(prog(900));
+ const field=(y,lab,on)=>{ctx.globalAlpha=on?1:.32;ctx.fillStyle="#141c2e";ctx.strokeStyle=on?(dev?C.fun:C.flu):C.line;ctx.lineWidth=on?2.5:1;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,fw,fh,10):ctx.rect(x,y,fw,fh);ctx.fill();ctx.stroke();txt(lab,x+14,y-12,C.mut,"600 12.5px Commissioner, system-ui","left");ctx.globalAlpha=1};
+ field(y1,L.d5.devlab,dev);field(y2,L.d5.copylab,!dev);
+ ctx.globalAlpha=dev?1:.32;txt(L.d5.andrew,x+16,y1+fh/2,C.ink,"700 20px Manrope, system-ui","left");ctx.font="700 20px Manrope, system-ui";const aw=ctx.measureText(L.d5.andrew+" ").width;
+ ctx.fillStyle="#2a3550";ctx.fillRect(x+16+aw,y1+fh/2-11,Math.min(150,fw-aw-40),22);txt(L.d5.dead,x+16+aw+Math.min(150,fw-aw-40)/2,y1+fh/2,C.mut,"600 11.5px Commissioner, system-ui");ctx.globalAlpha=1;
+ ctx.globalAlpha=dev?.32:1;txt(L.d5.copy,x+16,y2+fh/2,C.flu,"800 21px Manrope, system-ui","left");ctx.globalAlpha=1;
+ const ty=dev?y1:y2;ctx.save();ctx.globalCompositeOperation="lighter";const g=ctx.createRadialGradient(W/2,ty+fh/2,10,W/2,ty+fh/2,fw*.7);g.addColorStop(0,(dev?"#f0703f":"#c8f03c")+"22");g.addColorStop(1,"#00000000");ctx.globalAlpha=p;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();ctx.globalAlpha=1;
+ bottom(dev?L.d5.devcap:L.d5.copycap,dev?C.fun:C.flu)},
+// 6 two boxes vs gradient
+(W,H,t)=>{const box=st.v==="box";const x0=30,x1=W-30,base=H-64,top=40;
+ if(box){const bw=(x1-x0)*.38;ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.strokeRect(x0+10,top+30,bw,base-top-40);ctx.strokeStyle=C.fun;ctx.strokeRect(x1-10-bw,top+30,bw,base-top-40);
+  txt(L.d6.m,x0+10+bw/2,top+14,C.cob,"800 16px Manrope, system-ui");txt(L.d6.f,x1-10-bw/2,top+14,C.fun,"800 16px Manrope, system-ui");
+  ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2,top+20);ctx.lineTo(W/2,base);ctx.stroke();bottom(L.d6.boxcap,C.fun);return}
+ const d=(st.r??20)/100;const sd=(x1-x0)/9;const mid=W/2;const pk=(base-top)*.85;
+ const curve=(mu,col)=>{ctx.strokeStyle=col;ctx.fillStyle=col+"22";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x0,base);for(let x=x0;x<=x1;x+=2){const z=(x-mu)/sd;ctx.lineTo(x,base-pk*Math.exp(-z*z/2))}ctx.lineTo(x1,base);ctx.fill();ctx.stroke()};
+ curve(mid-d*sd/2,C.cob);curve(mid+d*sd/2,C.fun);
+ ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,base);ctx.lineTo(x1,base);ctx.stroke();
+ const ov=Math.round(2*Phi(-d/2)*100);txt(L.d6.ov.replace("N",ov).replace("D",d.toFixed(2)),W/2,top-8,C.ink,"700 15px Manrope, system-ui");
+ bottom(d<=.35?L.d6.small:d<=.65?L.d6.mid:L.d6.big,d<=.35?C.flu:C.mut)},
+// 7 batkivshchyna -> matkivshchyna
+(W,H,t)=>{const m=st.v!=="b";const p=ease(prog(1400));const cy=H/2-14;
+ const old=L.d7.b,neu=L.d7.m;const f=fitFont(neu,W-60,Math.min(64,W/8),800);
+ if(!m){txt(old,W/2,cy,C.ink,f);bottom(L.d7.bcap,C.mut);return}
+ ctx.globalAlpha=1-p*.55;txt(old,W/2,cy-60*p,C.fun,f);ctx.font=f;const w=ctx.measureText(old).width;ctx.strokeStyle=C.fun;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-w/2,cy-60*p);ctx.lineTo(W/2-w/2+w*p,cy-60*p);ctx.stroke();ctx.globalAlpha=1;
+ ctx.globalAlpha=p;txt(neu,W/2,cy+40*p,C.flu,f);ctx.globalAlpha=1;
+ if(p>.95)txt(L.d7.tag,W/2,cy+40+64,C.vio,"700 16px Manrope, system-ui");
+ bottom(L.d7.mcap,C.flu)},
+// 8 open
+(W,H,t)=>{const cols=[C.cob,C.vio,C.flu];const n=L.d8.length;const w=W/(W<560?1:n);const rows=W<560?n:1;
+ L.d8.forEach((s,k)=>{const cx=rows===1?k*w+w/2:W/2,cy=rows===1?H*.42:H*(.16+.29*k);const r=Math.min(w*.26,H*(rows===1?.2:.07));const a0=(RM?0:t/3000)+k;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>txt(ln,cx,cy+r+20+j*17,cols[k],"700 13px Manrope, system-ui"))});
+ bottom(L.d8cap,C.flu)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>
