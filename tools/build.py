@@ -106,7 +106,7 @@ SCRIPT = """<!DOCTYPE html>
 <style>
 :root{{--bg:#0a0e17;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--panel:#111827;--flu:#c8f03c;--fun:#f0703f;--fs:26px}}
 :root.light{{--bg:#f6f4ee;--ink:#151a22;--mut:#5d6675;--line:#d9d4c7;--panel:#ffffff;--flu:#4d6b00;--fun:#b8461d}}
-:root.mood-pink,:root.mood-pink.light{{--bg:#0b0c16;--ink:#ece9f1;--mut:#a39cb0;--line:#2b2840;--panel:#141423;--flu:#c8f03c;--fun:#f0703f}}
+:root.mood-pink,:root.mood-pink.light{{--bg:#0b0c16;--ink:#ece9f1;--mut:#a39cb0;--line:#2b2840;--panel:#141423;--flu:#ff5ca8;--fun:#f0703f}}
 :root.mood-pink body{{background:radial-gradient(70vw 60vh at 100% 0,#5c22482e,transparent 70%) fixed,radial-gradient(60vw 60vh at 0 100%,#5c224824,transparent 70%) fixed,var(--bg)}}
 :root.mood-pink header,:root.mood-pink nav.jump{{background:#0b0c16e6;backdrop-filter:blur(6px)}}
 :root.mood-pink #theme{{display:none}}

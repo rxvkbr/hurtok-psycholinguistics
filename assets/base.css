@@ -10,9 +10,10 @@
 .c-violet{--acc:var(--violet);--acc2:var(--rose)}.c-teal{--acc:var(--teal);--acc2:var(--lime)}.c-amber{--acc:var(--amber);--acc2:var(--orange)}.c-rose{--acc:var(--rose);--acc2:var(--violet)}
 a.theme-btn{display:inline-flex;align-items:center;text-decoration:none}
 
-/* Темна тема з ледь помітним рожевим: сторінки з «mood: pink» (лекція 4). Світлої теми тут немає. */
+/* Стиль «Рожевий окоп»: темна тема, ледь помітний рожевий фон і рожевий хайлайт.
+   Вмикається рядком «mood: pink» у front matter статті чи скрипту. Світлої теми тут немає. */
 :root.mood-pink,:root.mood-pink[data-theme=light]{color-scheme:dark;--bg:#0b0c16;--panel:#141423;--sunk:#0f0f1c;--ink:#ece9f1;--soft:#d5cfdd;--mut:#a39cb0;--line:#2b2840;--hover:#ff78be0f;
-  --lime:#c8f03c;--cobalt:#6d93ff;--orange:#f0703f;--violet:#b58cff;--teal:#3cd6c0;--amber:#f5c242;--rose:#ff7aa8;--on-acc:#0a0e17}
+  --lime:#ff5ca8;--cobalt:#6d93ff;--orange:#f0703f;--violet:#b58cff;--teal:#3cd6c0;--amber:#f5c242;--rose:#ff5ca8;--acc:#ff5ca8;--acc2:#6d93ff;--on-acc:#0a0e17}
 :root.mood-pink body{background:radial-gradient(70vw 60vh at 100% 0,#5c22482e,transparent 70%) fixed,radial-gradient(60vw 60vh at 0 100%,#5c224824,transparent 70%) fixed,var(--bg)}
 :root.mood-pink aside{background:#0f0f1cd9}
 :root.mood-pink [data-theme-toggle]{display:none}
