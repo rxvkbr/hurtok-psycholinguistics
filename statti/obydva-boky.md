@@ -3,6 +3,7 @@ title: Обидва боки
 subtitle: Світла лекція про славу, самотність і спів далі
 kicker: Стаття · Цикл III
 lecture: obydva-boky
+video: fJtKec2ukyk
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 

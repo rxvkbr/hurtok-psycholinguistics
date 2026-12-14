@@ -3,6 +3,7 @@ title: Both Sides
 subtitle: A Light Lecture on Fame, Loneliness and Singing On
 kicker: Article · Cycle III
 lecture: obydva-boky
+video: fJtKec2ukyk
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 
