@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обидва боки</title>
+<meta name="claude:search" content="Інтерактивна лекція «Обидва боки» у стилі курсу офтальмології: темний фон щілинної лампи, таблиця Снеллена як навігація. Десять сцен з інтерактивними фігурами: караоке і квадрат з чотирьох шарів, Біллі Голідей «Lady in Satin», Ніна Сімон у Монтре («Stars», «Feelings»), Джоні Мітчелл «Both Sides Now», увагочас, караоке як метод. Для запису відеолекції, з повним текстом під кожною сценою.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same slit-lamp system as lectures 1-4. Lecture 5: ten scenes, a karaoke recording card, no pink mood. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+
+.rec button{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000 center/cover;cursor:pointer;position:relative;margin:8px 0 10px}
+.rec button::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#fff;text-shadow:0 2px 14px #000}
+.rec iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:8px 0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Гурток нормопсихолінгвістики</a><small>Лекція: обидва боки</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Стрілки <kbd>←</kbd> <kbd>→</kbd> гортають сцени, <kbd>T</kbd> відкриває текст лекції.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Сцена: караоке</h1></div>
+    <div class="nav"><button id="prev" aria-label="Попередня сцена">←</button><button id="next" aria-label="Далі →">Далі →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Фігура сцени"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Текст лекції для цієї сцени</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+const TEXT={"0": ["Ця лекція почалася не з тексту, а з рандомного караоке. Три пісні поспіль: «Both Sides Now» Джоні Мітчелл в оркестровій версії 2000 року і дві пісні з виступу Ніни Сімон у Монтре 1976 року, «Stars» і «Feelings». Коли запис закінчився, у мене лишилося відчуття, що в цих трьох піснях схована одна світла лекція про життя і про те, як ми його сприймаємо.", "Її тема така. Є співачки, які пройшли довгий шлях від початку до певної точки і пізнали глибину і слави та успіху, і того, що за ними ховається: самотності та нерозуміння, чи це все насправді, чи ні. Згодом до трьох пісень додалася четверта пара, з альбому Біллі Голідей «Lady in Satin», і так склався квадрат.", "Ці пісні я роками співаю приватно, самому собі. У 2025 році я записав «Stars» і «Feelings» на канал і розплакався під час запису. Цього разу сльози теж кілька разів підступали, але show must go on. Тобто сама сцена цієї лекції вже є «обома боками»: той самий спів, але інша позиція того, хто співає. Запис караоке, з якого все почалося, буде на сторінці лекції.", "Головна теза лекції така. Світло тут не протилежність темряви. Світло полягає в тому, щоб бачити обидва боки, славу і те, що за нею, самотність і сумнів «чи це все насправді», і все одно співати далі. Чотири шари квадрата, три співачки, хронологічно від Біллі 1958 року до Джоні 2022-го. Кожна з них повертається до пісні вже з того боку, про який у молодості лише здогадувалась. В апараті Гуртка це і є норма: вільний рух δ між −1 і 1, а не чистий плюс.", "Запобіжник той самий, що й завжди. Це моє прочитання чотирьох виконань, а не біографічний вирок співачкам. Діагнозів тут не буде. Тексти пісень захищені авторським правом, тому цитую їх коротко."], "1": ["Третій цикл ішов від темнішого до світлішого. Лекція 2 була про поріг і шов. Лекція 3 говорила про контроль і авторство і дала формулу, до якої я ще повернуся: підпис, а не пам'ятник. Лекція 4 була про батька, який грає увагою і ділить.", "Ця лекція стоїть після поділу. Якщо батько вчить, куди дивитися, то тепер питання інше: як сприймати життя, коли ти вже бачиш обидва його боки. Це перша світла лекція циклу, і вона світла не тому, що в ній немає болю, а тому, що біль у ній не має останнього слова."], "2": ["Біллі Голідей записала «Lady in Satin» 19–21 лютого 1958 року з оркестром в аранжуванні Рея Елліса. Альбом вийшов у червні того ж року. Їй було 42, голос уже став тонким і хрипким, але фразування лишилося її власним. Вона просила зробити альбом гарним і ніжним, з подушкою струнних під голосом. Наступного літа, у липні 1959-го, Біллі не стало.", "Я беру з цього альбому пару пісень: «I'm a Fool to Want You» (Сінатра, Геррон, Вулф) і «Glad to Be Unhappy» (Роджерс і Гарт). За спогадом Рея Елліса, на прослуховуванні «I'm a Fool to Want You» Біллі плакала.", "Тут обидва боки стоять не між двома записами, а в одному рядку. «Я дурень, що хочу тебе», і все одно хочу. «Радий бути нещасним»: радість і нещастя в одній назві. Біллі є найстаршим шаром квадрата, раніше за Ніну й Джоні, і тому лекція з неї починається. З цього шару видно, що «обидва боки» не винахід пізніших співачок. Її сльози на прослуховуванні римуються з моїми сльозами на записі 2025 року: той, хто співає, чує себе з того боку.", "Український відповідник цьому парадоксу давно є. Леся Українка в «Contra spem spero» пише: «Без надії сподіваюсь». Той самий парадокс в одному рядку, що й у Біллі: знати і все одно хотіти, не мати надії і все одно сподіватися.", "На цьому місці лекції я співаю обидві пісні Біллі наживо. Так караоке, про яке піде мова в §7, входить у саму лекцію, і слухач чує обидва боки в одному рядку живим голосом, а не лише в записі."], "3": ["Дженіс Ієн випустила «Stars» 1974 року, коли їй було трохи за двадцять. Це пісня про ціну слави і про її короткість, написана молодою авторкою наперед, ніби про те, що ще має статися. Оригінал Дженіс я теж дуже люблю, але Ніна — це Ніна, архібогиня.", "Ніна Сімон співає «Stars» у Монтре 3 липня 1976 року. Їй 43, це її перший виступ на фестивалі з 1968-го. Вона сама сідає за фортепіано, переписує пісню під себе і вставляє свої рядки, серед них згадку про Дженіс Джоплін. Того ж вечора, говорячи про піратські записи своїх концертів, вона кидає: «everybody took a chunk of me». Кожен відірвав від мене шматок.", "Теза параграфа: молода авторка передбачає, старша виконавиця підтверджує. Дженіс дає пісні передбачення, і це не «слабша версія». Але центр тут у Ніни, бо вона проживає цю пісню з того боку, про який пісня лише здогадувалась.", "Тут я вперше вводжу робоче визначення терміна, який з'явився в Гуртку нещодавно: увагочас. Увагочас є водночас мірою і валютою. Ним вимірюють, скільки уваги й часу людина може віддати, і ним же платять. Слава є ринком увагочасу, і в неї два боки, exo et endo. Exo: інші беруть твій увагочас шматками, як у Ніни, «everybody took a chunk of me». Endo: тобі самій його лишається замало, і звідси самотність посеред натовпу. Це робоче визначення, а не повне. Повне буде окремою лекцією.", "Український відповідник тут дає Сковорода, у словах, які він заповів на своїй могилі: «Світ ловив мене, та не спіймав». Слава і є світом, що ловить. Ніна не втекла від цього світу, вона стояла посеред нього на сцені. Але й вона не дала себе спіймати до кінця: пісню, яку їй дали, вона забрала собі."], "4": ["«Feelings» Морріса Альберта 1974 року є сентиментальним хітом, піснею, яку продають з готовими почуттями всередині. Того самого вечора в Монтре Ніна зупиняється посеред неї і каже, що не вірить в умови, які створили ситуацію, що вимагала такої пісні: «I do not believe the conditions that produced a situation that demanded a song like that».", "Мені здається, тут Ніна робить те, що в апараті Гуртка належить λ, осі читача. Почуття, які їй продали готовими, вона зупиняє і читає. Перерва посеред пісні є поверненням авторства почуття. Це і є перша відповідь на питання «чи це все насправді»: не втеча від пісні, а перевірка посеред неї. І після перевірки вона співає далі.", "Так «Stars» і «Feelings» у Монтре складаються в пару. У першій пісні Ніна забирає собі чужу пісню про славу. У другій вона відмовляється від пісні, яку їй дали, і все одно не йде зі сцени."], "5": ["Джоні Мітчелл пише «Both Sides Now» трохи за двадцять. Першою пісню записує Джуді Коллінз 1967 року, а сама Джоні включає її в альбом «Clouds» 1969-го. Пісня молодої жінки, яка подивилася на хмари, на любов і на життя з обох боків і дійшла висновку, що насправді життя зовсім не знає.", "У 2000 році, у 56, Джоні переспівує цю пісню з оркестром Вінса Мендози на альбомі «Both Sides Now». Альбом є циклом пісень про стосунки, від флірту до розчарування і прийняття, і «Both Sides Now» стоїть у ньому останньою. Рядок про те, що вона життя не знає, в молодості звучить як здогадка, а в 56 як підсумок. Той самий рядок, але вже з того боку.", "Є і третій раз. У липні 2022 року на фестивалі в Ньюпорті Джоні, якій 78, знову виходить на сцену. Це її перший великий публічний виступ після аневризми 2015 року, і вона знову співає «Both Sides Now», заново навчившись грати на гітарі.", "Теза параграфа: та сама пісня, той самий підпис, але інша позиція того, хто співає. Це підпис, а не пам'ятник, і тут лекція 5 подає руку лекції 3. Пам'ятник стоїть незмінним, а підпис ставлять знову, і щоразу він трохи інший. Джоні стоїть у квадраті останньою, тож лекція закінчується світлом Ньюпорта: у 78 вона знову співає цю пісню.", "Український відповідник для цього параграфа давно співають як народну: «Два кольори» Дмитра Павличка й Олександра Білаша 1964 року. Червоне в цій пісні — любов, а чорне — журба, і обидва кольори йдуть однією ниткою на одній сорочці. Обидва боки однієї нитки, як і в Джоні."], "6": ["Сумнів у реальності після слави і успіху не обов'язково є симптомом. Для того, хто бачив обидва боки, це нормальне питання сприйняття. Світла частина в тому, що питання не скасовує пісні: з ним можна співати. Я наголошую: ніяких діагнозів співачкам. Їхній сумнів я читаю як позицію, а не як хворобу.", "У мене є свіжий приклад. Сьогодні в мене була невдача з гемеенте. Після неї я закутався в ковдру, трохи поспав, і відпустило. Мені здається, так само відчувається і «слава/успіх»: «okay, yay, and what's next?» Ні тріумфу, ні катастрофи, а спокійне «далі».", "Звідси теза параграфа. З того боку успіх і невдача важать менше, ніж обіцяли. Саме тому можна співати далі. Біллі, Ніна і Джоні бачили і те, і те, і жодна з них не зупинилася на «насправді» як на вироку. Вони зробили з нього питання, яке можна співати."], "7": ["Співати чужу пісню не означає її присвоювати. Це примірка. Я приміряю чужий досвід обох боків своїм голосом, і мій голос стає свідком цього досвіду, тобто σ. Тут зв'язок з лекцією 4: увага, яку ти віддаєш пісні, і те, що пісня тобі повертає. У цій лекції метод не лишається лише в записі: Біллі звучить наживо посеред лекції, у §2.", "До сцени я можу дати лише власний досвід. Підлітком, коли я вчився в музикалці, публічні виступи, як-от академконцерт, були моїм найбільшим страхом. Я завжди помилявся, хвилювався ще більше, і все йшло шкереберть. Прекрасні викладачки все розуміли й дивилися крізь це, але мені дитиною це було найболісніше: performance anxiety.", "Ця тривога нікуди не зникла, бо це глибинний механізм. Але з 2018 року я регулярно співаю у віртуальному караоке і настільки звик до свого голосу, що перестав від нього крінжувати. З роками стало виходити ліпше, поступово.", "А потім був мій перший джем з гуртом, і я співав абсолютно вільно, ніби більше нічого не тримало ні горла, ні зв'язок, ні язика, ні губ. «Кліщі» страху зникли. Я пережив тоді, мабуть, найбільший катарсис, хоч усвідомив його не в моменті, а трохи згодом. Люди навколо були в захваті від того, як я гарно співаю і як ледь не віртуозно граю. А я у своїй системі координат бачив лише помилки й «неточності».", "Тому теза цього параграфа зводиться знову до exo et endo, тільки вже самого митця. Зсередини митець завжди бачить усю власну δ і чіпляється лише за те, що виходить за її межі: за помилки або, навпаки, за несподівані вдачі. Для слухача цей внутрішній процес непомітний, бо слухач на те і свідок, що спостерігає за діяльністю митця ззовні.", "Той самий розрив чути в Біллі, яка плакала на прослуховуванні запису, що для інших став класикою, і в Джоні, яка вдруге вчилася грати пісню, яку світ давно знав напам'ять. Обидва боки тут такі: внутрішня δ виконавця і зовнішнє σ свідка."], "8": ["Робоча формула лекції така: світло дорівнює обом бокам плюс співу далі.", "Чотири шари квадрата, хронологічно. Біллі 1958 року: пісня, де обидва боки вже стоять в одному рядку. Ніна 1976 року, «Stars»: чужа пісня про ціну слави, яку вона забирає собі. Ніна того самого вечора, «Feelings»: пісня, від якої вона відмовляється посеред співу і не йде зі сцени. Джоні 2000 і 2022 року: своя пісня, до якої вона повертається з того боку.", "Лекція закінчується тим, що у 78 Джоні знову співає. Не тому, що знайшла відповідь на питання «чи це все насправді», а тому, що питання більше не заважає співати."], "9": ["Перше: увагочас. У §3 він уперше звучить як робоче визначення, міра і валюта, exo et endo. Повне визначення я лишаю для окремої лекції.", "Друге: розрив між внутрішньою δ виконавця і зовнішнім σ свідка з §7. Чи можна його колись закрити, чи він і є умовою сцени? Я схиляюся до другого, але нотую це як відкрите питання."], "sign": "Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026"};
+const L={"open": "Відкрите", "S": [{"o": "К", "t": "Сцена: караоке", "cap": "Перемкніть: три пісні караоке чи квадрат, який з них виріс.", "side": [["Питання лекції", "Як сприймати життя, коли бачиш обидва його боки: славу і успіх, а за ними самотність і сумнів «чи це все насправді»?"], ["Теза", "Світло тут не протилежність темряви. Світло полягає в тому, щоб бачити обидва боки і все одно співати далі. В апараті Гуртка це норма: вільний рух δ між −1 і 1, а не чистий плюс.", "second"], ["Запобіжник", "Це моє прочитання чотирьох виконань, а не біографічний вирок співачкам. Діагнозів не буде, тексти пісень цитую коротко.", "warn"]]}, {"o": "ЦЛ", "t": "Де ми в циклі III", "cap": "Цикл III іде від темнішого до світлішого. Лекція 5 стоїть після поділу.", "side": [["Після поділу", "Батько з лекції 4 вчить, куди дивитися. Тепер питання інше: як сприймати життя, коли вже бачиш обидва його боки."], ["Чому світла", "Вона світла не тому, що в ній немає болю, а тому, що біль у ній не має останнього слова.", "second"]]}, {"o": "БГЛ", "t": "Lady in Satin: найстарший шар квадрата", "cap": "Обидві половини рядка сходяться в одне коло. Перемкніть пісню або український відповідник.", "side": [["Наживо", "На цьому місці лекції я співаю обидві пісні Біллі наживо: «I'm a Fool to Want You» і «Glad to Be Unhappy».", "read"], ["Біллі Голідей, 1958", "Запис 19–21 лютого 1958 року, аранжування Рея Елліса, вихід у червні. Їй 42, голос тонкий і хрипкий, фразування власне. На прослуховуванні «I'm a Fool to Want You», за спогадом Елліса, вона плакала. У липні 1959-го її не стало."], ["Леся Українка", "«Contra spem spero»: «Без надії сподіваюсь». Той самий парадокс в одному рядку: знати і все одно хотіти.", "second"]]}, {"o": "ЗРК", "t": "Stars: чужа пісня про ціну слави", "cap": "Посуньте повзунок слави: інші беруть увагочас шматками (exo), а тобі самій його лишається менше (endo).", "side": [["Увагочас: робоче визначення", "Міра і валюта водночас: ним вимірюють, скільки уваги й часу людина може віддати, і ним же платять. Слава є ринком увагочасу. Повне визначення буде окремою лекцією.", "second"], ["Ніна Сімон, Монтре, 3 липня 1976", "Їй 43, перший виступ на фестивалі з 1968-го. Вона сідає за фортепіано, переписує пісню Дженіс Ієн 1974 року під себе і додає рядки про Дженіс Джоплін. Того ж вечора: «everybody took a chunk of me»."], ["Сковорода", "«Світ ловив мене, та не спіймав». Слава і є світом, що ловить. Ніна стояла посеред нього, але пісню, яку їй дали, забрала собі."]]}, {"o": "ПЧТ", "t": "Feelings: зупинка посеред пісні", "cap": "Перемкніть: пісня з готовими почуттями чи Ніна, яка зупиняється посеред неї і співає далі.", "side": [["Зупинка", "Посеред «Feelings» Морріса Альберта Ніна каже: «I do not believe the conditions that produced a situation that demanded a song like that»."], ["λ, вісь читача", "Почуття, які їй продали готовими, вона зупиняє і читає. Перерва повертає авторство почуття. Це перша відповідь на «чи це все насправді»: не втеча від пісні, а перевірка посеред неї.", "second"], ["Пара з Монтре", "У «Stars» Ніна забирає собі чужу пісню. У «Feelings» відмовляється від пісні, яку їй дали, і все одно не йде зі сцени."]]}, {"o": "ДЖНМ", "t": "Both Sides Now: та сама пісня з того боку", "cap": "Перемкніть роки: той самий рядок як здогадка, як підсумок і як новий спів.", "side": [["Три рази", "«Clouds» 1969 року, трохи за двадцять. Альбом з оркестром Вінса Мендози 2000 року, у 56, пісня стоїть останньою. Ньюпорт у липні 2022 року, у 78: перший великий виступ після аневризми 2015-го, гітару вона опанувала заново."], ["Підпис, а не пам'ятник", "Тут лекція 5 подає руку лекції 3. Пам'ятник стоїть незмінним, а підпис ставлять знову, і щоразу він трохи інший.", "second"], ["«Два кольори»", "Павличко і Білаш, 1964: червоне — любов, а чорне — журба, і обидва кольори йдуть однією ниткою на одній сорочці."]]}, {"o": "СНПР", "t": "«Чи це все насправді»", "cap": "Перемкніть бік: з цього боку успіх і невдача гойдають шальки, з того вони важать менше, ніж обіцяли.", "side": [["Не симптом", "Для того, хто бачив обидва боки, сумнів у реальності є нормальним питанням сприйняття. Питання не скасовує пісні: з ним можна співати."], ["Свіжий приклад", "Невдача з гемеенте, ковдра, трохи сну, і відпустило. Так само відчувається і слава: «okay, yay, and what's next?»", "second"], ["Ніяких діагнозів", "Сумнів співачок я читаю як позицію, а не як хворобу.", "warn"]]}, {"o": "КРКЕ", "t": "Караоке як метод", "cap": "Перемкніть: виконавець зсередини бачить усю свою δ, свідок ззовні чує цілу пісню.", "side": [["Примірка", "Співати чужу пісню не означає її присвоювати. Я приміряю чужий досвід обох боків своїм голосом, і голос стає свідком, тобто σ."], ["Зі сцени", "Музикалка й академконцерти як найбільший страх, performance anxiety. З 2018 року віртуальне караоке. Перший джем з гуртом: «кліщі» страху зникли, люди в захваті, а я бачив лише помилки й «неточності»."], ["Exo et endo митця", "Зсередини митець бачить усю власну δ і чіпляється за те, що виходить за її межі: помилки або несподівані вдачі. Свідок ззовні цього процесу не бачить.", "second"]]}, {"o": "СВТЛ", "t": "Підсумок", "cap": "Робоча формула і чотири шари квадрата, хронологічно.", "side": [["Формула", "Світло дорівнює обом бокам плюс співу далі."], ["Кінець лекції", "У 78 Джоні знову співає. Не тому, що знайшла відповідь на «чи це все насправді», а тому, що питання більше не заважає співати.", "second"]]}, {"o": "?", "t": "Що лишаю відкритим", "cap": "Два відкриті питання. Я їх нотую, а не закриваю.", "side": [["Увагочас", "Робоче визначення є, повне буде окремою лекцією."], ["δ і σ", "Чи можна закрити розрив між внутрішньою δ виконавця і зовнішнім σ свідка? Я схиляюся до того, що він і є умовою сцени.", "second"]]}], "c": {"tri": "Три пісні", "sq": "Квадрат", "fool": "Fool to Want You", "glad": "Glad to Be Unhappy", "contra": "Леся Українка", "fame": "Слава", "sold": "Як продають", "nina": "Як співає Ніна", "y69": "1969", "y00": "2000", "y22": "2022", "here": "З цього боку", "there": "З того боку", "inn": "Зсередини: δ", "out": "Ззовні: σ"}, "kar": {"h": "Запис караоке", "id": "uiDBYUxcgSI", "play": "Відтворити запис караоке", "p": "Звідси все почалося: «Both Sides Now», «Stars» і «Feelings» поспіль."}, "d0": {"tri": [["Джоні", "2000", "flu"], ["Ніна · Stars", "1976", "cob"], ["Ніна · Feelings", "1976", "fun"]], "sq": [["Біллі", "1958", "gold"], ["Ніна · Stars", "1976", "cob"], ["Ніна · Feelings", "1976", "fun"], ["Джоні", "2000 · 2022", "flu"]], "ctri": "Три пісні одного караоке", "csq": "Квадрат: чотири шари, хронологічно від Біллі до Джоні"}, "d1": ["Лекція 1 · Психонейронна специфічність", "Лекція 2 · Поріг і шов", "Лекція 3 · Сторож і той, кого люблять", "Лекція 4 · Той, хто ділить", "Лекція 5 · Обидва боки"], "d1cap": "Перша світла лекція циклу", "d2": {"fool": ["Я дурень,", "що хочу тебе", "Біллі Голідей, «Lady in Satin», 1958"], "glad": ["Радий", "бути нещасним", "Біллі Голідей, «Lady in Satin», 1958"], "contra": ["Без надії", "сподіваюсь", "Леся Українка, «Contra spem spero»"]}, "d2cap": "Обидва боки в одному рядку", "d3": {"endo": "мені", "exo": "everybody took a chunk of me", "low": "Увагочас цілий, слави ще нема", "mid": "Exo: інші беруть увагочас шматками", "high": "Endo: самій лишається замало"}, "d4": {"sold": "готові почуття", "lam": "λ: зупиняє і читає", "on": "і співає далі", "cs": "Пісня, яку продають з почуттями всередині", "cn": "Перевірка посеред пісні, а не втеча від неї"}, "d5": {"st": ["Один бік: здогадка", "Підсумок з того боку", "Обидва боки, і знову співає"], "rows": ["1969 · «Clouds»", "2000 · у 56", "2022 · у 78"], "cap": "Той самий підпис, щоразу трохи інший"}, "d6": {"succ": "успіх", "fail": "невдача", "next": "okay, yay, and what's next?", "chere": "З цього боку шальки гойдаються", "cthere": "З того боку обидва важать менше, ніж обіцяли"}, "d7": {"lg": ["помилка", "вдача"], "in": "зсередини: уся власна δ", "out": "ззовні: свідок чує пісню", "cin": "Митець чіпляється за те, що виходить за межі δ", "cout": "Для σ внутрішній процес непомітний"}, "d8": {"f": [["світло", "flu"], ["=", "mut"], ["обидва боки", "cob"], ["+", "mut"], ["спів далі", "fun"]], "tl": [[1958, "Біллі", "gold"], [1976, "Ніна", "cob"], [2000, "Джоні", "flu"], [2022, "Джоні у 78", "flu"]], "cap": "Питання більше не заважає співати"}, "d9": [["увагочас:", "повне визначення"], ["δ і σ:", "розрив як умова сцени?"]], "d9cap": "Нотуємо, не закриваємо"};
+{
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S,NS=S.length-1;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.4)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<NS?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const ctlHTML=[
+()=>chip("","tri",L.c.tri,true)+chip("c","sq",L.c.sq,false),
+()=>"",
+()=>chip("f","fool",L.c.fool,true)+chip("","glad",L.c.glad,false)+chip("c","contra",L.c.contra,false),
+()=>`<label for="r3">${esc(L.c.fame)}</label><input id="r3" type="range" min="0" max="100" value="25">`,
+()=>chip("f","sold",L.c.sold,true)+chip("c","nina",L.c.nina,false),
+()=>chip("c","y69",L.c.y69,true)+chip("","y00",L.c.y00,false)+chip("f","y22",L.c.y22,false),
+()=>chip("f","here",L.c.here,true)+chip("","there",L.c.there,false),
+()=>chip("f","in",L.c.inn,true)+chip("c","out",L.c.out,false),
+()=>"",
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<NS?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===0)side=`<div class="key read"><h2>${esc(L.kar.h)}</h2><div class="rec"><button data-id="${L.kar.id}" aria-label="${esc(L.kar.play)}" style="background-image:url(https://i.ytimg.com/vi/${L.kar.id}/hqdefault.jpg)"></button></div><p>${esc(L.kar.p)} <a href="https://youtu.be/${L.kar.id}">YouTube ↗</a></p></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ const cs=$("ctl").querySelectorAll(".chip");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ const rb=$("side").querySelector(".rec button");if(rb)rb.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+rb.dataset.id+"?autoplay=1";f.allow="autoplay; encrypted-media; fullscreen";f.allowFullscreen=true;f.title=rb.getAttribute("aria-label");rb.replaceWith(f)};
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function fit(s,x,y,maxW,c,w,sz,fam,al){let z=sz;ctx.font=`${w} ${z}px ${fam}`;while(z>9&&ctx.measureText(s).width>maxW){z-=.5;ctx.font=`${w} ${z}px ${fam}`}txt(s,x,y,c,ctx.font,al)}
+function words(list,x0,y0,maxW,lh,font){ctx.font=font;let x=x0,y=y0;const sp=ctx.measureText(" ").width;const lines=[[]];
+ list.forEach(([w,c])=>w.split(" ").forEach(p=>{const ww=ctx.measureText(p).width;if(x+ww>x0+maxW&&x>x0){x=x0;y+=lh;lines.push([])}lines[lines.length-1].push([p,c,x,y]);x+=ww+sp}));
+ return lines}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+const col=k=>C[k]||k;
+function bottom(s,c){fit(s,cv.clientWidth/2,cv.clientHeight-16,cv.clientWidth-24,c,600,13.5,"Commissioner, system-ui")}
+const draw=[
+// 0 karaoke: three songs -> square of four layers
+(W,H,t)=>{const sq=st.v==="sq";const N=sq?L.d0.sq:L.d0.tri;const p=ease(prog(900));const cx=W/2,cy=H/2-12,R=Math.min(W*.34,H*.34);
+ const ang=sq?[-135,-45,45,135]:[-90,30,150];const pts=N.map((n,k)=>{const a=ang[k]*Math.PI/180;return[cx+Math.cos(a)*R*(sq?1.15:1),cy+Math.sin(a)*R*(sq?.95:1)]});
+ ctx.globalAlpha=p;ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();pts.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();
+ const nr=Math.max(30,Math.min(52,W*.085));
+ N.forEach((n,k)=>{const[x,y]=pts[k];const c=col(n[2]);ctx.fillStyle="#111a2e";ctx.beginPath();ctx.arc(x,y,nr,0,7);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=3;ctx.stroke();
+  fit(n[0],x,y-8,nr*2.1,c,800,14,"Manrope, system-ui");fit(n[1],x,y+10,nr*2.1,C.mut,500,12,"Commissioner, system-ui")});
+ ctx.globalAlpha=1;txt(sq?"4":"3",cx,cy,C.ink,"800 30px Manrope, system-ui");
+ bottom(sq?L.d0.csq:L.d0.ctri,sq?C.flu:C.mut)},
+// 1 cycle III, darker to lighter
+(W,H,t)=>{const n=L.d1.length;const x=Math.max(26,W*.1),y0=40,y1=H-52,dy=(y1-y0)/(n-1);
+ const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,"#2a3854");g.addColorStop(1,C.flu);ctx.strokeStyle=g;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();
+ L.d1.forEach((s,k)=>{const y=y0+k*dy;const last=k===n-1;const lv=k/(n-1);const c=last?C.flu:`rgba(${Math.round(110+lv*110)},${Math.round(125+lv*105)},${Math.round(160+lv*40)},1)`;
+  if(last){const pr=RM?0:(Math.sin(t/500)+1)/2;ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(x,y,16+pr*8,0,7);ctx.fill()}
+  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,last?10:7,0,7);ctx.fill();
+  fit(s,x+22,y,W-x-34,c,last?800:600,last?16:14,last?"Manrope, system-ui":"Commissioner, system-ui","left")});
+ bottom(L.d1cap,C.mut)},
+// 2 Lady in Satin: both sides in one line
+(W,H,t)=>{const v=st.v||"fool";const q=L.d2[v];const p=ease(prog(1100));const cx=W/2,cy=H/2-16,R=Math.min(W*.3,H*.32);const gap=(1-p)*R*.5;
+ [[-1,C.fun,q[0]],[1,C.flu,q[1]]].forEach(([s,c,w])=>{const x=cx+s*gap;ctx.fillStyle=s<0?"#2a1712":"#1c2410";ctx.beginPath();ctx.moveTo(x,cy-R);ctx.arc(x,cy,R,-Math.PI/2,Math.PI/2,s<0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,cy,R,-Math.PI/2,Math.PI/2,s<0);ctx.stroke();
+  fit(w,x+s*R*.47,cy,R*.82,c,800,20,"Manrope, system-ui")});
+ ctx.globalAlpha=p;ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(cx,cy-R-8);ctx.lineTo(cx,cy+R+8);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ fit(q[2],cx,cy+R+26,W-30,C.mut,500,13,"Commissioner, system-ui");
+ bottom(L.d2cap,p>.98?C.flu:C.mut)},
+// 3 Stars: attention-time, chunks taken
+(W,H,t)=>{const k=(st.r??25)/100;const cx=W/2,cy=H/2-14,R=Math.min(W*.3,H*.33);const n=14,taken=Math.round(k*n);
+ for(let j=0;j<n;j++){const a0=j/n*6.2832-Math.PI/2,a1=(j+1)/n*6.2832-Math.PI/2-.03,am=(a0+a1)/2;const off=j<taken?R*(.18+k*.25)+(RM?0:Math.sin(t/600+j)*3):0;
+  const ox=Math.cos(am)*off,oy=Math.sin(am)*off;ctx.fillStyle=j<taken?"#6d93ff33":"#1f2a44";ctx.strokeStyle=j<taken?C.cob:C.line;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx+ox+Math.cos(am)*R*.42,cy+oy+Math.sin(am)*R*.42);ctx.arc(cx+ox,cy+oy,R,a0,a1);ctx.arc(cx+ox,cy+oy,R*.42,a1,a0,true);ctx.closePath();ctx.fill();ctx.stroke()}
+ const core=R*.38*(1-k*.6);ctx.fillStyle=C.flu;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(cx,cy,core,0,7);ctx.fill();ctx.globalAlpha=1;
+ txt(L.d3.endo,cx,cy,"#0a0e17",`800 ${Math.max(10,Math.min(14,core*.42))}px Manrope, system-ui`);
+ if(taken)fit(L.d3.exo,cx,Math.max(14,cy-R-R*(.18+k*.25)-14),W-30,C.cob,700,14,"Manrope, system-ui");
+ bottom(k<.12?L.d3.low:k<.6?L.d3.mid:L.d3.high,k<.12?C.mut:k<.6?C.cob:C.flu)},
+// 4 Feelings: a stop in the middle
+(W,H,t)=>{const nina=st.v==="nina";const x0=28,x1=W-28,cy=H/2-10,A=Math.min(46,H*.14);const xm0=x0+(x1-x0)*.42,xm1=x0+(x1-x0)*.62;const ph=RM?0:t/420;
+ const y=x=>cy+Math.sin((x-x0)/34+ph)*A*(.7+.3*Math.sin((x-x0)/150));
+ ctx.lineWidth=3;ctx.lineCap="round";
+ if(!nina){ctx.strokeStyle=C.fun;ctx.beginPath();for(let x=x0;x<=x1;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();txt(L.d4.sold,W/2,cy-A-30,C.fun,"700 15px Manrope, system-ui")}
+ else{ctx.strokeStyle=C.flu;ctx.beginPath();for(let x=x0;x<=xm0;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();
+  ctx.strokeStyle=C.cob;ctx.setLineDash([2,8]);ctx.beginPath();ctx.moveTo(xm0,y(xm0));ctx.lineTo(xm1,y(xm1));ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=C.flu;ctx.beginPath();for(let x=xm1;x<=x1;x+=2)x===xm1?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();
+  const pr=RM?.5:(Math.sin(t/700)+1)/2;ctx.fillStyle="#6d93ff"+(pr>.5?"33":"22");ctx.fillRect(xm0,cy-A-18,xm1-xm0,A*2+36);
+  fit(L.d4.lam,(xm0+xm1)/2,cy-A-34,Math.max(140,xm1-xm0+80),C.cob,800,15,"Manrope, system-ui");
+  fit(L.d4.on,(xm1+x1)/2,cy+A+30,x1-xm1,C.flu,600,13,"Commissioner, system-ui")}
+ ctx.lineCap="butt";bottom(nina?L.d4.cn:L.d4.cs,nina?C.flu:C.fun)},
+// 5 Both Sides Now: same song, signature again
+(W,H,t)=>{const v=st.v||"y69";const idx={y69:0,y00:1,y22:2}[v];const p=ease(prog(1600));
+ const cx=W/2,cy=Math.max(58,H*.22),s=Math.min(W,H)*.1;const lit=[[1,.12],[1,.55],[1,1]][idx];
+ const cloud=()=>{ctx.beginPath();[[-1.1,.25,.75],[-.4,-.25,1],[.5,-.1,.9],[1.15,.3,.7],[0,.35,.9]].forEach(([a,b,r])=>{ctx.moveTo(cx+a*s+r*s,cy+b*s);ctx.arc(cx+a*s,cy+b*s,r*s,0,7)})};
+ cloud();ctx.fillStyle="#1f2a44";ctx.fill();
+ [[-1,C.flu,lit[0]],[1,C.cob,lit[1]]].forEach(([sd,c,a])=>{ctx.save();ctx.beginPath();sd<0?ctx.rect(0,0,cx,H):ctx.rect(cx,0,W,H);ctx.clip();cloud();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill();ctx.restore()});
+ 
+ fit(L.d5.st[idx],cx,cy+s*1.55,W-30,idx===2?C.flu:C.ink,700,14,"Manrope, system-ui");
+ const y0=H*.56,dy=Math.min(40,H*.12),lx=26,sx=lx+Math.min(120,W*.26),ex=W-26;
+ L.d5.rows.forEach((lab,k)=>{const y=y0+k*dy;const on=k===idx;const len=(ex-sx)*(on?p:1);ctx.globalAlpha=on?1:k<idx?.45:.18;
+  fit(lab,lx,y,sx-lx-10,on?C.flu:C.mut,on?800:600,13,"Manrope, system-ui","left");
+  ctx.strokeStyle=on?C.flu:C.mut;ctx.lineWidth=on?3:2;ctx.lineCap="round";ctx.beginPath();
+  for(let x=0;x<=len;x+=2){const yy=y+Math.sin(x/(9+k*2))*6*Math.sin(x/(41+k*9))+Math.sin(x/(4+k))*1.6;x?ctx.lineTo(sx+x,yy):ctx.moveTo(sx,yy)}ctx.stroke();ctx.lineCap="butt";ctx.globalAlpha=1});
+ bottom(L.d5.cap,C.flu)},
+// 6 is any of this real: the scales
+(W,H,t)=>{const there=st.v==="there";const p=ease(prog(1200));const cx=W/2,py=H*.24,Lb=Math.min(W*.34,170);
+ const tilt=there?(RM?0:Math.sin(t/900)*.03):(RM?.3:Math.sin(t/650)*.32);const ws=there?.35:1;
+ ctx.strokeStyle=C.mut;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,py);ctx.lineTo(cx,H*.72);ctx.stroke();ctx.fillStyle=C.mut;ctx.beginPath();ctx.moveTo(cx-30,H*.72);ctx.lineTo(cx+30,H*.72);ctx.lineTo(cx,H*.66);ctx.fill();
+ const ex=Math.cos(tilt)*Lb,ey=Math.sin(tilt)*Lb;ctx.strokeStyle=C.ink;ctx.beginPath();ctx.moveTo(cx-ex,py-ey);ctx.lineTo(cx+ex,py+ey);ctx.stroke();
+ [[-1,C.flu,L.d6.succ],[1,C.fun,L.d6.fail]].forEach(([s,c,lab])=>{const ax=cx+s*ex,ay=py+s*ey,hy=ay+H*.2;ctx.strokeStyle=C.line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax,hy);ctx.stroke();
+  ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ax-38,hy);ctx.quadraticCurveTo(ax,hy+20,ax+38,hy);ctx.stroke();
+  const r=Math.max(12,30*ws);ctx.fillStyle=c;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(ax,hy-r+2,r,0,7);ctx.fill();ctx.globalAlpha=1;
+  fit(lab,ax,hy+32,Lb*.95,c,700,14,"Manrope, system-ui")});
+ if(there){ctx.globalAlpha=p;fit(L.d6.next,cx,H*.82,W-30,C.ink,800,18,"Manrope, system-ui");ctx.globalAlpha=1}
+ bottom(there?L.d6.cthere:L.d6.chere,there?C.flu:C.fun)},
+// 7 karaoke as method: inner delta vs outer sigma
+(W,H,t)=>{const inn=st.v!=="out";const x0=28,x1=W-28,cy=H/2-6,A=Math.min(40,H*.11),band=A*.75;const ph=RM?0:t/1600;
+ const y=x=>cy+Math.sin((x-x0)/46+ph)*A*.6+Math.sin((x-x0)/17)*A*.15;
+ if(inn){ctx.fillStyle="#f0703f12";ctx.beginPath();for(let x=x0;x<=x1;x+=4)x===x0?ctx.moveTo(x,y(x)-band):ctx.lineTo(x,y(x)-band);for(let x=x1;x>=x0;x-=4)ctx.lineTo(x,y(x)+band);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#f0703f55";ctx.lineWidth=1;ctx.stroke()}
+ ctx.strokeStyle=inn?C.ink:C.cob;ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();for(let x=x0;x<=x1;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();ctx.lineCap="butt";
+ const marks=[[.12,1.6,"e"],[.27,-1.5,"e"],[.41,1.8,"w"],[.55,-1.7,"e"],[.68,1.5,"e"],[.83,-1.9,"w"],[.93,1.4,"e"]];
+ if(inn)marks.forEach(([f,o,k])=>{const x=x0+(x1-x0)*f,yy=y(x)+o*band;if(k==="e"){ctx.strokeStyle=C.fun;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,yy-6);ctx.lineTo(x+6,yy+6);ctx.moveTo(x+6,yy-6);ctx.lineTo(x-6,yy+6);ctx.stroke()}else{ctx.fillStyle=C.gold;ctx.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,r=j%2?3.5:9;ctx.lineTo(x+Math.cos(a)*r,yy+Math.sin(a)*r)}ctx.fill()}});
+ else for(let j=0;j<16;j++){const x=x0+(x1-x0)*((j*.061+.03)%1),yy=cy-A*1.9-((j*37)%5)*7+(RM?0:Math.sin(t/300+j)*3);ctx.fillStyle=C.cob;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(x,yy,3,0,7);ctx.fill();ctx.globalAlpha=1}
+ fit(inn?L.d7.in:L.d7.out,W/2,cy+A*2.4,W-30,inn?C.fun:C.cob,800,16,"Manrope, system-ui");
+ if(inn){const lg=L.d7.lg;txt("✕ "+lg[0],W/2-70,cy-A*2.2,C.fun,"600 13px Commissioner, system-ui");txt("★ "+lg[1],W/2+70,cy-A*2.2,C.gold,"600 13px Commissioner, system-ui")}
+ bottom(inn?L.d7.cin:L.d7.cout,inn?C.fun:C.cob)},
+// 8 summary: formula and the four layers
+(W,H,t)=>{const fs=Math.max(18,Math.min(32,W/20));const font=`800 ${fs}px Manrope, system-ui`;const e=ease(prog(1000));
+ const lines=words(L.d8.f,24,0,W-48,fs*1.4,font);const tot=lines.length*fs*1.4;const off=H*.3-tot/2;
+ ctx.globalAlpha=e;lines.forEach(l=>{const lw=l.length?l[l.length-1][2]+ctx.measureText(l[l.length-1][0]).width-24:0;const sh=(W-48-lw)/2;l.forEach(([w,c,x,y])=>{ctx.fillStyle=col(c);ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(w,x+sh,y+off)})});ctx.globalAlpha=1;
+ const x0=40,x1=W-40,ty=H*.66,yr=v=>x0+(v-1958)/(2022-1958)*(x1-x0);ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,ty);ctx.lineTo(x1,ty);ctx.stroke();
+ L.d8.tl.forEach(([v,name,c],k)=>{const x=yr(v);const last=k===L.d8.tl.length-1;const pr=last&&!RM?(Math.sin(t/450)+1)/2:0;
+  if(last){ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(x,ty,14+pr*7,0,7);ctx.fill()}ctx.fillStyle=col(c);ctx.beginPath();ctx.arc(x,ty,last?9:7,0,7);ctx.fill();
+  const al=x<W*.15?"left":x>W*.85?"right":"center";const up=k%2===0;txt(String(v),x,ty+(up?-18:18),C.mut,"500 12px Commissioner, system-ui",al);fit(name,x,ty+(up?-36:36),Math.max(80,W*.3),col(c),700,13,"Manrope, system-ui",al)});
+ bottom(L.d8.cap,C.flu)},
+// 9 open
+(W,H,t)=>{const cols=[C.cob,C.fun];const w=W/2;
+ L.d9.forEach((s,k)=>{const cx=k*w+w/2,cy=H*.4;const r=Math.min(w*.3,H*.2);const a0=(RM?0:t/3000)+k*2;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>fit(ln,cx,cy+r+22+j*18,w-16,cols[k],700,13.5,"Manrope, system-ui"))});
+ bottom(L.d9cap,C.mut)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){if(window.__L5ERR)window.__L5ERR(e)}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>
