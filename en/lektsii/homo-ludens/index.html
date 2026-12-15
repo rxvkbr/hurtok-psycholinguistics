@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homo Ludens, the Grown-Up Way</title>
+<meta name="claude:search" content="Interactive lecture “Homo Ludens, the Grown-Up Way” in the style of an ophthalmology course: the dark slit-lamp background, a Snellen chart as navigation. Thirteen scenes: a retelling of “Alice”, play from Plato to Hegel, Huizinga, Gadamer, Bakhtin and the “Eneida”, Vygotsky's stick and horse, Disco Elysium | Esoteric Ebb, my canvases, war and play, the adequate reader, “Hopscotch” and “Zamok Sutin”. For recording the video lecture, with the full text under each scene.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same slit-lamp system as lectures 1-5. Lecture 6: thirteen scenes, no pink mood. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+
+.rec button{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000 center/cover;cursor:pointer;position:relative;margin:8px 0 10px}
+.rec button::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#fff;text-shadow:0 2px 14px #000}
+.rec iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:8px 0 10px}
+.key.quote{border-color:#c8f03c55;background:#141c12}
+.key.quote h2{color:var(--flu)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Normopsycholinguistics Circle</a><small>Lecture: homo ludens, the grown-up way</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Arrows <kbd>←</kbd> <kbd>→</kbd> move between scenes, <kbd>T</kbd> opens the lecture text.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Entrance: “Alice” for those who have not read it</h1></div>
+    <div class="nav"><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next →">Next →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Scene figure"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Lecture text for this scene</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+const TEXT={"0": ["This lecture stands on one text, so I will begin with it. Perhaps some of you have never read \"Alice\", and some read it so long ago that all they remember is a rabbit and a tea party. From a didactic point of view, a text this important deserves a reminder, so first a retelling, and the analysis afterwards.", "A summer day. A girl called Alice sits on a riverbank next to her older sister, who is reading a book with no pictures and no conversations, and she is bored: what is the use of a book without pictures or conversations? Just then a White Rabbit in a waistcoat runs past her, takes a watch out of his pocket and mutters that he is late. Alice runs after him and jumps down the rabbit hole.", "The hole turns out to be a well, and the fall lasts so long that Alice has time to look at the shelves of jars and to wonder whether she will fall right through the Earth. At the bottom there is a hall with doors, a tiny golden key and a little door into a lovely garden that she cannot fit through. A bottle labelled \"Drink me\" makes her small, a cake labelled \"Eat me\" makes her enormous. Alice cries, and her tears form a sea in which she nearly drowns together with a Mouse and other creatures.", "To get dry, the creatures run a race in a circle where everyone starts when they like and stops when they like, and the Dodo announces that everybody has won and all must have prizes. Then the Rabbit mistakes Alice for his housemaid and sends her for his gloves, and in his little house she grows again until she is stuck. A Caterpillar with a hookah sits on a mushroom and asks one question: \"Who are you?\" Alice does not know what to answer, because she has changed so many times in one day that she is no longer sure.", "Next comes the Duchess's kitchen, where everything is full of pepper, and the baby in Alice's arms turns into a pig. The Cheshire Cat appears in a tree, vanishes leaving its grin behind, and explains that everyone here is mad, he is and she is, because otherwise she would not have come here. At the mad tea party the Hatter, the March Hare and the Dormouse are stuck at six o'clock, because they quarrelled with Time, so for them it is always tea-time.", "At last, the Queen's garden. Gardeners who are playing cards are painting white roses red, because they planted the wrong ones. The Queen plays croquet in which the mallets are live flamingos and the balls are hedgehogs, and at any disobedience she shouts \"Off with her head!\" The Gryphon takes Alice to the sad Mock Turtle, the one mock turtle soup is made from, and he tells her about his strange school. It all ends with the trial of the Knave, who is accused of stealing the tarts. Alice grows right there in the courtroom, gives evidence, objects, and when the Queen once more demands her head, Alice says: \"You're nothing but a pack of cards!\" The cards fly up into the air, and she wakes up on the riverbank next to her sister.", "A little context. Lewis Carroll, whose real name was Charles Dodgson, was an Oxford mathematician. He made up the story on 4 July 1862, on a boat trip, for a girl called Alice Liddell, and the book came out in 1865. My 2017 coursework relied on the Ukrainian translation by Valentyn Korniienko.", "Now, why I begin this way. \"Alice\" is not just a fairy tale in which something happens to a girl. In this book everyone plays: a race in which everyone wins, croquet with live flamingos, cards that are in fact the characters, words that keep breaking and coming together anew. And the Caterpillar asks the central question of any game: who are you, when the rules keep changing? That is exactly why \"Alice\" became the source for dozens of video games. The book itself plays, and it makes you want to go on playing."], "1": ["Lecture 5 was a light one: both sides of fame and loneliness, and singing on. This lecture carries the same thought by other means. Play is a way of seeing both sides at once, the real situation and the imagined one, without confusing them.", "Where the material comes from. In 2017, at Chernivtsi University, I wrote a coursework on \"Alice in Wonderland\" in computer games. It had separate chapters on the spin-off \"Alice is Dead\" and on the game \"Alice: Madness Returns\". In 2026 I rewrote the second subsection of its first chapter from scratch, with an editorial note. This lecture is that subsection: \"Literature as a Source of Computer Games\". Nine years lie between the two versions, and that distance is what makes the play grown-up.", "Let me say straight away who I am speaking to. There will be videos for children, but much later. Right now I am speaking with adults, with those who can understand. That is why this lecture will also cover the side of play that is not discussed with children."], "2": ["Today play is most often taken as entertainment. Yet in philosophy it has long carried the weight of a category of its own, and each time ideas about art changed, the understanding of play changed too.", "Plato in the \"Statesman\" counted among \"play\" the arts that are made not in earnest but for pleasure. For him this is not praise: play stands below serious work. Kant saw in play the free interaction of the cognitive faculties, imagination and understanding, without which no judgement of beauty is possible. Here play already stands at the very heart of aesthetics. Hegel, in turn, once again set play against seriousness.", "The thesis of this section is simple. Play keeps changing its place: now below the serious, now at the very basis of the beautiful, now opposite the serious again. But it never drops out of the conversation. Philosophy cannot do without it, even when it looks down on it."], "3": ["In the twentieth century this conversation takes a sharp turn. Johan Huizinga, in \"Homo Ludens\" of 1938, argues that play is older than culture. Animals played long before humans, and the human did not invent play but found it within. Hence his conclusion: the playing human, homo ludens, has no less right to exist than the working human. Play for Huizinga is free, set apart from ordinary life, and has its own limits and its own rules. He calls this the magic circle.", "Hans-Georg Gadamer makes play the central concept of aesthetics. A work of art, for Gadamer, exists when it is played, that is, when the viewer or reader joins its movement. A book on a shelf is not yet a work. It becomes one when it is read.", "Mikhail Bakhtin showed how carnival suspends the usual order for a time and creates a \"second life\" with rules of its own. At carnival the king becomes the fool and the fool the king, high and low change places, and everyone knows it and plays along.", "Ukrainian literature has its own example of this, and it stands at its very beginning. New Ukrainian literature begins with play. The \"Eneida\" by Ivan Kotliarevskyi, whose first parts came out in 1798, takes Virgil's poem, one of the most serious texts of the European canon, and dresses the Trojan heroes as Cossacks. \"Aeneas was a lively lad\": this is travesty, that is, carnival in Bakhtin's sense. Kotliarevskyi does not destroy the canon, he plays in it by his own rules and in his own language. And it was this play, not some serious treatise, that became the first step of the new literature."], "4": ["For our subject it matters especially how philosophers linked play with childhood.", "Plato in the \"Laws\" advised getting children used to draughts and dice from an early age, and he saw playing the kithara as a school that accustoms the soul to order and rhythm. Kant named among the useful children's pastimes blind man's buff, where a child learns to do without one of the senses, and ball games, because the best games combine skill with training the senses. He also valued memoria localis, \"local memory\": the ability to recall what a book says and on which page.", "Such play with a text is already a second reception. The child reproduces what was read, improvises, and turns it into a work of their own. What I did in §0, the retelling of \"Alice\", is play too: whoever retells has not just read the text, but put it together anew by their own rules.", "Lev Vygotsky described children's play as a divergence between the real and the imagined situation. A child sees a stick and acts as if it were a horse. The child operates with the meanings of things, not with the things themselves: sees one thing and acts otherwise.", "In the apparatus of the Circle this divergence has a name. It is δ, the gap between the declared and the embodied. The child declares \"this is a horse\" and embodies a stick, and the gap between them is the play. The norm here is not to close the gap. A child who has decided the stick really is a horse is no longer playing. The norm is to hold both sides at once and move freely between them.", "That is why play can serve as a common denominator when we compare children's literature with other arts, and the young reader's participation in play is one of the leading features of children's culture."], "5": ["Until now I have spoken about theory, that is, about the skeleton. Now we need a body. I will put it in a formula I wrote down for myself while putting this lecture together: in the skeleton the symbol cannot be seen, because the symbol is seen by the organ, not by the bone. The theory from Plato to Vygotsky is bones. Play can be seen only on a living canvas.", "The classic canvas of children's play is literally a canvas. Pieter Bruegel the Elder, \"Children's Games\", 1560: a town square where dozens of children play dozens of games at once. This painting shows well that play is old. But it shows play from the outside, and it shows children.", "I need contemporary canvases, and not because the old ones are worse. The adult player does the same thing as Vygotsky's child: operates with meanings, not with things. Only the stakes are different. The adult's imagined situation can weigh more than the real one. Memory, trauma, power and language lie in it. The adult does not grow out of play. The adult begins to live through it what does not fit into words.", "So, three canvases next. Two of them are video games, the third is my own playgrounds. And then the side of play that is not discussed with children."], "6": ["The first canvas consists of two games, and I put a bar between them on purpose: it is one and the same frame in two different worlds.", "\"Disco Elysium\", by the Estonian studio ZA/UM, came out in 2019. A detective wakes up after a terrible bender in the city of Revachol and remembers neither the case he is investigating nor his own name. It is a game that reads like a novel: there is almost no combat, but a great deal of text. Above all, the hero's skills speak to him as separate characters. There are twenty-four of them, and each has its own voice: logic, empathy, drama, inland empire, even the ancient reptilian brain. They argue, prompt, lie and joke. The player listens to this choir and decides whom to heed.", "\"Esoteric Ebb\", by the Swedish developer Christoffer Bodegård, published by Raw Fury, came out on 3 March 2026. It is openly inspired by \"Disco Elysium\", but moved into fantasy under rules close to the fifth edition of D&D. The hero is a cleric of a dead god. Someone pushed him into a river, and he has five days to solve an explosion in a tea shop before the first elections in the history of the city of Norvik. Here the six basic attributes speak, and each becomes a personality. The more you invest in one, the stronger and more confident its voice becomes. The less, the weaker and different it is.", "Why this is a pair. \"Disco Elysium\" stands after: a city after a crushed revolution, a hero after his own collapse. \"Esoteric Ebb\" stands before: a city before its first elections, a hero before a decision. After and before, two sides of one frame.", "Now the psycholinguistics. Vygotsky, the same one who described children's play, also described inner speech: thought is not expressed in the word but is accomplished in it, and inner speech is speech for oneself, folded and fragmentary. Both games make inner speech visible. They unfold it back into dialogue. Thinking here is literally a conversation of voices, and the player is the one who reads that conversation.", "In the apparatus of the Circle the player here stands on the λ axis, the reader's axis. The voices declare, and the player decides what of the declared to embody. Between the voice that says \"you are the smartest person in this room\" and the action you choose lies δ, and the game does not hide this gap but shows it on screen. Gadamer's formula works here literally: these works exist only when they are played. Without a player the voices are silent.", "And one more thing. In \"Esoteric Ebb\" the voice you invest in changes its character. This is a grown-up lesson that no children's game will give: you do not only listen to your inner voices, you grow them. What you give your attention-time to becomes your voice."], "7": ["The second canvas is my own, and here I will be brief. Social networks are the same kind of playgrounds with Huizinga's magic circle: each has its own limits, its own rules and its own genre of speech. The grown-up homo ludens does not play in them mindlessly. He knows which game he is playing on which playground.", "Threads, for me, is a canvas for the pathomorphology of psycholinguistics. It is a playground where speech can be seen in section, with all its lesions, like a specimen under a microscope.", "LinkedIn, for me, is a canvas for declarative satire. It is a playground of the declared register, where everyone speaks in declarations. Satire works here simply: I speak in the same declarative register, and δ, the gap between the declared and the embodied, shows through by itself.", "And so on: each playground has its own genre and its own game. The difference between children's and grown-up play here is this. A child plays by the rules it was given. An adult chooses which game to play, and knows why."], "8": ["Now the side that is not discussed with children. Unfortunately, it has to be woven in.", "I served in the Armed Forces of Ukraine from September 2025 to September 2026 and was a drone operator. This is no secret: half the army can fly drones, and everyone knows about the drone war. I am not speaking here about equipment or tactics, only about how this work looks from the point of view of play.", "From the outside, the drone war looks very much like a video game. A screen, a view from above, a controller in your hands, and training often happens on simulators that look like games. Front-line videos in the feeds look like recordings of someone else's playthrough. And that is exactly why the greatest precision is needed here.", "Let us go back to Vygotsky. The child sees a stick and acts as if it were a horse. The operator sees on the screen a picture that looks like a game, and knows it is not a game. The gap is turned upside down. In play, the imagined situation is laid over the real one, and both sides are kept apart. Here the real situation is dressed in a game's interface, and there is no \"as if\". Everything that happens on the screen really happens.", "Huizinga gives three marks of play: it is free, set apart from ordinary life, and has no material consequences beyond its circle. War meets none of them. It is not free, it is not set apart, and its consequences cannot be undone. So war, even when it has the interface of a game, is not a game. This is the case where δ contracts to zero: the declared \"it is only a picture\" and the embodied coincide, and behind the picture there are living people.", "Hence a demand on the viewer too. Whoever watches such videos in a feed stands on the σ axis, the witness's axis. A witness who consumes war as content, as someone else's playthrough, stops being a witness. The grown-up homo ludens differs from the child in knowing where the magic circle ends, and in not carrying the rules of the game to where they do not apply."], "9": ["The 2017 coursework closed this subsection with a conclusion I keep now as well. A game based on a book is a reconstructed work that is compared with its source. A child who sees the difference between the book and the game is an adequate reader: they can filter interpretations, sequels, remakes and spin-offs.", "The grown-up version is the same, only the scale is different. We live in an era of hyperinflation of speech, and adaptations, re-editions and retellings become boundlessly many, now including those generated by machines. The adequate reader in such an era stands on the λ axis: sees where the source is and where the adaptation is, and sees the δ between them. The ability to filter becomes a way of managing one's attention-time: not everything that plays with you is worth playing back."], "10": ["In 1963 Julio Cortázar published the novel \"Hopscotch\". It can be read in two ways: straight through, from the first chapter to the fifty-sixth, or in jumps according to the table the author gave at the beginning of the book. The reader chooses the path, like a child hopping across squares chalked on the pavement. In hopscotch the squares go from Earth to Heaven.", "The older ones draw the squares, and the younger ones hop. That is how I see my role in this game. The older ones played with me for money, on the second \"Harry Potter\". Now I play with children for free, through a network open to each and every one. The question is one of language, and so it is not an essential question.", "That is how \"Zamok Sutin\" (\"Twilight Castle\") came about, my three-dimensional browser game, which I am building together with Claude. It is the same step from player to the one who draws the squares for others. Homo ludens, the grown-up way, does not stop playing. He begins to build the game himself.", "And a return to \"Alice\". Alice wakes up when she tells the cards: \"You're nothing but a pack of cards!\" At that moment the child leaves the game. The grown-up homo ludens can say the same thing, see that it is only a pack, and still play on, because now he knows the rules and can write them himself."], "11": ["The working formula of the lecture is this: play is older than culture, and the adult does not grow out of it but begins to choose the rules.", "The path of the lecture. The retelling of \"Alice\" as the first play with a text. The line of play from Plato to Hegel, where play changes its place but does not disappear. Huizinga, Gadamer, Bakhtin and the \"Eneida\": play as the basis of culture and as the beginning of new Ukrainian literature. Vygotsky: play as δ between the real and the imagined situation. Then the contemporary canvases: \"Disco Elysium\" and \"Esoteric Ebb\", where inner speech becomes a dialogue of voices, and my playgrounds, where the adult knows which game he is playing. War as a game's interface without a game. The adequate reader on the λ axis. And \"Zamok Sutin\" as hopscotch squares drawn for the younger ones."], "12": ["First: the formula \"in the skeleton the symbol cannot be seen, because the symbol is seen by the organ, not by the bone\". In this lecture it opens the turn from theory to canvases. Whether it becomes a method for the next lectures, I note as an open question.", "Second: a version for children. This lecture is addressed to adults, and §8 in it is not for children. A children's version will come, but much later, and how to talk with children about play after the war remains open."], "sign": "Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026"};
+const L={"open": "Open", "S": [{"o": "A", "t": "Entrance: “Alice” for those who have not read it", "cap": "Switch: the plot of “Alice” episode by episode, or the places where the book plays.", "side": [["Retelling first", "A text this important deserves a reminder. The retelling comes first, the analysis afterwards."], ["Carroll and Alice Liddell", "Charles Dodgson, an Oxford mathematician, made up the story on 4 July 1862 on a boat trip. The book came out in 1865. My 2017 coursework relied on Valentyn Korniienko's Ukrainian translation."], ["A book that plays", "A race everyone wins, croquet with live flamingos, cards that are the characters. The Caterpillar asks the key question: who are you, when the rules keep changing?", "second"]]}, {"o": "CY", "t": "Where we are in Cycle III", "cap": "Lecture 6 carries the thought of lecture 5 by other means.", "side": [["Where the material comes from", "A 2017 coursework at Chernivtsi University on “Alice” in computer games. In 2026 I rewrote its subsection 1.2, “Literature as a Source of Computer Games”. Nine years between the versions."], ["Who I am speaking to", "There will be videos for children, but much later. Right now I am speaking with adults, with those who can understand.", "warn"], ["Play as both sides", "Play is a way of seeing the real and the imagined situation at once without confusing them.", "second"]]}, {"o": "PKH", "t": "Play as a philosophical category", "cap": "Switch the philosopher: play changes its place relative to the serious, but does not disappear.", "side": [["Plato, “Statesman”", "Arts made not in earnest but for pleasure. Play stands below serious work."], ["Kant", "The free interaction of imagination and understanding, without which no judgement of beauty is possible. Play at the heart of aesthetics.", "second"], ["Hegel", "Sets play against seriousness again. Philosophy cannot do without play, even when it looks down on it."]]}, {"o": "HGBE", "t": "Play is older than culture", "cap": "Switch: Huizinga's magic circle, Gadamer's play, Bakhtin's carnival, the “Eneida”.", "side": [["Huizinga, “Homo Ludens”, 1938", "Play is older than culture. It is free, set apart from ordinary life, with its own limits and rules: the magic circle."], ["Gadamer and Bakhtin", "A work exists when it is played. Carnival suspends the order for a time and creates a “second life”: the king becomes the fool.", "second"], ["“Eneida”, 1798", "Kotliarevskyi dresses the Trojans as Cossacks. Travesty, carnival in Bakhtin's sense. New Ukrainian literature begins with play.", "read"]]}, {"o": "VYGSK", "t": "Play and childhood", "cap": "Move the slider: the gap between the stick and the horse. When it contracts to zero, the play ends.", "side": [["Plato and Kant", "Draughts and dice from an early age, the kithara as a school of order and rhythm. Blind man's buff, ball games, and memoria localis: what a book says and on which page."], ["Vygotsky", "A child sees a stick and acts as if it were a horse, operating with the meanings of things, not with the things themselves."], ["δ in children's play", "Declared “it's a horse”, embodied a stick. The norm is not to close the gap but to hold both sides at once and move freely between them.", "second"]]}, {"o": "SKLT", "t": "The turn: homo ludens, the grown-up way", "cap": "Switch: the skeleton of theory, or the living canvases where play can be seen.", "side": [["The formula", "in the skeleton the symbol cannot be seen, because the symbol is seen by the organ, not by the bone", "quote"], ["Bruegel, “Children's Games”, 1560", "The classic canvas of play is literally a canvas. But it shows play from the outside, and it shows children."], ["The adult player", "Operates with meanings, like Vygotsky's child, only the stakes differ: memory, trauma, power, language.", "second"]]}, {"o": "DEEE", "t": "Disco Elysium | Esoteric Ebb", "cap": "Switch the game: twenty-four skill voices, or six attributes that grow with attention.", "side": [["Disco Elysium, ZA/UM, 2019", "A detective wakes up in Revachol without memory or name. Twenty-four skills speak to him as separate characters."], ["Esoteric Ebb, 3 March 2026", "Christoffer Bodegård, Raw Fury. A cleric of a dead god, five days before Norvik's first elections. Six attributes become personalities."], ["The player on the λ axis", "The voices declare, the player decides what to embody. The game shows the δ between them on screen. What you give your attention-time to becomes your voice.", "second"]]}, {"o": "TL", "t": "My canvases", "cap": "Switch the playground: each has its own magic circle and its own genre of speech.", "side": [["Threads", "A canvas for the pathomorphology of psycholinguistics: speech in section, like a specimen under a microscope."], ["LinkedIn", "A canvas for declarative satire: I speak in the same register, and δ shows through by itself.", "second"], ["Adult vs child", "A child plays by the rules it was given. An adult chooses which game to play, and knows why."]]}, {"o": "WP", "t": "War and play", "cap": "Switch: Huizinga's three marks of play, for play and for war.", "side": [["That side of play", "I served in the Armed Forces of Ukraine from September 2025 to September 2026 as a drone operator. Not about equipment or tactics, only the view from play.", "warn"], ["The gap turned upside down", "A child sees a stick and acts as if it were a horse. An operator sees a picture that looks like a game and knows it is not a game. There is no “as if”."], ["The witness on the σ axis", "Whoever consumes war as someone else's playthrough stops being a witness. The adult knows where the magic circle ends.", "second"]]}, {"o": "RDR", "t": "The adequate reader", "cap": "Move the filter: what remains of the hyperinflation of adaptations around the source.", "side": [["The 2017 conclusion", "A game based on a book is a reconstructed work. A child who sees the difference between book and game is an adequate reader."], ["The grown-up version", "Adaptations, retellings and machine generations are boundless. The adequate reader on the λ axis sees the source and the δ between it and the adaptation.", "second"], ["Attention-time", "Not everything that plays with you is worth playing back."]]}, {"o": "HSCT", "t": "Finale: “Zamok Sutin” and hopscotch", "cap": "Switch how to read: straight through, or in jumps by the author's table.", "side": [["Cortázar, “Hopscotch”, 1963", "Chapters one to fifty-six, or in jumps by the table. The squares go from Earth to Heaven."], ["The older and the younger", "The older ones played with me for money, on the second “Harry Potter”. Now I play with children for free, through a network open to each and every one. The question is one of language, and so it is not an essential question.", "read"], ["“Zamok Sutin”", "My three-dimensional browser game, which I am building together with Claude. The step from player to the one who draws the squares for others.", "second"]]}, {"o": "PLAY", "t": "Summary", "cap": "The working formula and the canvases of the lecture, from Bruegel to Esoteric Ebb.", "side": [["The formula", "Play is older than culture, and the adult does not grow out of it but begins to choose the rules."], ["A pack of cards", "Alice tells the cards “You're nothing but a pack of cards!” and leaves the game. The adult sees it is a pack and plays on, because he can write the rules himself.", "second"]]}, {"o": "?", "t": "What I leave open", "cap": "Two open questions. I note them rather than close them.", "side": [["Skeleton and organ", "Will the formula “the symbol is seen by the organ, not by the bone” become a method for the next lectures?"], ["A version for children", "It will come, but much later. How to talk with children about play after the war remains open.", "second"]]}], "c": {"plot": "Plot", "play": "Where they play", "plato": "Plato", "kant": "Kant", "hegel": "Hegel", "huiz": "Huizinga", "gad": "Gadamer", "bakh": "Bakhtin", "en": "“Eneida”", "gap": "Gap between stick and horse", "bone": "Skeleton", "organ": "Canvases", "de": "Disco Elysium", "ee": "Esoteric Ebb", "th": "Threads", "li": "LinkedIn", "game": "Play", "war": "War", "filt": "Reader's filter", "row": "Straight through", "jump": "In jumps"}, "d0": {"ep": [["The riverbank and the White Rabbit", 0], ["Down the rabbit hole", 0], ["“Drink me”, “Eat me”", 0], ["The race in a circle", 1], ["The Caterpillar: “Who are you?”", 1], ["Tea at six o'clock", 0], ["Flamingo croquet", 1], ["“Nothing but a pack of cards!”", 1]], "cplot": "The plot of “Alice” in eight steps", "cplay": "In this book everyone plays"}, "d1": ["Lecture 1 · Psychoneural Specificity", "Lecture 2 · Threshold and Seam", "Lecture 3 · The Guardian and the One Who Is Loved", "Lecture 4 · The One Who Divides", "Lecture 5 · Both Sides", "Lecture 6 · Homo Ludens, the Grown-Up Way"], "d1cap": "After the light: play as a way of seeing both sides", "d2": {"ser": "the serious", "beauty": "the beautiful", "play": "play", "plato": ["Plato: play below the serious", "“Statesman”: arts made for pleasure"], "kant": ["Kant: play at the basis of beauty", "The free interaction of imagination and understanding"], "hegel": ["Hegel: play opposite the serious", "The place changes, play remains"]}, "d3": {"out": "ordinary life", "huiz": {"c": "play", "m": ["free", "set apart", "its own rules"], "cap": "The magic circle: play is older than culture"}, "gad": {"a": "a book on a shelf", "b": "a work, when it is played", "cap": "Gadamer: the viewer or reader joins the work's movement"}, "bakh": {"a": "king", "b": "fool", "cap": "Bakhtin: carnival swaps high and low, and everyone plays along"}, "en": {"a": "Virgil's Aeneas", "b": "“Aeneas was a lively lad”", "cap": "Kotliarevskyi, 1798: the new literature begins with play"}}, "d4": {"top": "imagined situation: ♞ horse", "bot": "real situation: stick", "merged": "the stick “really” is a horse", "ok": "Play: both sides together", "stop": "δ-(0): the play is over", "cap": "Vygotsky: the child operates with meanings, not things"}, "d5": {"q": [["in the skeleton the symbol cannot be seen,", "mut"], ["because the symbol is seen by the", "ink"], ["organ,", "flu"], ["not by the", "ink"], ["bone", "fun"]], "bones": ["Plato", "Kant", "Hegel", "Huizinga", "Gadamer", "Bakhtin", "Vygotsky"], "organs": [["Disco Elysium | Esoteric Ebb", "flu"], ["My playgrounds", "cob"], ["War and play", "fun"]], "cbone": "The theory from Plato to Vygotsky is bones", "corgan": "Play can be seen only on a living canvas"}, "d6": {"pl": "player λ", "named": {"0": "Logic", "5": "Empathy", "10": "Drama", "15": "Inland Empire", "20": "Reptilian Brain"}, "tde": "Twenty-four skill voices argue", "tee": "The voice you invest in grows and changes character", "cde": "Inner speech unfolded into dialogue", "cee": "What you give attention-time to becomes your voice"}, "d7": {"th": "Threads: speech in section", "dec": "declared", "emb": "embodied", "li": "LinkedIn: declarative satire", "cth": "The pathomorphology of psycholinguistics", "cli": "The same register, and δ shows through by itself"}, "d8": {"m": ["Free", "Set apart from ordinary life", "No consequences beyond its circle"], "tg": "Play: δ moves freely between −1 and 1", "tw": "War: δ contracts to zero, there is no “as if”", "cg": "Huizinga's three marks of play", "cw": "A game's interface without a game: living people behind the picture"}, "d9": {"src": "source", "top": "hyperinflation of speech: adaptations, retellings, generations", "kept": "Left after the filter", "cap": "The adequate reader on the λ axis manages their attention-time"}, "d10": {"sky": "Heaven", "earth": "Earth", "tr": "Straight through: chapters 1–56", "tj": "In jumps: the author's table", "older": "the older draw, the younger hop", "cr": "Cortázar, “Hopscotch”, 1963", "cj": "The reader chooses the path"}, "d11": {"f": [["play", "flu"], ["is older than culture,", "cob"], ["and the adult", "ink"], ["chooses", "fun"], ["the rules", "flu"]], "tl": [[1560, "Bruegel", "gold"], [1798, "“Eneida”", "fun"], [1865, "“Alice”", "ink"], [1938, "Huizinga", "cob"], [1963, "Cortázar", "cob"], [2019, "Disco Elysium", "flu"], [2026, "Esoteric Ebb", "flu"]], "cap": "Play does not disappear, it changes canvases"}, "d12": [["skeleton and organ:", "a method for the next lectures?"], ["a version for children:", "how to talk about play after the war"]], "d12cap": "Noted, not closed"};
+{
+let cur=0,st={},raf=0,t0=performance.now();
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S,NS=S.length-1;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.1)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<NS?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const rng=(id,lab,val)=>`<label for="${id}">${esc(lab)}</label><input id="${id}" type="range" min="0" max="100" value="${val}">`;
+const c=L.c;
+const ctlHTML=[
+()=>chip("","plot",c.plot,true)+chip("f","play",c.play,false),
+()=>"",
+()=>chip("","plato",c.plato,true)+chip("f","kant",c.kant,false)+chip("c","hegel",c.hegel,false),
+()=>chip("","huiz",c.huiz,true)+chip("c","gad",c.gad,false)+chip("f","bakh",c.bakh,false)+chip("f","en",c.en,false),
+()=>rng("r4",c.gap,60),
+()=>chip("","bone",c.bone,true)+chip("f","organ",c.organ,false),
+()=>chip("","de",c.de,true)+chip("c","ee",c.ee,false),
+()=>chip("","th",c.th,true)+chip("c","li",c.li,false),
+()=>chip("","game",c.game,true)+chip("f","war",c.war,false),
+()=>rng("r9",c.filt,35),
+()=>chip("","row",c.row,true)+chip("c","jump",c.jump,false),
+()=>"",
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<NS?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ $("side").innerHTML=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p${k[2]==="quote"?' class="poem"':""}>${esc(k[1])}</p></div>`).join("");
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind();t0=performance.now();
+}
+function bind(){
+ const cs=$("ctl").querySelectorAll(".chip");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function fit(s,x,y,maxW,c,w,sz,fam,al){let z=sz;ctx.font=`${w} ${z}px ${fam}`;while(z>9&&ctx.measureText(s).width>maxW){z-=.5;ctx.font=`${w} ${z}px ${fam}`}txt(s,x,y,c,ctx.font,al)}
+function words(list,x0,y0,maxW,lh,font){ctx.font=font;let x=x0,y=y0;const sp=ctx.measureText(" ").width;const lines=[[]];
+ list.forEach(([w,c])=>w.split(" ").forEach(p=>{const ww=ctx.measureText(p).width;if(x+ww>x0+maxW&&x>x0){x=x0;y+=lh;lines.push([])}lines[lines.length-1].push([p,c,x,y]);x+=ww+sp}));
+ return lines}
+function center(list,W,y,fs,w){const font=`${w||800} ${fs}px Manrope, system-ui`;const lines=words(list,24,0,W-48,fs*1.35,font);const tot=lines.length*fs*1.35;const off=y-tot/2+fs*.6;
+ lines.forEach(l=>{const lw=l.length?l[l.length-1][2]+ctx.measureText(l[l.length-1][0]).width-24:0;const sh=(W-48-lw)/2;l.forEach(([s,c,x,yy])=>{ctx.fillStyle=col(c);ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(s,x+sh,yy+off)})});return off+tot}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+const col=k=>C[k]||k;
+function bottom(s,c){fit(s,cv.clientWidth/2,cv.clientHeight-16,cv.clientWidth-24,c||C.mut,600,13.5,"Commissioner, system-ui")}
+function node(x,y,r,c,fill){ctx.fillStyle=fill||"#111a2e";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.stroke()}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const draw=[
+// 0 Alice: the fall as a zigzag of episodes; who plays
+(W,H,t)=>{const play=st.v==="play";const E=L.d0.ep;const n=E.length;const p=ease(prog(1600));const shown=Math.max(1,Math.ceil(p*n));
+ const y0=34,y1=H-46,dy=(y1-y0)/(n-1),xl=W*.3,xr=W*.7;const pt=k=>[k%2?xr:xl,y0+k*dy];
+ ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();for(let k=0;k<shown;k++){const[x,y]=pt(k);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([]);
+ const r=Math.max(9,Math.min(14,dy*.28));
+ for(let k=0;k<shown;k++){const[x,y]=pt(k);const g=E[k][1];const last=k===n-1;const c=play?(g?C.flu:C.line):(last?C.fun:C.ink);
+  if(play&&g){const pr=RM?.5:(Math.sin(t/420+k)+1)/2;ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(x,y,r+5+pr*5,0,7);ctx.fill()}
+  node(x,y,r,c);const right=k%2===0;fit(E[k][0],x+(right?r+10:-r-10),y,W*.38,play&&!g?C.mut:c,play&&g?800:700,15,"Manrope, system-ui",right?"left":"right")}
+ bottom(play?L.d0.cplay:L.d0.cplot)},
+// 1 cycle: ladder of lectures
+(W,H,t)=>{const n=L.d1.length;const x=Math.max(26,W*.1),y0=40,y1=H-52,dy=(y1-y0)/(n-1);
+ const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,"#2a3854");g.addColorStop(1,C.fun);ctx.strokeStyle=g;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();
+ L.d1.forEach((s,k)=>{const y=y0+k*dy;const last=k===n-1;const prev=k===n-2;const c=last?C.fun:prev?C.flu:"#8f9db3";
+  if(last){const pr=RM?0:(Math.sin(t/500)+1)/2;ctx.fillStyle="#f0703f22";ctx.beginPath();ctx.arc(x,y,16+pr*8,0,7);ctx.fill()}
+  node(x,y,last?10:7,c,last?C.fun:"#111a2e");fit(s,x+24,y,W-x-40,last?C.ink:c,last?800:600,last?18:15,"Manrope, system-ui","left")});
+ bottom(L.d1cap)},
+// 2 Plato, Kant, Hegel: play changes its place
+(W,H,t)=>{const v=st.v||"plato";const q=L.d2[v];const p=ease(prog(1000));const cx=W/2,sy=H*.16;
+ ctx.fillStyle="#1f2a44";rr(cx-90,sy-22,180,44,12);ctx.fill();ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.stroke();fit(L.d2.ser,cx,sy,170,C.cob,800,16,"Manrope, system-ui");
+ const by=H*.5;ctx.strokeStyle=C.line;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(cx,by,Math.min(W,H)*.13,0,7);ctx.stroke();ctx.setLineDash([]);fit(L.d2.beauty,cx,by+Math.min(W,H)*.13+16,W*.4,C.mut,600,13,"Commissioner, system-ui");
+ const tgt={plato:[cx,H*.74],kant:[cx,by],hegel:[cx+Math.min(W*.3,200),sy]}[v];const prev=st.pp||[cx,H*.74];const x=prev[0]+(tgt[0]-prev[0])*p,y=prev[1]+(tgt[1]-prev[1])*p;if(p>=1)st.pp=tgt;
+ if(v==="hegel"){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+94,sy);ctx.lineTo(x-24,y);ctx.stroke();txt("↔",(cx+94+x-24)/2,sy-14,C.fun,"700 16px Manrope, system-ui")}
+ if(v==="plato"){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,sy+26);ctx.lineTo(cx,y-30);ctx.stroke();txt("▼",cx,y-38,C.fun,"700 12px Manrope, system-ui")}
+ const pr=RM?.5:(Math.sin(t/500)+1)/2;ctx.fillStyle="#c8f03c26";ctx.beginPath();ctx.arc(x,y,24+pr*5,0,7);ctx.fill();node(x,y,20,C.flu,"#1c2410");txt(L.d2.play,x,y,C.flu,"800 13px Manrope, system-ui");
+ fit(q[0],cx,H-56,W-40,C.ink,800,18,"Manrope, system-ui");bottom(q[1])},
+// 3 magic circle: Huizinga, Gadamer, Bakhtin, Eneida
+(W,H,t)=>{const v=st.v||"huiz";const q=L.d3[v];const p=ease(prog(1200));const cx=W/2,cy=H/2-14,R=Math.min(W*.3,H*.34);
+ ctx.fillStyle="#c8f03c0d";ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.strokeStyle=C.flu;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7*p);ctx.stroke();
+ fit(L.d3.out,cx+R*.95,cy-R*.98,W*.3,C.mut,600,13,"Commissioner, system-ui","left");
+ if(v==="huiz"){fit(q.c,cx,cy,R*1.4,C.flu,800,24,"Manrope, system-ui");q.m.forEach((m,k)=>{const a=-Math.PI/2+k*2.0944;fit(m,cx+Math.cos(a)*R*.62,cy+Math.sin(a)*R*.62,R*.9,C.ink,700,14,"Manrope, system-ui")})}
+ else if(v==="gad"){const bx=cx-R*1.25+(R*1.25)*p,by=cy;ctx.fillStyle=p>.95?"#6d93ff33":"#1f2a44";rr(bx-22,by-30,44,60,5);ctx.fill();ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.stroke();
+  fit(p>.95?q.b:q.a,cx,cy+R*.58,R*1.5,p>.95?C.cob:C.mut,700,15,"Manrope, system-ui");if(p>.95){const pr=RM?.5:(Math.sin(t/400)+1)/2;ctx.strokeStyle="#6d93ff"+(pr>.5?"aa":"55");ctx.beginPath();ctx.arc(bx,by,40+pr*6,0,7);ctx.stroke()}}
+ else{const k=RM?.5:(1-Math.cos(t/1300))/2;const e=ease(k);const yA=cy-R*.4+R*.8*e,yB=cy+R*.4-R*.8*e;fit(q.a,cx,yA,R*1.6,C.fun,800,19,"Manrope, system-ui");fit(q.b,cx,yB,R*1.6,C.flu,800,19,"Manrope, system-ui");txt("⇅",cx+R*.82,cy,C.mut,"700 20px Manrope, system-ui")}
+ bottom(q.cap)},
+// 4 Vygotsky: stick and horse, delta as the play
+(W,H,t)=>{const k=(st.r??60)/100;const cx=W/2,mid=H/2-10,gap=k*Math.min(H*.36,150);const yT=mid-gap/2,yB=mid+gap/2,w=Math.min(W*.7,420);
+ const off=k<.06;const wob=RM||off?0:Math.sin(t/700)*k*6;
+ ctx.fillStyle="#6d93ff22";rr(cx-w/2,yT-22+wob,w,44,12);ctx.fill();ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle="#f0703f1f";rr(cx-w/2,yB-22-wob,w,44,12);ctx.fill();ctx.strokeStyle=C.fun;ctx.stroke();
+ if(!off){fit(L.d4.top,cx,yT+wob,w-20,C.cob,800,17,"Manrope, system-ui");fit(L.d4.bot,cx,yB-wob,w-20,C.fun,800,17,"Manrope, system-ui");
+  if(gap>50){ctx.strokeStyle=C.flu;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-w/2-16,yT+24);ctx.lineTo(cx-w/2-16,yB-24);ctx.stroke();txt("δ",cx-w/2-30,mid,C.flu,"800 20px Manrope, system-ui")}}
+ else fit(L.d4.merged,cx,mid,w-20,C.ink,800,17,"Manrope, system-ui");
+ fit((off?L.d4.stop:L.d4.ok)+" · δ = "+k.toFixed(2),cx,H-56,W-40,off?C.fun:C.flu,800,16,"Manrope, system-ui");bottom(L.d4.cap)},
+// 5 skeleton and organ
+(W,H,t)=>{const organ=st.v==="organ";const p=ease(prog(1100));
+ const qe=center(L.d5.q,W,44,Math.max(15,Math.min(20,W/34)),700);
+ if(!organ){const B=L.d5.bones;const top=qe+18,h=(H-top-46)/B.length;B.forEach((b,k)=>{const y=top+k*h+h/2;const w=Math.min(W*.5,300)*(.7+.3*((k*37)%5)/4);ctx.globalAlpha=Math.min(1,p*B.length-k)>0?Math.min(1,p*B.length-k):0;
+  ctx.fillStyle="#9aa6b822";rr(W/2-w/2,y-h*.3,w,h*.6,h*.3);ctx.fill();fit(b,W/2,y,w-10,C.mut,600,14,"Commissioner, system-ui");ctx.globalAlpha=1})}
+ else{const O=L.d5.organs;const top=qe+22,gw=(W-48)/O.length;O.forEach(([s,cc],k)=>{const x=24+k*gw+6,w=gw-12,h=(H-top-60)*Math.min(1,p*1.4-k*.2);if(h<=0)return;const c=col(cc);
+  ctx.fillStyle=c+"22";rr(x,top,w,h,12);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();const pr=RM?.5:(Math.sin(t/600+k)+1)/2;ctx.fillStyle=c;ctx.globalAlpha=.6+pr*.4;ctx.beginPath();ctx.arc(x+w/2,top+h*.42,Math.min(w,h)*.16,0,7);ctx.fill();ctx.globalAlpha=1;
+  const ln=s.split("|");ln.forEach((l,j)=>fit(l.trim(),x+w/2,top+h*.72+j*18,w-12,c,800,14,"Manrope, system-ui"))})}
+ bottom(organ?L.d5.corgan:L.d5.cbone)},
+// 6 Disco Elysium | Esoteric Ebb: thinking in voices
+(W,H,t)=>{const ee=st.v==="ee";const p=ease(prog(1200));const cx=W/2,cy=H/2-10,R=Math.min(W*.36,H*.36);
+ const n=ee?6:24;const speak=RM?0:Math.floor(t/900)%n;
+ for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*6.2832;const rr2=R*p;const x=cx+Math.cos(a)*rr2,y=cy+Math.sin(a)*rr2;
+  const sz=ee?(10+[18,6,14,4,10,8][k]*(RM?1:(.85+.15*Math.sin(t/800+k)))):(k===speak?9:5);const c=ee?C.cob:(k===speak?C.flu:"#8f9db3");
+  ctx.strokeStyle=k===speak?c:C.line;ctx.lineWidth=k===speak?2:1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();node(x,y,sz,c,ee?"#141e3a":"#111a2e");
+  if(!ee&&L.d6.named[k]){const al=Math.cos(a)>.2?"left":Math.cos(a)<-.2?"right":"center";fit(L.d6.named[k],x+Math.cos(a)*16,y+Math.sin(a)*16,W*.28,k===speak?C.flu:C.ink,700,13.5,"Manrope, system-ui",al)}}
+ node(cx,cy,30,C.flu,"#1c2410");fit(L.d6.pl,cx,cy,56,C.flu,800,13,"Manrope, system-ui");
+ fit(ee?L.d6.tee:L.d6.tde,cx,H-56,W-40,ee?C.cob:C.ink,800,16,"Manrope, system-ui");bottom(ee?L.d6.cee:L.d6.cde)},
+// 7 my canvases: Threads and LinkedIn
+(W,H,t)=>{const li=st.v==="li";const p=ease(prog(1300));const cx=W/2,cy=H/2-16;
+ if(!li){const R=Math.min(W*.3,H*.36);ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle="#1a1414";ctx.fillRect(cx-R,cy-R,R*2,R*2);
+  for(let j=0;j<9;j++){const y0=cy-R+j*R*.24;ctx.strokeStyle=j%2?"#f0703f55":"#e9eef533";ctx.lineWidth=7;ctx.beginPath();for(let x=-R;x<=R;x+=4){const y=y0+Math.sin((x+j*30)/24)*6;x>-R?ctx.lineTo(cx+x,y):ctx.moveTo(cx+x,y)}ctx.stroke()}
+  [[-.35,-.2],[.25,.1],[-.05,.42],[.4,-.45]].forEach(([a,b],k)=>{if(p*4<k)return;ctx.strokeStyle=C.fun;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx+a*R,cy+b*R,9+(RM?0:Math.sin(t/500+k)*2),0,7);ctx.stroke()});ctx.restore();
+  ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();fit(L.d7.th,cx,cy+R+24,W-40,C.ink,800,16,"Manrope, system-ui")}
+ else{const x0=W*.14,wd=W*.72,dec=wd,emb=wd*.38,yd=cy-34,ye=cy+34;ctx.fillStyle="#6d93ff33";rr(x0,yd-18,dec*p,36,8);ctx.fill();ctx.fillStyle=C.flu;rr(x0,ye-18,emb*p,36,8);ctx.fill();
+  fit(L.d7.dec,x0+10,yd,dec-20,C.cob,800,15,"Manrope, system-ui","left");fit(L.d7.emb,x0+10,ye,emb-16,"#0a0e17",800,14,"Manrope, system-ui","left");
+  if(p>.9){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x0+emb,ye);ctx.lineTo(x0+dec,ye);ctx.stroke();ctx.setLineDash([]);txt("δ",x0+(emb+dec)/2,ye,C.fun,"800 22px Manrope, system-ui")}
+  fit(L.d7.li,cx,cy+100,W-40,C.ink,800,16,"Manrope, system-ui")}
+ bottom(li?L.d7.cli:L.d7.cth)},
+// 8 war and play: Huizinga's three marks
+(W,H,t)=>{const war=st.v==="war";const p=ease(prog(900));const M=L.d8.m;const x0=Math.max(24,W*.12),y0=H*.16,dy=Math.min(54,H*.13);
+ M.forEach((m,k)=>{const y=y0+k*dy;ctx.globalAlpha=Math.max(0,Math.min(1,p*3-k));const c=war?C.fun:C.flu;node(x0+14,y,14,c,war?"#2a1712":"#1c2410");txt(war?"✕":"✓",x0+14,y+1,c,"800 15px Manrope, system-ui");
+  fit(m,x0+40,y,W-x0-60,C.ink,700,16,"Manrope, system-ui","left");ctx.globalAlpha=1});
+ const ly=H*.68,lx0=W*.12,lx1=W*.88,zx=(lx0+lx1)/2;ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(lx0,ly);ctx.lineTo(lx1,ly);ctx.stroke();
+ [["−1",lx0],["0",zx],["1",lx1]].forEach(([s,x])=>{ctx.beginPath();ctx.moveTo(x,ly-6);ctx.lineTo(x,ly+6);ctx.stroke();txt(s,x,ly+20,C.mut,"600 13px Commissioner, system-ui")});
+ const mx=war?zx:zx+Math.sin(RM?.8:t/900)*(lx1-zx)*.85;node(mx,ly,11,war?C.fun:C.flu,war?C.fun:"#1c2410");txt("δ",mx,ly-24,war?C.fun:C.flu,"800 16px Manrope, system-ui");
+ fit(war?L.d8.tw:L.d8.tg,W/2,ly+48,W-40,war?C.fun:C.flu,800,15,"Manrope, system-ui");bottom(war?L.d8.cw:L.d8.cg)},
+// 9 adequate reader: filtering the hyperinflation of speech
+(W,H,t)=>{const f=(st.r??35)/100;const cx=W/2,cy=H/2-16,R=Math.min(W*.42,H*.4);let kept=0;const N=90;
+ for(let j=0;j<N;j++){const a=(j*2.39996)%6.2832,d=R*(.28+.72*((j*0.618)%1));const q=((j*0.7548776)%1);const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.8;const on=q>=f;if(on)kept++;
+  ctx.globalAlpha=on?.95:.12;ctx.fillStyle=on?C.cob:C.mut;ctx.beginPath();ctx.arc(x,y,on?4+q*3:3,0,7);ctx.fill()}ctx.globalAlpha=1;
+ const pr=RM?.5:(Math.sin(t/600)+1)/2;ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(cx,cy,26+pr*6,0,7);ctx.fill();node(cx,cy,20,C.flu,"#1c2410");fit(L.d9.src,cx,cy+36,W*.5,C.flu,800,14,"Manrope, system-ui");
+ fit(L.d9.top,cx,22,W-40,C.mut,700,14,"Manrope, system-ui");fit(L.d9.kept+": "+kept+" / "+N,cx,H-48,W-40,C.ink,800,15,"Manrope, system-ui");bottom(L.d9.cap)},
+// 10 hopscotch: Earth to Heaven
+(W,H,t)=>{const jump=st.v==="jump";const cs=Math.min(W*.13,(H-110)/7.2,64);const cx=W/2,base=H-40-cs/2;
+ const cells=[[0,0,"1"],[0,1,"2"],[0,2,"3"],[-.5,3,"4"],[.5,3,"5"],[0,4,"6"],[-.5,5,"7"],[.5,5,"8"]];const pos=c=>[cx+c[0]*cs,base-c[1]*cs];
+ ctx.lineWidth=2;cells.forEach(c=>{const[x,y]=pos(c);ctx.strokeStyle=C.ink;ctx.strokeRect(x-cs/2,y-cs/2,cs,cs);txt(c[2],x,y,"#8f9db3","700 15px Manrope, system-ui")});
+ const hy=base-6*cs+cs*.1;ctx.strokeStyle=C.flu;ctx.beginPath();ctx.arc(cx,hy,cs*.9,Math.PI,0);ctx.lineTo(cx+cs*.9,hy);ctx.lineTo(cx-cs*.9,hy);ctx.stroke();txt(L.d10.sky,cx,hy-cs*.35,C.flu,"800 14px Manrope, system-ui");
+ txt(L.d10.earth,cx,base+cs/2+14,C.fun,"800 14px Manrope, system-ui");
+ const path=jump?[0,2,1,4,3,5,7,6]:[0,1,2,3,4,5,6,7];const sp=RM?0:t/650;const k=Math.floor(sp)%path.length,fr=sp%1;const a=pos(cells[path[k]]),b=pos(cells[path[(k+1)%path.length]]);const e=ease(fr);
+ const tx=a[0]+(b[0]-a[0])*e,ty=a[1]+(b[1]-a[1])*e-Math.sin(e*Math.PI)*cs*.4;node(tx,ty,cs*.17,jump?C.cob:C.flu,jump?C.cob:C.flu);
+ const side=Math.max(12,cx-cs*1.6);fit(jump?L.d10.tj:L.d10.tr,12,30,side,jump?C.cob:C.flu,800,15,"Manrope, system-ui","left");fit(L.d10.older,W-12,30,side,C.mut,600,13,"Commissioner, system-ui","right");
+ bottom(jump?L.d10.cj:L.d10.cr)},
+// 11 summary: formula and timeline
+(W,H,t)=>{const e=ease(prog(1000));ctx.globalAlpha=e;const yb=center(L.d11.f,W,H*.24,Math.max(17,Math.min(28,W/22)),800);ctx.globalAlpha=1;
+ const T=L.d11.tl,x0=40,x1=W-40,ty=Math.max(yb+60,H*.66);ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,ty);ctx.lineTo(x1,ty);ctx.stroke();
+ T.forEach(([v,name,cc],k)=>{const x=x0+k*(x1-x0)/(T.length-1);const c=col(cc);const last=k===T.length-1;const pr=last&&!RM?(Math.sin(t/450)+1)/2:0;
+  if(last){ctx.fillStyle=c+"33";ctx.beginPath();ctx.arc(x,ty,12+pr*6,0,7);ctx.fill()}node(x,ty,7,c,c);const up=k%2===0;const al=k===0?"left":last?"right":"center";
+  txt(String(v),x,ty+(up?-18:18),C.mut,"500 12px Commissioner, system-ui",al);fit(name,x,ty+(up?-36:36),Math.max(70,(x1-x0)/(T.length-1)*1.8),c,700,13,"Manrope, system-ui",al)});
+ bottom(L.d11.cap)},
+// 12 open
+(W,H,t)=>{const cols=[C.cob,C.fun];const w=W/2;
+ L.d12.forEach((s,k)=>{const cx=k*w+w/2,cy=H*.4;const r=Math.min(w*.3,H*.2);const a0=(RM?0:t/3000)+k*2;
+  ctx.strokeStyle=C.line;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>fit(ln,cx,cy+r+22+j*18,w-16,cols[k],700,13.5,"Manrope, system-ui"))});
+ bottom(L.d12cap)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){if(window.__L6ERR)window.__L6ERR(e)}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d+)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>
