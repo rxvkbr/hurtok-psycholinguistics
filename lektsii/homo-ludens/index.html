@@ -178,11 +178,11 @@ const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
 const col=k=>C[k]||k;
 function bottom(s,c){fit(s,cv.clientWidth/2,cv.clientHeight-16,cv.clientWidth-24,c||C.mut,600,13.5,"Commissioner, system-ui")}
 function node(x,y,r,c,fill){ctx.fillStyle=fill||"#111a2e";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.stroke()}
-function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,Math.abs(h)/2,Math.abs(w)/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 const draw=[
 // 0 Alice: the fall as a zigzag of episodes; who plays
 (W,H,t)=>{const play=st.v==="play";const E=L.d0.ep;const n=E.length;const p=ease(prog(1600));const shown=Math.max(1,Math.ceil(p*n));
- const y0=34,y1=H-46,dy=(y1-y0)/(n-1),xl=W*.3,xr=W*.7;const pt=k=>[k%2?xr:xl,y0+k*dy];
+ const y0=34,y1=H-56,dy=(y1-y0)/(n-1),xl=W*.3,xr=W*.7;const pt=k=>[k%2?xr:xl,y0+k*dy];
  ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();for(let k=0;k<shown;k++){const[x,y]=pt(k);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([]);
  const r=Math.max(9,Math.min(14,dy*.28));
  for(let k=0;k<shown;k++){const[x,y]=pt(k);const g=E[k][1];const last=k===n-1;const c=play?(g?C.flu:C.line):(last?C.fun:C.ink);
@@ -197,19 +197,19 @@ const draw=[
   node(x,y,last?10:7,c,last?C.fun:"#111a2e");fit(s,x+24,y,W-x-40,last?C.ink:c,last?800:600,last?18:15,"Manrope, system-ui","left")});
  bottom(L.d1cap)},
 // 2 Plato, Kant, Hegel: play changes its place
-(W,H,t)=>{const v=st.v||"plato";const q=L.d2[v];const p=ease(prog(1000));const cx=W/2,sy=H*.16;
+(W,H,t)=>{const v=st.v||"plato";const q=L.d2[v];const p=ease(prog(1000));const cx=W/2,sy=30;
  ctx.fillStyle="#1f2a44";rr(cx-90,sy-22,180,44,12);ctx.fill();ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.stroke();fit(L.d2.ser,cx,sy,170,C.cob,800,16,"Manrope, system-ui");
- const by=H*.5;ctx.strokeStyle=C.line;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(cx,by,Math.min(W,H)*.13,0,7);ctx.stroke();ctx.setLineDash([]);fit(L.d2.beauty,cx,by+Math.min(W,H)*.13+16,W*.4,C.mut,600,13,"Commissioner, system-ui");
- const tgt={plato:[cx,H*.74],kant:[cx,by],hegel:[cx+Math.min(W*.3,200),sy]}[v];const prev=st.pp||[cx,H*.74];const x=prev[0]+(tgt[0]-prev[0])*p,y=prev[1]+(tgt[1]-prev[1])*p;if(p>=1)st.pp=tgt;
+ const by=H*.42,br=Math.max(26,Math.min(W,H)*.1);ctx.strokeStyle=C.line;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(cx,by,br,0,7);ctx.stroke();ctx.setLineDash([]);fit(L.d2.beauty,cx+br+12,by,W/2-br-24,C.mut,600,13,"Commissioner, system-ui","left");
+ const pl=[cx-Math.min(W*.28,190),H*.6];const tgt={plato:pl,kant:[cx,by],hegel:[cx+Math.min(W*.3,200),sy]}[v];const prev=st.pp||pl;const x=prev[0]+(tgt[0]-prev[0])*p,y=prev[1]+(tgt[1]-prev[1])*p;if(p>=1)st.pp=tgt;
  if(v==="hegel"){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+94,sy);ctx.lineTo(x-24,y);ctx.stroke();txt("↔",(cx+94+x-24)/2,sy-14,C.fun,"700 16px Manrope, system-ui")}
- if(v==="plato"){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,sy+26);ctx.lineTo(cx,y-30);ctx.stroke();txt("▼",cx,y-38,C.fun,"700 12px Manrope, system-ui")}
+ if(v==="plato"){const ax=cx-60,ay=sy+24,dx=x-ax,dy=(y-28)-ay;ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+dx,ay+dy);ctx.stroke();txt("▼",x,y-32,C.fun,"700 12px Manrope, system-ui")}
  const pr=RM?.5:(Math.sin(t/500)+1)/2;ctx.fillStyle="#c8f03c26";ctx.beginPath();ctx.arc(x,y,24+pr*5,0,7);ctx.fill();node(x,y,20,C.flu,"#1c2410");txt(L.d2.play,x,y,C.flu,"800 13px Manrope, system-ui");
  fit(q[0],cx,H-56,W-40,C.ink,800,18,"Manrope, system-ui");bottom(q[1])},
 // 3 magic circle: Huizinga, Gadamer, Bakhtin, Eneida
 (W,H,t)=>{const v=st.v||"huiz";const q=L.d3[v];const p=ease(prog(1200));const cx=W/2,cy=H/2-14,R=Math.min(W*.3,H*.34);
  ctx.fillStyle="#c8f03c0d";ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.strokeStyle=C.flu;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7*p);ctx.stroke();
  fit(L.d3.out,cx+R*.95,cy-R*.98,W*.3,C.mut,600,13,"Commissioner, system-ui","left");
- if(v==="huiz"){fit(q.c,cx,cy,R*1.4,C.flu,800,24,"Manrope, system-ui");q.m.forEach((m,k)=>{const a=-Math.PI/2+k*2.0944;fit(m,cx+Math.cos(a)*R*.62,cy+Math.sin(a)*R*.62,R*.9,C.ink,700,14,"Manrope, system-ui")})}
+ if(v==="huiz"){fit(q.c,cx,cy,R*1.4,C.flu,800,24,"Manrope, system-ui");q.m.forEach((m,k)=>{const a=-Math.PI/2+k*2.0944;fit(m,cx+Math.cos(a)*R*.55,cy+Math.sin(a)*R*.55,R*.85,C.ink,700,13,"Manrope, system-ui")})}
  else if(v==="gad"){const bx=cx-R*1.25+(R*1.25)*p,by=cy;ctx.fillStyle=p>.95?"#6d93ff33":"#1f2a44";rr(bx-22,by-30,44,60,5);ctx.fill();ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.stroke();
   fit(p>.95?q.b:q.a,cx,cy+R*.58,R*1.5,p>.95?C.cob:C.mut,700,15,"Manrope, system-ui");if(p>.95){const pr=RM?.5:(Math.sin(t/400)+1)/2;ctx.strokeStyle="#6d93ff"+(pr>.5?"aa":"55");ctx.beginPath();ctx.arc(bx,by,40+pr*6,0,7);ctx.stroke()}}
  else{const k=RM?.5:(1-Math.cos(t/1300))/2;const e=ease(k);const yA=cy-R*.4+R*.8*e,yB=cy+R*.4-R*.8*e;fit(q.a,cx,yA,R*1.6,C.fun,800,19,"Manrope, system-ui");fit(q.b,cx,yB,R*1.6,C.flu,800,19,"Manrope, system-ui");txt("⇅",cx+R*.82,cy,C.mut,"700 20px Manrope, system-ui")}
@@ -233,7 +233,7 @@ const draw=[
   const ln=s.split("|");ln.forEach((l,j)=>fit(l.trim(),x+w/2,top+h*.72+j*18,w-12,c,800,14,"Manrope, system-ui"))})}
  bottom(organ?L.d5.corgan:L.d5.cbone)},
 // 6 Disco Elysium | Esoteric Ebb: thinking in voices
-(W,H,t)=>{const ee=st.v==="ee";const p=ease(prog(1200));const cx=W/2,cy=H/2-10,R=Math.min(W*.36,H*.36);
+(W,H,t)=>{const ee=st.v==="ee";const p=ease(prog(1200));const cx=W/2,cy=(H-70)/2,R=Math.max(40,Math.min(W*.34,(H-100)/2-14));
  const n=ee?6:24;const speak=RM?0:Math.floor(t/900)%n;
  for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*6.2832;const rr2=R*p;const x=cx+Math.cos(a)*rr2,y=cy+Math.sin(a)*rr2;
   const sz=ee?(10+[18,6,14,4,10,8][k]*(RM?1:(.85+.15*Math.sin(t/800+k)))):(k===speak?9:5);const c=ee?C.cob:(k===speak?C.flu:"#8f9db3");
@@ -243,10 +243,10 @@ const draw=[
  fit(ee?L.d6.tee:L.d6.tde,cx,H-56,W-40,ee?C.cob:C.ink,800,16,"Manrope, system-ui");bottom(ee?L.d6.cee:L.d6.cde)},
 // 7 my canvases: Threads and LinkedIn
 (W,H,t)=>{const li=st.v==="li";const p=ease(prog(1300));const cx=W/2,cy=H/2-16;
- if(!li){const R=Math.min(W*.3,H*.36);ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle="#1a1414";ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ if(!li){const R=Math.max(40,Math.min(W*.3,(H-110)/2)),cy=12+R;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle="#1a1414";ctx.fillRect(cx-R,cy-R,R*2,R*2);
   for(let j=0;j<9;j++){const y0=cy-R+j*R*.24;ctx.strokeStyle=j%2?"#f0703f55":"#e9eef533";ctx.lineWidth=7;ctx.beginPath();for(let x=-R;x<=R;x+=4){const y=y0+Math.sin((x+j*30)/24)*6;x>-R?ctx.lineTo(cx+x,y):ctx.moveTo(cx+x,y)}ctx.stroke()}
   [[-.35,-.2],[.25,.1],[-.05,.42],[.4,-.45]].forEach(([a,b],k)=>{if(p*4<k)return;ctx.strokeStyle=C.fun;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx+a*R,cy+b*R,9+(RM?0:Math.sin(t/500+k)*2),0,7);ctx.stroke()});ctx.restore();
-  ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();fit(L.d7.th,cx,cy+R+24,W-40,C.ink,800,16,"Manrope, system-ui")}
+  ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();fit(L.d7.th,cx,cy+R+22,W-40,C.ink,800,16,"Manrope, system-ui")}
  else{const x0=W*.14,wd=W*.72,dec=wd,emb=wd*.38,yd=cy-34,ye=cy+34;ctx.fillStyle="#6d93ff33";rr(x0,yd-18,dec*p,36,8);ctx.fill();ctx.fillStyle=C.flu;rr(x0,ye-18,emb*p,36,8);ctx.fill();
   fit(L.d7.dec,x0+10,yd,dec-20,C.cob,800,15,"Manrope, system-ui","left");fit(L.d7.emb,x0+10,ye,emb-16,"#0a0e17",800,14,"Manrope, system-ui","left");
   if(p>.9){ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x0+emb,ye);ctx.lineTo(x0+dec,ye);ctx.stroke();ctx.setLineDash([]);txt("δ",x0+(emb+dec)/2,ye,C.fun,"800 22px Manrope, system-ui")}
@@ -262,12 +262,12 @@ const draw=[
  fit(war?L.d8.tw:L.d8.tg,W/2,ly+48,W-40,war?C.fun:C.flu,800,15,"Manrope, system-ui");bottom(war?L.d8.cw:L.d8.cg)},
 // 9 adequate reader: filtering the hyperinflation of speech
 (W,H,t)=>{const f=(st.r??35)/100;const cx=W/2,cy=H/2-16,R=Math.min(W*.42,H*.4);let kept=0;const N=90;
- for(let j=0;j<N;j++){const a=(j*2.39996)%6.2832,d=R*(.28+.72*((j*0.618)%1));const q=((j*0.7548776)%1);const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.8;const on=q>=f;if(on)kept++;
-  ctx.globalAlpha=on?.95:.12;ctx.fillStyle=on?C.cob:C.mut;ctx.beginPath();ctx.arc(x,y,on?4+q*3:3,0,7);ctx.fill()}ctx.globalAlpha=1;
+ for(let j=0;j<N;j++){const h=s=>{const v=Math.sin(j*12.9898+s)*43758.5453;return v-Math.floor(v)};const a=h(1)*6.2832,d=R*(.28+.72*Math.sqrt(h(2)));const q=h(3);const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.8;const on=q>=f;if(on)kept++;
+  ctx.globalAlpha=on?.95:.25;ctx.fillStyle=on?C.cob:C.mut;ctx.beginPath();ctx.arc(x,y,on?4+q*3:3,0,7);ctx.fill()}ctx.globalAlpha=1;
  const pr=RM?.5:(Math.sin(t/600)+1)/2;ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(cx,cy,26+pr*6,0,7);ctx.fill();node(cx,cy,20,C.flu,"#1c2410");fit(L.d9.src,cx,cy+36,W*.5,C.flu,800,14,"Manrope, system-ui");
  fit(L.d9.top,cx,22,W-40,C.mut,700,14,"Manrope, system-ui");fit(L.d9.kept+": "+kept+" / "+N,cx,H-48,W-40,C.ink,800,15,"Manrope, system-ui");bottom(L.d9.cap)},
 // 10 hopscotch: Earth to Heaven
-(W,H,t)=>{const jump=st.v==="jump";const cs=Math.min(W*.13,(H-110)/7.2,64);const cx=W/2,base=H-40-cs/2;
+(W,H,t)=>{const jump=st.v==="jump";const cs=Math.min(W*.13,(H-124)/7.2,64);const cx=W/2,base=H-56-cs/2;
  const cells=[[0,0,"1"],[0,1,"2"],[0,2,"3"],[-.5,3,"4"],[.5,3,"5"],[0,4,"6"],[-.5,5,"7"],[.5,5,"8"]];const pos=c=>[cx+c[0]*cs,base-c[1]*cs];
  ctx.lineWidth=2;cells.forEach(c=>{const[x,y]=pos(c);ctx.strokeStyle=C.ink;ctx.strokeRect(x-cs/2,y-cs/2,cs,cs);txt(c[2],x,y,"#8f9db3","700 15px Manrope, system-ui")});
  const hy=base-6*cs+cs*.1;ctx.strokeStyle=C.flu;ctx.beginPath();ctx.arc(cx,hy,cs*.9,Math.PI,0);ctx.lineTo(cx+cs*.9,hy);ctx.lineTo(cx-cs*.9,hy);ctx.stroke();txt(L.d10.sky,cx,hy-cs*.35,C.flu,"800 14px Manrope, system-ui");
