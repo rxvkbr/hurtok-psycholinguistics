@@ -3,6 +3,7 @@ title: Homo ludens по-дорослому
 subtitle: Аліса, гра і сучасні полотна
 kicker: Стаття · Цикл III
 lecture: homo-ludens
+video: ZZL5GAxFBhE
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 

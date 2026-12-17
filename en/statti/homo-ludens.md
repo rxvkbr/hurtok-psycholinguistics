@@ -3,6 +3,7 @@ title: Homo Ludens, the Grown-Up Way
 subtitle: Alice, Play and Contemporary Canvases
 kicker: Article · Cycle III
 lecture: homo-ludens
+video: ZZL5GAxFBhE
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 
