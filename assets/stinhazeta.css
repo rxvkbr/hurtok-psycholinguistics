@@ -31,7 +31,7 @@
 .sg h3{font:800 21px/1.2 "Manrope",sans-serif}
 .sg .clip>p,.sg-jar p{margin:8px 0 14px;font-size:16px;line-height:1.5}
 .sg-pic svg{display:block;width:100%;height:auto}
-.sg-txt{padding:16px 8px 0}
+.sg-txt{flex:1;display:flex;flex-direction:column;padding:16px 8px 0}.sg-act{margin-top:auto!important}
 .sg-kick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:600 15px "Commissioner",sans-serif}
 .stamp{border:2.5px solid var(--red);color:var(--red);font:800 15px "Manrope",sans-serif;padding:3px 10px;border-radius:4px;transform:rotate(-2deg)}
 .sg-hot h3{font:900 clamp(24px,3.7vw,36px)/1.12 "Unbounded","Manrope",sans-serif;margin:14px 0 6px;text-wrap:balance}
@@ -57,6 +57,7 @@
 .sg-news li{display:flex;gap:14px;padding:9px 0;border-top:1px solid #17202e2b;font-size:16.5px;line-height:1.45}.sg-news li:first-child{border:0}
 .sg-news time{flex:0 0 46px;font:800 15px/1.6 "Manrope",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
 .sg-news a,.sg-jar p a{color:#1d3fb8;font-weight:600}
+@media(min-width:761px) and (max-width:1000px){.sg-jar{flex-direction:column;align-items:flex-start;gap:10px}.sg-jar svg{flex:none;width:64px}.sg-cash .sgb{padding:0 12px;white-space:nowrap}}
 @media(max-width:760px){.sg{margin-inline:calc(-1*clamp(8px,3vw,20px))}
  .sg-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "hot" "news" "cash" "jar"}
  .clip{transform:none}.sg-cal{transform:rotate(-.6deg)}
