@@ -15,7 +15,7 @@
 <script src="assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=Unbounded:wght@900&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/base.css">
 <style>
 *{box-sizing:border-box}
@@ -64,6 +64,7 @@ section>h2::before{content:"";width:28px;height:4px;border-radius:2px;background
 .about p{margin:0 0 10px}.about p:last-child{margin:0}
 footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 </style>
+<link rel="stylesheet" href="assets/stinhazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -81,6 +82,60 @@ footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(
       <a href="#deklaratsii" style="--c:var(--rose)">Декларації</a>
     </nav>
   </header>
+
+  <!--СТІНГАЗЕТА-->
+  <section id="stinhazeta" class="sg" aria-label="Стінгазета Гуртка">
+    <div class="sg-head">
+      <h2 class="sg-t"><span class="vh">Стінгазета</span><span aria-hidden="true" class="sg-letters"><i>С</i><i>т</i><i>і</i><i>н</i><i>г</i><i>а</i><i>з</i><i>е</i><i>т</i><i>а</i></span></h2>
+      <p class="sg-hand">Гуртка нормопсихолінгвістики <span id="sgNo"></span></p>
+    </div>
+    <div class="sg-grid">
+      <article class="clip sg-hot">
+        <b class="pin"></b>
+        <div class="sg-pic" id="sgPic"></div>
+        <div class="sg-txt">
+          <p class="sg-kick"><span class="stamp" id="sgStamp">Гаряча стаття дня</span><span id="sgTime"></span></p>
+          <h3 id="sgTitle">Homo ludens по-дорослому</h3>
+          <p class="sg-sub" id="sgSub">Аліса, гра і сучасні полотна</p>
+          <blockquote id="sgQuote">Тварини грали задовго до людей, і людина не вигадала гру, а знайшла її в собі.</blockquote>
+          <p class="sg-act" id="sgAct"><a class="sgb" href="statti/homo-ludens/">Читати статтю</a></p>
+        </div>
+      </article>
+      <div class="clip sg-cal">
+        <b class="spiral" aria-hidden="true"></b>
+        <div class="leaf" id="sgLeaf" aria-live="polite">
+          <span class="m" id="sgM">Сьогодні</span>
+          <span class="d" id="sgD">·</span>
+          <span class="w" id="sgW"></span>
+        </div>
+        <div class="flip"><button type="button" id="sgPrev" aria-label="Учорашній листок">‹</button><button type="button" id="sgNow">Сьогодні</button><button type="button" id="sgNext" aria-label="Завтрашній листок">›</button></div>
+      </div>
+      <div class="clip sg-cash">
+        <b class="tape"></b>
+        <h3>Відправити кешбек</h3>
+        <p>Банк повернув трохи грошей за покупки? Виведи кешбек на картку й кинь у банку на моє навчання психології в Німеччині.</p>
+        <a class="sgb" data-jar>Відправити кешбек</a>
+      </div>
+      <div class="clip sg-news">
+        <b class="tape"></b>
+        <h3>Новинарня</h3>
+        <ul>
+          <li><time datetime="2026-12-25">25.12</time><span>У Томі I.1 новий параграф: <a href="tomy/tom-1n/#7">«Дві мови, один ромб»</a>.</span></li>
+          <li><time datetime="2026-12-17">17.12</time><span>Лекцію 6 записано: <a href="https://youtu.be/ZZL5GAxFBhE">«Homo ludens по-дорослому»</a>.</span></li>
+          <li><time datetime="2026-12-17">17.12</time><span>У <a href="video/">відеоархіві</a> вже 63 записи.</span></li>
+          <li><time datetime="2026-12-14">14.12</time><span>Лекцію 5 записано, а «Stars» <a href="https://youtu.be/qPziZuE9vqA">вперше виконано публічно</a>.</span></li>
+        </ul>
+      </div>
+      <div class="clip sg-jar">
+        <b class="pin"></b>
+        <svg viewBox="0 0 120 130" aria-hidden="true"><path d="M30 26h60v10q14 8 14 24v46q0 14-14 14H30q-14 0-14-14V60q0-16 14-24z" fill="#dff1ff" stroke="#17202e" stroke-width="4"/><path d="M18 84q20-10 42 0t42 0v22q0 12-12 12H30q-12 0-12-12z" fill="#ffd23f"/><g fill="#ffd23f" stroke="#17202e" stroke-width="3"><circle cx="42" cy="80" r="12"/><circle cx="74" cy="76" r="12"/><circle cx="58" cy="48" r="12"/></g><g font-family="Manrope,sans-serif" font-weight="800" font-size="14" text-anchor="middle" fill="#17202e"><text x="42" y="85">₴</text><text x="74" y="81">₴</text><text x="58" y="53">₴</text></g><rect x="26" y="12" width="68" height="16" rx="5" fill="#e4322b" stroke="#17202e" stroke-width="4"/></svg>
+        <div><h3>Поповнити монобанку</h3>
+        <p>Банка «Німеччина» збирає на моє навчання психології. <a href="https://rxvkbr.github.io/kudy-pide-andriiko/">Що це за збір</a></p>
+        <a class="sgb" data-jar>Поповнити</a></div>
+      </div>
+    </div>
+  </section>
+  <!--/СТІНГАЗЕТА-->
 
   <section id="tsykl-3" class="c-lime">
     <h2>Цикл III · зима 2026</h2>
@@ -232,5 +287,6 @@ footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(
 
   <footer>© Андрій Аманд. Матеріали відкриті для читання й поширення з посиланням на автора. · <a href="https://github.com/rxvkbr/hurtok-psycholinguistics">Код сайту на GitHub</a></footer>
 </div>
+<script src="assets/stinhazeta.js"></script>
 </body>
 </html>

@@ -1,0 +1,64 @@
+/* Стінгазета: яблучно-зелена дошка, вирізки з білого паперу. Папір світлий в обох темах. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sg{--gr:#8fce3a;--ink2:#17202e;--red:#e4322b;--blue:#2f55e0;--yel:#ffd23f;--pap:#fff;margin-top:34px;padding:clamp(18px,3vw,34px);border-radius:10px;color:var(--ink2);background:radial-gradient(#0000 60%,#4d851526) 0 0/100% 100%,var(--gr);box-shadow:inset 0 0 0 8px #6fae1f,0 18px 40px -26px #000}
+:root[data-theme=dark] .sg{--gr:#74ae2c;--pap:#f8f9f3;box-shadow:inset 0 0 0 8px #578a17,0 18px 40px -26px #000}
+.sg *{min-width:0}
+.sg h2.sg-t,.sg h3,.sg p{margin:0}
+.sg h2.sg-t{display:block;letter-spacing:0;text-transform:none;color:inherit}.sg h2.sg-t::before{display:none}
+.sg-letters{display:flex;gap:clamp(2px,.6vw,7px)}
+.sg-letters i{flex:1 1 0;max-width:86px;aspect-ratio:.86;display:grid;place-items:center;font:900 clamp(19px,5.4vw,52px)/1 "Unbounded","Manrope",sans-serif;text-transform:uppercase;background:var(--b,#fff);color:var(--c,var(--ink2));box-shadow:2px 4px 0 #17202e40;transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
+.sg-letters i:nth-child(1){--b:var(--red);--c:#fff;--r:-5deg;clip-path:polygon(4% 0,100% 5%,95% 100%,0 96%)}
+.sg-letters i:nth-child(2){--r:3deg;--y:5px}
+.sg-letters i:nth-child(3){--b:var(--yel);--r:-3deg;--y:-3px;clip-path:polygon(0 4%,94% 0,100% 97%,7% 100%)}
+.sg-letters i:nth-child(4){--b:var(--blue);--c:#fff;--r:4deg}
+.sg-letters i:nth-child(5){--r:-4deg;--y:4px;--c:var(--red)}
+.sg-letters i:nth-child(6){--b:var(--ink2);--c:var(--yel);--r:2deg;clip-path:polygon(0 0,96% 6%,100% 100%,5% 95%)}
+.sg-letters i:nth-child(7){--b:#ff9cc4;--r:-3deg;--y:-4px}
+.sg-letters i:nth-child(8){--c:var(--blue);--r:5deg;--y:3px}
+.sg-letters i:nth-child(9){--b:var(--red);--c:#fff;--r:-2deg;clip-path:polygon(5% 3%,100% 0,97% 95%,0 100%)}
+.sg-letters i:nth-child(10){--b:var(--yel);--r:4deg;--y:4px}
+.sg-hand{font:700 clamp(22px,3.6vw,31px)/1.1 "Caveat",cursive;padding:14px 4px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px}
+.sg-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);grid-template-areas:"hot cal" "hot cash" "news jar";gap:22px;margin-top:20px}
+.clip{position:relative;background:var(--pap);padding:20px;box-shadow:0 1px 0 #17202e30,4px 8px 14px -6px #17202e70}
+.sg-hot{grid-area:hot;transform:rotate(-.5deg);padding:14px 14px 20px;display:flex;flex-direction:column}
+.sg-cal{grid-area:cal;transform:rotate(1.2deg);padding:0;display:flex;flex-direction:column}
+.sg-cash{grid-area:cash;transform:rotate(-1deg);background:var(--yel)}
+.sg-news{grid-area:news;transform:rotate(.4deg)}
+.sg-jar{grid-area:jar;transform:rotate(-.8deg);display:flex;gap:14px;align-items:center}
+.sg-jar svg{flex:0 0 76px;width:76px}
+.pin{position:absolute;z-index:1;top:-9px;left:50%;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9b95 0 18%,var(--red) 22%);box-shadow:2px 5px 4px #17202e66}
+.tape{position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:#ffffff94;box-shadow:0 1px 2px #17202e30;transform:rotate(-3deg)}
+.sg h3{font:800 21px/1.2 "Manrope",sans-serif}
+.sg .clip>p,.sg-jar p{margin:8px 0 14px;font-size:16px;line-height:1.5}
+.sg-pic svg{display:block;width:100%;height:auto}
+.sg-txt{padding:16px 8px 0}
+.sg-kick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:600 15px "Commissioner",sans-serif}
+.stamp{border:2.5px solid var(--red);color:var(--red);font:800 15px "Manrope",sans-serif;padding:3px 10px;border-radius:4px;transform:rotate(-2deg)}
+.sg-hot h3{font:900 clamp(24px,3.7vw,36px)/1.12 "Unbounded","Manrope",sans-serif;margin:14px 0 6px;text-wrap:balance}
+.sg-sub{font-weight:600;font-size:18px;line-height:1.4}
+.sg blockquote{margin:12px 0 18px;font:700 clamp(23px,2.8vw,27px)/1.18 "Caveat",cursive;color:#1d3fb8;max-width:34em}
+.sg blockquote::before{content:"«"}.sg blockquote::after{content:"»"}
+.sg-act{display:flex;flex-wrap:wrap;gap:10px}
+.sgb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--ink2);color:#fff;border:2px solid var(--ink2);border-radius:6px;font:700 15px "Manrope",sans-serif;text-decoration:none}
+.sgb.o{background:none;color:var(--ink2)}
+.sgb:hover{background:var(--red);border-color:var(--red);color:#fff}
+.sgb:not([href]){background:none;color:var(--ink2);border-style:dashed;cursor:default}
+.sg :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.spiral{position:absolute;z-index:1;inset:-8px 14px auto;height:18px;background:repeating-linear-gradient(90deg,#0000 0 9px,#17202e 9px 13px,#0000 13px 22px)}
+.leaf{flex:1;text-align:center;display:grid;grid-template-rows:auto 1fr auto;align-items:center}
+.leaf .m{background:var(--red);color:#fff;font:800 19px "Manrope",sans-serif;padding:16px 8px 9px}
+.leaf .d{font:900 clamp(74px,11vw,108px)/1 "Unbounded","Manrope",sans-serif;padding:14px 0 8px}
+.leaf .w{font:700 27px/1 "Caveat",cursive;padding-bottom:12px}
+.leaf.we .d,.leaf.we .w{color:var(--red)}
+.flip{display:flex;border-top:2px dashed #17202e55}
+.flip button{flex:0 0 52px;min-height:46px;border:0;background:none;color:var(--ink2);font:700 22px "Manrope",sans-serif;cursor:pointer}
+.flip button:nth-child(2){flex:1;font-size:15px}.flip button:hover{background:#17202e12}
+.sg-news ul{list-style:none;margin:8px 0 0;padding:0}
+.sg-news li{display:flex;gap:14px;padding:9px 0;border-top:1px solid #17202e2b;font-size:16.5px;line-height:1.45}.sg-news li:first-child{border:0}
+.sg-news time{flex:0 0 46px;font:800 15px/1.6 "Manrope",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.sg-news a,.sg-jar p a{color:#1d3fb8;font-weight:600}
+@media(max-width:760px){.sg{margin-inline:calc(-1*clamp(8px,3vw,20px))}
+ .sg-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "hot" "news" "cash" "jar"}
+ .clip{transform:none}.sg-cal{transform:rotate(-.6deg)}
+ .leaf{grid-template-columns:auto 1fr;grid-template-rows:auto auto;grid-template-areas:"m m" "d w";align-items:center;text-align:left}
+ .leaf .m{grid-area:m;text-align:center;font-size:18px}.leaf .d{grid-area:d;font-size:68px;padding:12px 18px}.leaf .w{grid-area:w;padding:0 12px 0 0}}
