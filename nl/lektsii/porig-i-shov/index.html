@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drempel en naad</title>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE occasion, hushed: a recorded lecture, clinical calm
+   IDEA an ophthalmology exam room: slit-lamp darkness, Snellen chart as the table of contents, the eye as the threshold
+   PICTURE one large canvas figure per section, drawn like an exam plate: eye, rings, waveforms, seam
+   COLOUR slit-lamp night #0a0e17, ink #e9eef5, fluorescein #c8f03c as accent, fundus orange #f0703f as support, cobalt #4b7bff for the second angle
+   TYPE Manrope 800 display (optotype-like), Commissioner text
+   LAYOUT Snellen rail left, scene right (figure over text); phone: chart becomes a row, figure then text */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Kring voor Normopsycholinguïstiek</a><small>Lezing: drempel en naad</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Pijltjes <kbd>←</kbd> <kbd>→</kbd> bladeren door de scènes, <kbd>T</kbd> opent de tekst van de lezing.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Drie gesprekken in één maand</h1></div>
+    <div class="nav"><button id="prev" aria-label="Vorige scène">←</button><button id="next" aria-label="Volgende scène">Volgende →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Figuur van de scène"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Tekst van de lezing bij deze scène</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0":["De afgelopen maand had ik drie gesprekken die op het eerste gezicht niets met elkaar te maken hebben. Het eerste was speels: hoe Nederlanders zo spreken dat Duitsers hen niet verstaan. Het tweede was metafysisch: wat panpsychisme is, dat wil zeggen de gedachte dat bewustzijn een eigenschap van alle materie is. Het derde was volkomen praktisch: hoe je een proefschrift opbouwt dat fysiologie en psychologie met elkaar verbindt.","Toen ik deze drie gesprekken naast elkaar legde, bleek dat ze alle drie over hetzelfde gingen. Elk ervan vraagt waar de drempel loopt. In het eerste gesprek is dat de drempel tussen het eigene en het vreemde. In het tweede de drempel tussen materie en subject. In het derde de drempel tussen lichaam en psyche. En in alle drie staat op die drempel de taal.","Daarom heeft de lezing van vandaag één vraag: wat doet taal op de drempel? Ik laat drie van haar handelingen zien. Taal kan scheiden, ze kan verbinden, en ze kan hechten. De eerste twee handelingen kennen we uit het leven. De derde is volgens mij precies wat de naam norm verdient.","Ik breng één woord uit het apparaat van de Kring in herinnering, omdat we het overal nodig zullen hebben. De kloof, of δ, is de afstand tussen wat iemand over zichzelf verklaart en wat die persoon werkelijk belichaamt. De kloof is geen diagnose en geen schande. Iedereen heeft haar, omdat niemand helemaal samenvalt met de eigen woorden. De vraag is altijd hoe deze kloof zich gedraagt."],"1":["Ik begin bij de Nederlanders. Rond de zesde tot achtste eeuw maakten de Hoogduitse dialecten de zogeheten tweede Germaanse klankverschuiving door. De Nederfrankische dialecten, waaruit het Nederlands is gegroeid, bleven buiten deze verschuiving. Daarom hoort een Duitser die naar een Nederlander luistert als het ware zijn eigen taal, maar dan veranderd: maken in plaats van machen, water in plaats van Wasser, tijd in plaats van Zeit. Vertrouwd genoeg om je eraan vast te klampen, en vreemd genoeg om het niet te begrijpen.","Voor ons apparaat is dit een interessante toestand. De luisteraar heeft een kloof tussen wat hij als het eigene hoort en wat hij werkelijk begrijpt. Hij verklaart tegenover zichzelf “dit ken ik”, en het begrip blijft uit. Een taal die volledig vreemd is, geeft zo'n kloof niet: je weet gewoon dat je het niet begrijpt. De grootste kloof ontstaat juist bij het bijna-vertrouwde.","Het tweede verhaal staat bekend als het sjibbolet. Het woord komt uit het boek Richteren: bij de doorwaadbare plaats van de Jordaan lieten de Gileadieten iedereen “sjibbolet” zeggen, en de Efraïmieten spraken het uit als “sibbolet” en verraadden zich zo. Volgens een wijdverbreide legende testten de Nederlanders tijdens de Tweede Wereldoorlog op dezelfde manier verdachte Duitsers met de naam van het plaatsje Scheveningen. De Nederlandse keelklank “ch” krijgt een Duitse keel niet nagebootst.","Wij Oekraïners hoeven dit mechanisme niet uitgelegd te krijgen. In 2022 werd «паляниця» (palianytsia) ons sjibbolet.","Wat gebeurt hier, vanuit het apparaat bekeken? Iemand kan van alles verklaren: “ik ben een van jullie”, “ik kom hiervandaan”. Maar de articulatie verraadt wat de verklaring verbergt. De keel wordt de plek waar de kloof tussen het verklaarde en het belichaamde hoorbaar wordt. Het sjibbolet meet de kloof via het lichaam. Het is de moeite waard op te merken dat het bijna altijd om de diepste klanken gaat, de keelklanken. In het vierde deel van het corpus schreef ik dat «га» (ha) de diepste is, niet door zijn plaats in het alfabet, maar door zijn articulatie. Het sjibbolet werkt precies daar waar klank het minst aan de wil onderworpen is.","Nu de waarborg, en er is er hier maar één. In het boek Richteren werden mensen om een verkeerde uitspraak gedood. Het sjibbolet is een membraan dat scheidt, en in de geschiedenis werd het vaak een instrument van geweld. In oorlog is het een veiligheidsinstrument, en daar is het gerechtvaardigd, omdat het de situatie toetst en niet de persoon. Maar wanneer dezelfde logica naar het vreedzame leven wordt overgebracht en men uit de uitspraak al een hele persoon afleest, diens waarde, diens recht om hier te zijn, dan is dat geweld door optiek. De uitspraak laat zien waar de keel vandaan komt, niet wie deze persoon is.","De eerste handeling van taal op de drempel is dus: taal scheidt. Ze bouwt het membraan van een volk, geërfd, door niemand afzonderlijk gekozen, en dit membraan sluit zich naar buiten toe."],"2":["En nu de tegengestelde beweging. Twee mensen voor wie Engels niet de moedertaal is, beginnen onderling Engels te praten, en na verloop van tijd houdt het op Engels te zijn. Er ontstaan eigen woorden, verdraaide uitdrukkingen, bijnamen die niemand anders begrijpt. Geen Brit, geen Duitser en geen Nederlander kan ze nog ontcijferen.","De psycholinguïstiek heeft dit al lang beschreven. Al in 1981 noemden Hopper, Knapp en Scott dit de persoonlijke idiomen van stellen. Een stel maakt privéwoorden waarmee het aanduidt wat het deelt: tederheid, conflict, het dagelijks leven, grappen. Bij twee mensen voor wie de taal niet de moedertaal is, is de ruimte daarvoor nog groter. Geen van beiden houdt vast aan “correct”, omdat “correct” van geen van beiden is. Dus wordt de taal naar de twee gekneed.","Het mechanisme is hetzelfde als bij het sjibbolet: taal bouwt een grens, en de derde blijft erbuiten. Maar de richting is tegengesteld. Het sjibbolet is geërfd, de eigen taal is geschapen. Het sjibbolet toetst wie vreemd is. Een eigen taal van twee toetst niemand; ze markeert een ruimte waarin beiden subject zijn. Het membraan sluit zich hier niet naar buiten, het opent zich naar binnen.","In de geometrie van het corpus is dit de ruit, de figuur van de liefde, waarin ieder tegelijk as en pool is. Een eigen taal van twee is van geen van beiden afzonderlijk. Je kunt haar niet afpakken en ermee weglopen, want buiten het paar betekent ze niets. Ze bestaat alleen ertussen.","Hier is de tweede hoek, en ik wil die uitspreken, zodat we het apparaat niet bedriegen. Onderzoek naar persoonlijke idiomen laat zien dat stellen er de meeste hebben in de fase van toenadering, en dat het er met de jaren minder worden. Het aantal privéwoorden meet dus niet de diepte van de band. Het laat de actieve fase zien waarin iets gedeelds wordt gebouwd, niet hoe stevig het is. Als we de idiomen van een stel gaan tellen en daaruit conclusies over liefde trekken, vinden we de ruit alleen omdat we naar de ruit zochten. Een eigen taal van twee kun je lezen als een teken dat twee mensen aan het bouwen zijn, niet als bewijs van wat al gebouwd is.","De tweede handeling van taal op de drempel: taal verbindt. Twee mensen scheppen een membraan dat er vóór hen niet was, en daarbinnen verschijnt een “wij” dat de twee “ikken” niet uitwist."],"3":["Beide voorgaande verhalen gingen stilzwijgend van één ding uit: dat er een subject is dat spreekt. Het tweede gesprek van deze maand stelde juist dat ter discussie.","Het panpsychisme stelt dat bewustzijn, of op zijn minst een kiem van ervaring, een fundamentele eigenschap van materie is, en niet iets wat eruit voortkomt. Hedendaagse versies worden uitgewerkt door Galen Strawson, Philip Goff en David Chalmers. De sterkste ervan heet het russelliaanse monisme. De natuurkunde beschrijft alleen de structuur en het gedrag van dingen: hoe ze bewegen, hoe ze op elkaar inwerken. Wat die dingen van binnenuit zijn, zegt de natuurkunde niet. En de russelliaanse monist antwoordt: van binnenuit is dat precies ervaring.","In deze zet zit een echte parallel met het apparaat van de Kring. Ons principe “δ is primair” zegt dat fysiologische gegevens, bijvoorbeeld hartslagvariabiliteit, een uiting van de kloof zijn en geen getuigenis erover. Gegevens kunnen niet over δ getuigen, omdat δ zelf de optiek is waarbinnen de gegevens leesbaar worden. De russelliaanse monist doet hetzelfde met de natuurkunde: die geeft structuur, geen natuur. Dit is geen metafoor; het is dezelfde logische zet.","Maar ook hier is er een kloof tussen ons en het panpsychisme. δ is de afstand tussen het verklaarde en het belichaamde. Om een kloof te hebben, moet je kunnen verklaren. En een elektron verklaart niet. Op het niveau van de kloof is ons apparaat dus relationeel en talig. Het subject begint erin waar verklaring verschijnt.","Vandaar een splitsing, en ik laat die bewust open, omdat ze nog niet beslist is. De eerste weg: het panpsychisme in zijn russelliaanse versie is de metafysische achtergrond van het corpus. Dan strekt het principe “een mens is altijd een subject” zich uit tot al het zijnde, en wordt geweld door optiek een bredere categorie dan we dachten. De tweede weg: het corpus is antipanpsychistisch. Het subject wordt geboren samen met het vermogen om te verklaren, en taal is dan geen deur naar een al bestaand bewustzijn, maar de drempel van het subject-zijn zelf. Mijn hoek neigt om één reden naar de tweede weg. Als alles een subject is, dan maken de woorden “een mens is altijd een subject, geen object” geen onderscheid meer. Maar dat is één hoek, en één hoek toetst geen hypothese. We noteren het.","Er is ook een plek waar het corpus een eigen, oorspronkelijk antwoord geeft. Het hoofdprobleem van het panpsychisme heet het combinatieprobleem: als de kleinste deeltjes ervaring hebben, hoe tellen miljarden kleine subjecten dan op tot één groot subject, dat wil zeggen tot jou? Chalmers en zijn collega's zoeken een mechanisme van versmelting. Het corpus van de Kring antwoordt anders: subjecten tellen niet op, ze vormen een geometrie. De heelheid van twee psyches, die we aanduiden als δ=(О), rust op de homeostase van twee, en het membraan tussen hen is zichtbaar. Een gezond pentagon streeft ernaar terug te keren naar het tête-à-tête, niet te versmelten tot een supersubject.","En hier keren we terug naar de eigen taal van twee. Zij is de levende illustratie van dit antwoord. Twee mensen scheppen iets gedeelds dat van geen van beiden afzonderlijk is, en toch versmelten ze niet tot één. Voor een paar wordt het combinatieprobleem niet door versmelting opgelost, maar door een taal die ertussen leeft.","Eén waarschuwing, en die betreft de wetenschap. Het panpsychisme is niet falsifieerbaar. Zijn plaats in het corpus is die van een metafysische horizon, niet die van een argument in een proefschrift. Een beoordelaar zal het lezen als een poging om δ via de metafysica binnen te smokkelen, en zal daarin gelijk hebben."],"4":["Het derde gesprek ging over het proefschrift, en het brengt ons terug van de metafysica naar de aarde.","Psychologie en psychiatrie beschrijven vaak dezelfde mens, maar op verschillende niveaus. De psychologie werkt met de norm en met mechanismen. De psychiatrie werkt met pathologie via diagnose, beloop en behandeling. Fysiologie wordt apart gemeten, met instrumenten. Naar een brug tussen deze niveaus wordt al lang gezocht: het biopsychosociale model van Engel, de onderzoekscriteria van RDoC, de computationele psychiatrie. Maar wat ontbreekt, is een meetbaar kanaal waarlangs de niveaus aan elkaar worden gehecht.","Mijn hypothese is dat dit kanaal de taal is. Taal wordt geboren in het lichaam: adem, strottenhoofd, pauze, tempo. En tegelijk draagt ze de psyche: beoordeling, verklaring, het verhaal over jezelf. Taal staat op de drempel tussen lichaam en psyche, zoals het sjibbolet op de drempel staat tussen het eigene en het vreemde.","Hoe moet je haar lezen? Ik stel voor spraak te beschouwen als een opeenvolging van spraakstromen. Elke stroom lijkt op een melodie: hij heeft een begin, een ontwikkeling en een einde. En in een melodie gebeurt het belangrijkste vaak in de cadens, dat wil zeggen in de manier waarop ze eindigt. Ik zie drie zulke eindes.","Opgeloste cadens: de stroom eindigt met een vastgehouden waarde, en het teken blijft. Dit is δ=О, voltooide insluiting. Onderbroken cadens: in plaats van de verwachte oplossing komt er een vervangende waarde. “Het was vreselijk, maar het geeft niet, het is goed.” Het negatieve wordt door zijn tegendeel uitgedoofd, en dit is δ-(0), de verdedigde nul, die standhoudt ten koste van inspanning. En uitsterven: de stroom eindigt niet, hij vervliegt. De gedachte breekt af, de persoon springt naar iets anders, “nou ja, zoiets”. De tekens gaan door iemand heen en worden niet vastgehouden. Dit is δ-0.","Een machine kan de grens tussen stromen eenvoudig vinden: een pauze langer dan één seconde. Maar of de gedachte na de pauze blijft bestaan, beslist de inhoud. Als de gedachte terugkwam, worden de twee fragmenten tot één stroom aaneengehecht. Als ze niet terugkwam, wordt de breuk zelf tot gegevens, omdat de niet-teruggekeerde gedachte precies de kandidaat voor uitsterven is.","Hier zijn twee waarborgen, en beide gaan erover dat we onszelf niet bedriegen. De eerste. De machine die opnames in stromen knipt, mag ons apparaat niet kennen. Als we een model vragen δ te zoeken, vindt het δ, omdat het daarom gevraagd is. Dat is precies de zelfbevestigende lus die het corpus verbiedt. De machine knipt neutraal, en mensen lezen volgens een handleiding. De tweede. Dit schema falsifieert niet de kloof, maar onze manier om haar te coderen. Als er geen correlatie met de fysiologie is, valt de handleiding, niet δ.","En een derde les, die ik uit het werk van anderen heb gehaald. In 2015 liet de groep van Bedi zien dat geautomatiseerde spraakanalyse psychose met honderd procent nauwkeurigheid voorspelde. Maar er zaten vijf positieve gevallen op vierendertig in de steekproef. Toen hetzelfde schema op een groter cohort werd getoetst, kwam de nauwkeurigheid uit op ongeveer tachtig procent. Dat is nog altijd een sterk resultaat, maar nu een eerlijk resultaat. Een briljante pilotstudie kun je niet vertrouwen zolang ze niet op andere mensen is getoetst."],"5":["Nu het belangrijkste, want juist hier komen de drie handelingen van taal samen.","Hoe onderscheid je iemand die echt iets duisters heeft doorgemaakt en er heel uit is gekomen, van iemand die het duister gewoon als licht heeft overgeschilderd? Van buitenaf klinken beiden als de positieve held van hun eigen verhaal. Beiden zeggen “alles is goed”. Maar de een heeft het vastgehouden, en de ander verdedigt zich.","De grammatica geeft het antwoord, en bijna gratis. In de verdedigde nul leidt een negatieve gebeurtenis naar een concessief verbindingswoord: «але» (maar), «зате» (daarentegen, toch), «нічого» (het geeft niet). En dan een nul. Het negatieve is uitgewist en heeft geen spoor achtergelaten. In de voltooide insluiting leidt een negatieve gebeurtenis naar een causaal verbindingswoord: «тому» (daarom), «через це» (hierdoor), «відтоді» (sindsdien). En dan een veranderd huidig “ik”. Het negatieve is niet verdwenen; het is omgevormd en deel geworden van een nieuw zelfbeeld, en uit dat beeld is nieuw gedrag gegroeid.","Wat het verschil maakt, is dus niet of er een duistere noot in het verhaal zit, maar waar die naartoe leidt: naar een nul of naar een nieuw zelfbeeld. “Het was zwaar, maar het geeft niet” en “het was zwaar, en sindsdien ga ik anders met mensen om” zijn twee verschillende toestanden, hoewel beide kalm klinken.","Dit is de naad. In het corpus noem ik het het kintsugi-principe: eerst vormt de naad zich, dat wil zeggen het duister gaat over in een nieuwe vorm, en pas daarna wordt hij met goud versierd. De naad is in taal zichtbaar als causaal verband. Wie hem heeft gehecht, kan aanwijzen waar precies.","Het Oekraïens geeft hier meer dan welke andere taal ook waarmee ik heb gewerkt. Het werkwoordsaspect, дієслівний вид, perfectief of imperfectief, is een grammaticaal correlaat van voltooiing. De onpersoonlijke vormen op «-но» en «-то» (-no, -to), zoals «було зроблено» (“het werd gedaan”), verwijderen grammaticaal de handelende persoon, en dat is een kandidaat-marker voor uitsterven. Het Engels heeft zo'n zuiver signaal niet. Onderzoekers van spraak bij psychose noemen zelf niet-Engelstalige corpora als de volgende stap van het vakgebied. Voor de wetenschap is het Oekraïens niet alleen bruikbaar. Op deze drempel is het gevoeliger dan andere talen."],"6":["Ik zeg vaak tegen mensen dat we ons leven leven volgens het narratief dat we onszelf vertellen. En hier moet ik het woord geven aan de tweede hoek, want in die zin zit een woord dat zijn eigen apparaat niet doorstaat. Dat woord is “uitsluitend”.","Als het leven uitsluitend door het narratief wordt bepaald, dan wordt het lichaam slechts de schaduw van een verhaal, en heeft de brug tussen fysiologie en psyche niets te verbinden. Bovendien spreekt deze versie de stelling tegen waarvan de Kring uitgaat wanneer hij over volwassenwording spreekt: rijpheid is onderwerping aan de eigen natuur en aan de omstandigheden van de werkelijkheid. Natuur en werkelijkheid zijn geen narratief.","Daarom is de werkversie deze. Het narratief is het kanaal waarlangs de psyche het gedrag stuurt, maar binnen de grenzen die het lichaam en de werkelijkheid stellen. Voor gesprekken met mensen is deze versie zelfs sterker. Ze belooft niet dat het genoeg is om het verhaal te herschrijven. Ze legt uit waarom herschrijven werkt en waar het op een grens stuit. De vraag of het narratief alles bepaalt, blijft open. We noteren het."],"7":["Ik vat samen. Taal op de drempel doet drie dingen.","Ze scheidt. Het sjibbolet bouwt het membraan van een volk, en dit membraan toetst het lichaam om de verklaring te ontmaskeren. Het is nodig wanneer het om veiligheid gaat, en het wordt geweld wanneer men er de waarde van een mens mee afleest.","Ze verbindt. Twee mensen scheppen een eigen taal die er vóór hen niet was en die van geen van beiden afzonderlijk is. Het membraan opent zich naar binnen, en er verschijnt een “wij” dat de twee “ikken” niet uitwist. Zo antwoordt het corpus op het combinatieprobleem: subjecten versmelten niet, ze vormen een geometrie.","En ze hecht. Tussen lichaam en psyche, tussen het duister dat gebeurde en het licht dat eruit groeide, laat taal een naad achter, en die naad kun je horen: in de pauze, in de cadens, in het woord “daarom” waar het woord “maar” had gestaan.","De norm is in deze lezing niet de afwezigheid van een kloof en geen taal zonder duistere noten. De norm is een taal waarin de naad zichtbaar is. De kloof eerlijk zien en met dezelfde blik naar het licht reiken.","Wat ik open laat.","Of het panpsychisme de metafysische achtergrond van het corpus is, of dat het corpus antipanpsychistisch is en het subject samen met de verklaring wordt geboren. Waar de grens van het gladstrijken ligt, voorbij welke de naad verdwijnt en voltooide insluiting niet meer te onderscheiden is van de verdedigde nul. Of het narratief het leven volledig bepaalt, of alleen binnen de grenzen van lichaam en werkelijkheid. Deze vragen noteren we en sluiten we niet af."],"sign":"Andrew Amand, Mentrum, Amsterdam, Nederland, december 2026"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[
+{"o":"D","t":"Drie gesprekken in één maand","cap":"Drie drempels waarop taal staat. Beweeg over een ring of tik erop.","side":[["De vraag van de lezing","Wat doet taal op de drempel? Ze scheidt, verbindt en hecht. De derde handeling is de norm."],["De kloof, δ","De afstand tussen wat iemand over zichzelf verklaart en wat die persoon belichaamt. Geen diagnose en geen schande: iedereen heeft haar."]]},
+{"o":"S","t":"Sjibbolet: taal die scheidt","cap":"Tik op een woord: Nederlands tegenover Duits. Vertrouwd genoeg om je eraan vast te klampen, vreemd genoeg om het niet te begrijpen.","side":[["Het lichaam verraadt de verklaring","“Ik ben een van jullie” kan iedereen zeggen. De keel vertelt de waarheid. Het sjibbolet meet de kloof via de articulatie, en bijna altijd met de diepste klanken."],["Waarborg","Het sjibbolet toetst de situatie, niet de persoon. De uitspraak laat zien waar de keel vandaan komt, niet wie deze persoon is. Er de waarde van een mens uit aflezen is geweld door optiek.","warn"]]},
+{"o":"ET","t":"Een eigen taal van twee: taal die verbindt","cap":"Twee cirkels, twee talen. Verschuif de schuifregelaar: ertussen groeit iets gedeelds dat geen van beiden alleen heeft.","side":[["Een membraan dat naar binnen opengaat","Hetzelfde mechanisme als bij het sjibbolet, de tegengestelde richting. Het sjibbolet is geërfd, de eigen taal is geschapen. Het een toetst de vreemde, het ander markeert een ruimte waarin beiden subject zijn."],["De tweede hoek","Persoonlijke idiomen zijn het talrijkst in de fase van toenadering, daarna nemen ze af. Hun aantal toont actief bouwen, niet de diepte van de band. Idiomen tellen om de ruit te vinden betekent het apparaat bedriegen.","second"]]},
+{"o":"PWS","t":"Panpsychisme: waar degene begint die spreekt","cap":"Het combinatieprobleem. Hoe worden veel subjecten één? Wissel het antwoord.","side":[["De russelliaanse zet en δ","De natuurkunde geeft structuur, geen natuur. “δ is primair” doet hetzelfde met de fysiologie: gegevens zijn een uiting van de kloof, geen getuigenis erover."],["Een open splitsing","Panpsychisme als achtergrond van het corpus, of wordt het subject samen met de verklaring geboren? Een elektron verklaart niet. Mijn hoek neigt naar het tweede, maar één hoek toetst geen hypothese. We noteren het.","second"],["Waarschuwing","Het panpsychisme is niet falsifieerbaar: het is een horizon van het corpus, geen argument van een proefschrift.","warn"]]},
+{"o":"LPMN","t":"Lichaam en psyche: taal als meetbare naad","cap":"De spraakstroom als melodie. Kies een cadens: zo eindigt de stroom.","side":[["De grens van de stroom","Een pauze langer dan 1 s levert een kandidaat-grens op. Of de gedachte na de pauze terugkwam, beslist de inhoud. Een niet-teruggekeerde gedachte is zelf gegevens."],["Onszelf niet bedriegen","De machine knipt neutraal en kent het apparaat niet, anders vindt ze δ omdat haar dat gevraagd werd. Het is de handleiding die valt, niet δ. En een briljante pilotstudie vertrouwen we niet: bij Bedi e.a. 2015 waren er 5 positieve gevallen op 34; op een groter cohort kwam de nauwkeurigheid uit op ongeveer 80%.","second"]]},
+{"o":"NKLS","t":"De naad: waar de kloof een spoor achterlaat","cap":"Naaddetector. Schrijf of verander een zin: waar leidt de duistere noot naartoe?","side":[["“Maar” of “daarom”","δ-(0): het negatieve leidt naar “maar, toch, het geeft niet” en vervolgens naar een nul. δ=О: het negatieve leidt naar “daarom, hierdoor, sindsdien” en vervolgens naar een veranderd “ik”. Wat het verschil maakt, is niet de aanwezigheid van het duister, maar waar het naartoe leidt."],["Kintsugi","Eerst vormt de naad zich, daarna wordt hij versierd. De naad is in taal zichtbaar als causaal verband."]]},
+{"o":"NG","t":"Narratief en grens","cap":"Het narratief stuurt gedrag, maar binnen de grenzen van lichaam en werkelijkheid. Verschuif de kracht van het narratief.","side":[["De tweede hoek: het woord “uitsluitend”","Als het narratief alles bepaalt, wordt het lichaam de schaduw van een verhaal, en heeft de brug niets te verbinden. En rijpheid is volgens de stelling van de Kring onderwerping aan de natuur en aan de omstandigheden.","second"],["De werkversie","Het narratief is het kanaal waarlangs de psyche het gedrag stuurt, binnen de grenzen van lichaam en werkelijkheid. Het verhaal herschrijven werkt, en we zien waar het op een grens stuit. We noteren het."]]},
+{"o":"DHTD","t":"Drie handelingen van taal op de drempel","cap":"Scheidt, verbindt, hecht. Tik op een handeling om haar te laten oplichten.","side":[["De norm","Niet de afwezigheid van een kloof en geen taal zonder duistere noten. De norm is een taal waarin de naad zichtbaar is. De kloof eerlijk zien en met dezelfde blik naar het licht reiken."],["Wat ik open laat","Panpsychisme of de drempel van de verklaring. De grens van het gladstrijken waarna de naad verdwijnt. Of het narratief alles bepaalt.","second"]]}
+];
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*2)}px"><span class="o">${esc(s.o)}</span><span class="t">§${i}. ${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const ctlHTML=[
+()=>"",
+()=>"",
+()=>`<label for="r2">Tijd samen</label><input id="r2" type="range" min="0" max="100" value="55">`,
+()=>`<button class="chip f" data-v="merge" aria-pressed="false">Versmelting tot een supersubject</button><button class="chip" data-v="geo" aria-pressed="true">Geometrie: ruit</button>`,
+()=>`<button class="chip" data-v="res" aria-pressed="true">Opgelost: δ=О</button><button class="chip f" data-v="int" aria-pressed="false">Onderbroken: δ-(0)</button><button class="chip c" data-v="fade" aria-pressed="false">Uitsterven: δ-0</button>`,
+()=>"",
+()=>`<label for="r6">Kracht van het narratief</label><input id="r6" type="range" min="0" max="100" value="60">`,
+()=>`<button class="chip f" data-v="0" aria-pressed="false">Scheidt</button><button class="chip" data-v="1" aria-pressed="false">Verbindt</button><button class="chip c" data-v="2" aria-pressed="false">Hecht</button>`
+];
+const PAIRS=[["maken","machen"],["water","Wasser"],["tijd","Zeit"],["appel","Apfel"],["Scheveningen","[ˈsxeːvənɪŋə]"],["паляниця","2022"]];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent="§"+i;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===1)side=`<div class="key"><h2>De tweede Germaanse klankverschuiving</h2><p>De Nederfrankische dialecten bleven erbuiten, dus een Duitser hoort zijn eigen taal, maar veranderd.</p><div class="pairs" id="pairs">${PAIRS.map((p,j)=>`<button class="pair" data-j="${j}" aria-pressed="false"><b>${esc(p[0])}</b><span>${j<4?"in het Nederlands":j===4?"sjibbolet":"ons sjibbolet: palianytsia"}</span></button>`).join("")}</div></div>`+side;
+ if(i===5)side=`<div class="key"><h2>Zinnen</h2><textarea id="ta" aria-label="Zinnen voor de naaddetector">Het was zwaar, maar het geeft niet, het is goed.
+Het was zwaar, en sindsdien ga ik anders met mensen om.</textarea><div class="out" id="out" style="margin-top:10px"></div><div class="legend" style="margin-top:8px"><span><i style="background:var(--fun)"></i>concessief: δ-(0)</span><span><i style="background:var(--flu)"></i>causaal: δ=О</span><span><i style="background:var(--cob)"></i>passief zonder handelende persoon (vgl. Oekraïens -но/-то)</span></div><div class="verdict" id="vd"></div></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ $("ctl").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("ctl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&!(i===7&&b.getAttribute("aria-pressed")==="true")));st.v=b.getAttribute("aria-pressed")==="true"?b.dataset.v:null;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ if(i===1){st.flip=new Set();$("pairs").onclick=e=>{const b=e.target.closest(".pair");if(!b)return;const j=+b.dataset.j,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector("b").textContent=PAIRS[j][on?1:0];on?st.flip.add(j):st.flip.delete(j)}}
+ if(i===5){const ta=$("ta");ta.oninput=seam;seam()}
+ if(i===0){cv.onpointermove=e=>{const r=cv.getBoundingClientRect();st.p=[e.clientX-r.left,e.clientY-r.top]};cv.onpointerleave=()=>st.p=null}else{cv.onpointermove=null}
+}
+const CONC=["maar","toch","geeft niet","echter","desondanks","hoe dan ook","nou ja"],CAUS=["dus","daardoor","hierdoor","sindsdien","daarom","vandaar","waardoor"];
+function seam(){
+ const v=$("ta").value;const rx=(w)=>new RegExp(`(^|[^\\p{L}])(${w})(?=[^\\p{L}]|$)`,"giu");
+ let z=0,o=0;
+ const html=v.split(/(?<=[.!?…])\s+|\n/).filter(x=>x.trim()).map(sn=>{let h=esc(sn),a=0,b=0;
+  CONC.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{a++;return p+`<mark class="z">${q}</mark>`}));
+  CAUS.forEach(w=>h=h.replace(rx(w),(m,p,q)=>{b++;return p+`<mark class="o">${q}</mark>`}));
+  h=h.replace(/(^|[^\p{L}])((?:werd|werden|wordt|worden)\s+ge\p{L}{2,}(?:d|t|n))(?=[^\p{L}]|$)/giu,(m,p,q)=>/\s(geen|gemeen)$/i.test(q)?m:p+`<mark class="n">${q}</mark>`);
+  if(b)o++;else if(a)z++;return h}).join("<br>");
+ $("out").innerHTML=html;st.z=z;st.o=o;
+ $("vd").textContent=!z&&!o?"Geen verbindingswoorden gevonden: nog geen naad zichtbaar.":z&&o?`Beide bewegingen naast elkaar: ${o} zin(nen) hechten, ${z} doven uit in een nul.`:o?"Het duister leidt naar verandering: de naad is zichtbaar, dichter bij δ=О.":"Het duister leidt naar een nul: onderbroken cadens, dichter bij δ-(0).";
+ $("vd").style.color=z&&o?C.ink:o?C.flu:z?C.fun:C.mut;
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function eye(cx,cy,R,pupil,col){
+ const g=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R);g.addColorStop(0,col);g.addColorStop(1,"#0a0e17");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+ ctx.strokeStyle=col+"66";ctx.lineWidth=1;for(let a=0;a<64;a++){const t=a/64*6.283;ctx.beginPath();ctx.moveTo(cx+Math.cos(t)*pupil*1.2,cy+Math.sin(t)*pupil*1.2);ctx.lineTo(cx+Math.cos(t)*R*.92,cy+Math.sin(t)*R*.92);ctx.stroke()}
+ ctx.fillStyle="#04060b";ctx.beginPath();ctx.arc(cx,cy,pupil,0,7);ctx.fill();
+ ctx.fillStyle="#ffffffcc";ctx.beginPath();ctx.arc(cx-pupil*.4,cy-pupil*.45,Math.max(2,pupil*.18),0,7);ctx.fill();
+}
+const draw=[
+(W,H,t)=>{const cx=W/2,cy=H/2,m=Math.min(W,H)/2-16;const L=[["eigen / vreemd",C.fun],["materie / subject",C.cob],["lichaam / psyche",C.flu]];
+ let hov=-1;if(st.p){const d=Math.hypot(st.p[0]-cx,st.p[1]-cy);L.forEach((l,k)=>{const r=m*(1-k*.25);if(Math.abs(d-r)<m*.12)hov=k})}
+ L.forEach((l,k)=>{const r=m*(1-k*.25);ctx.strokeStyle=l[1];ctx.globalAlpha=hov<0||hov===k?1:.3;ctx.lineWidth=hov===k?4:2;ctx.setLineDash(k===1?[6,6]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([]);
+  const a=-Math.PI/2+(RM?0:Math.sin(t/2400+k)*.25);const lx=cx+Math.cos(a)*r,ly=cy+Math.sin(a)*r;ctx.fillStyle=C.bg;ctx.fillRect(lx-74,ly-13,148,26);txt(l[0],lx,ly,l[1],"700 14px Manrope, system-ui");ctx.globalAlpha=1});
+ eye(cx,cy,m*.42,m*(.13+(RM?0:.02*Math.sin(t/900))),"#3d7a8c");txt("taal",cx,cy+m*.5+2,C.ink,"800 15px Manrope, system-ui")},
+(W,H,t)=>{const n=st.flip?st.flip.size:0;const cy=H/2;const x1=W*.27,x2=W*.73,r=Math.min(W*.2,H*.36);
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun,"Nederlands"],[x2,C.cob,"Duits"]].forEach((c,k)=>{ctx.fillStyle=c[1]+"33";ctx.beginPath();ctx.arc(c[0]+(k?-1:1)*n*r*.06,cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("Nederlands",x1+n*r*.06-r*.3,cy-r-14,C.fun);txt("Duits",x2-n*r*.06+r*.3,cy-r-14,C.cob);
+ const m=W/2;ctx.strokeStyle=C.flu;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(m,cy-r*.9);ctx.lineTo(m,cy+r*.9);ctx.stroke();ctx.setLineDash([]);
+ txt("vertrouwd",m,cy-12,C.ink,"700 15px Manrope, system-ui");txt("≠ begrepen",m,cy+12,C.flu,"700 15px Manrope, system-ui");
+ txt(n?`${n} van ${PAIRS.length} onthuld: de kloof tussen “ik hoor het mijne” en “ik begrijp het”`:"tik op de woorden rechts",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const k=(st.r??55)/100,cy=H/2,r=Math.min(W*.22,H*.34),d=r*(1.9-1.1*k);const x1=W/2-d/2,x2=W/2+d/2;
+ ctx.globalCompositeOperation="lighter";[[x1,C.fun],[x2,C.cob]].forEach(c=>{ctx.fillStyle=c[1]+"30";ctx.beginPath();ctx.arc(c[0],cy,r,0,7);ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=2;ctx.stroke()});ctx.globalCompositeOperation="source-over";
+ txt("ik",x1-r*.55,cy,C.fun,"800 22px Manrope, system-ui");txt("ik",x2+r*.55,cy,C.cob,"800 22px Manrope, system-ui");
+ const words=["wij","ons woord","bijnaam","grap","niet-Engels"];const vis=Math.round(k*words.length);
+ if(d<2*r){for(let j=0;j<vis;j++){const y=cy+(j-(vis-1)/2)*20;txt(words[j],W/2,y,C.flu,"700 14px Manrope, system-ui")}}
+ txt("het gedeelde is van geen van beiden alleen: geen versmelting, geen derde",W/2,H-16,C.mut,"500 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const geo=st.v!=="merge";const p=RM?1:Math.min(1,(performance.now()-t0)/1400);const e=p<.5?2*p*p:1-(-2*p+2)**2/2;const cx=W/2,cy=H/2,R=Math.min(W,H)*.36;
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pts=[];for(let j=0;j<36;j++)pts.push([cx+(rnd()-.5)*W*.85,cy+(rnd()-.5)*H*.8]);
+ const V=[[cx,cy-R],[cx+R*.8,cy],[cx,cy+R],[cx-R*.8,cy]];
+ if(geo){ctx.strokeStyle=C.flu;ctx.lineWidth=2;ctx.globalAlpha=e;ctx.beginPath();V.forEach((v,j)=>j?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.stroke();ctx.globalAlpha=1}
+ pts.forEach((q,j)=>{const tg=geo?V[j%4]:[cx,cy];const x=q[0]+(tg[0]-q[0])*e*(geo&&j>=4?.15:1),y=q[1]+(tg[1]-q[1])*e*(geo&&j>=4?.15:1);ctx.fillStyle=geo?(j<4?C.flu:C.mut+"55"):C.fun;ctx.beginPath();ctx.arc(x,y,geo&&j<4?9:4,0,7);ctx.fill()});
+ if(!geo&&e>.9){ctx.fillStyle=C.fun+"55";ctx.beginPath();ctx.arc(cx,cy,26,0,7);ctx.fill()}
+ txt(geo?"subjecten tellen niet op, ze vormen een geometrie: δ=(О), ruit":"microsubjecten versmelten tot één: hier zoekt Chalmers een mechanisme",W/2,H-16,geo?C.flu:C.fun,"600 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const v=st.v||"res";const p=RM?1:Math.min(1,(performance.now()-t0)/2200);const x0=20,x1=W-20,cy=H*.46,A=H*.28;
+ ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
+ const pz=[.3,.42];ctx.fillStyle="#ffffff0d";ctx.fillRect(x0+(x1-x0)*pz[0],cy-A-10,(x1-x0)*(pz[1]-pz[0]),A*2+20);txt("pauze > 1 s",x0+(x1-x0)*(pz[0]+pz[1])/2,cy-A-22,C.mut,"500 13px Commissioner, system-ui");
+ const col=v==="res"?C.flu:v==="int"?C.fun:C.cob;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();const N=Math.floor((x1-x0)*p);
+ for(let i=0;i<N;i++){const u=i/(x1-x0);let a=0;if(u<pz[0]||u>pz[1]){let env=Math.sin(Math.min(1,u*4)*1.57);
+  if(u>.75){if(v==="res")env*=1-(u-.75)/.25*.6;if(v==="int")env*=u>.88?1.6:1;if(v==="fade")env*=Math.max(0,1-(u-.75)/.12)}
+  if(v==="fade"&&u>pz[1]&&u<.5)env*=.4;
+  a=env*A*(.55+.45*Math.sin(u*41))*Math.sin(u*230)}
+  const x=x0+i,y=cy+a;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+ txt("begin",x0+(x1-x0)*.1,H-44,C.mut,"500 13px Commissioner, system-ui");txt("ontwikkeling",x0+(x1-x0)*.6,H-44,C.mut,"500 13px Commissioner, system-ui");txt("cadens",x0+(x1-x0)*.88,H-44,col,"700 13px Manrope, system-ui");
+ const lab={res:"“…en sindsdien ben ik anders”: het teken is vastgehouden",int:"“…maar het geeft niet, het is goed”: tegenwaarde",fade:"“nou ja, zoiets…”: de gedachte kwam niet terug"}[v];txt(lab,W/2,H-16,col,"600 14px Commissioner, system-ui")},
+(W,H,t)=>{const z=st.z||0,o=st.o||0;const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.32;
+ ctx.fillStyle="#1a2338";ctx.beginPath();ctx.ellipse(cx,cy,R*1.25,R,0,0,7);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.stroke();
+ ctx.lineWidth=5;ctx.lineCap="round";const pth=(dy)=>{ctx.beginPath();ctx.moveTo(cx-R*1.05,cy+dy);ctx.bezierCurveTo(cx-R*.4,cy-R*.5+dy,cx+R*.2,cy+R*.45+dy,cx+R*1.05,cy-R*.15+dy)};
+ const dz=o&&z?R*.32:0;
+ if(o){ctx.strokeStyle="#d4af37";ctx.shadowColor="#d4af37";ctx.shadowBlur=14;pth(-dz);ctx.stroke();ctx.shadowBlur=0}
+ if(z){ctx.strokeStyle=C.fun+"77";ctx.setLineDash([3,9]);ctx.lineWidth=2;pth(dz);ctx.stroke();ctx.setLineDash([])}
+ txt(o&&z?"gouden naad: “daarom”; gestippeld: de barst is dichtgepleisterd met “maar”":o?"de naad is zichtbaar: het duister is omgevormd":z?"de barst is dichtgepleisterd: geen spoor over":"nog geen naad zichtbaar",cx,H-16,o&&!z?C.flu:z&&!o?C.fun:C.mut,"600 14px Commissioner, system-ui");
+ ctx.lineCap="butt";txt("kintsugi",cx,cy-R-18,C.mut,"700 14px Manrope, system-ui")},
+(W,H,t)=>{const k=(st.r??60)/100;const x0=24,x1=W-24,cy=H/2-8,hw=H*.27;
+ ctx.fillStyle="#ffffff08";ctx.fillRect(x0,cy-hw,x1-x0,hw*2);ctx.strokeStyle=C.fun;ctx.lineWidth=2;[cy-hw,cy+hw].forEach(y=>{ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke()});
+ txt("grens van het lichaam",x0+60,cy-hw-14,C.fun,"600 13.5px Commissioner, system-ui");txt("grens van de realiteit",x0+76,cy+hw+14,C.fun,"600 13.5px Commissioner, system-ui");
+ const want=k*hw*1.8;ctx.strokeStyle=C.cob;ctx.setLineDash([5,6]);ctx.lineWidth=1.5;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.beginPath();let hit=false;for(let x=x0;x<=x1;x+=3){let y=cy-Math.sin((x-x0)/(x1-x0)*6.28*1.5)*want;if(Math.abs(y-cy)>hw-4){hit=true;y=cy+Math.sign(y-cy)*(hw-4)}x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();
+ txt(hit?"het narratief wil meer dan lichaam en werkelijkheid toestaan: hier stuit het op de grens":"het narratief stuurt gedrag binnen grenzen: herschrijven werkt",W/2,H-14,hit?C.fun:C.flu,"600 13.5px Commissioner, system-ui");
+ const lx=Math.min(W-150,x1-70);txt("gewenst narratief",lx,cy-hw+16,C.cob,"500 13px Commissioner, system-ui")},
+(W,H,t)=>{const sel=st.v==null?-1:+st.v;const cols=[C.fun,C.cob,C.flu],names=["scheidt","verbindt","hecht"],subs=["sjibbolet","een eigen taal van twee","cadens en “daarom”"];
+ const w=(W-40)/3;names.forEach((n,k)=>{const x=20+w*k+w/2,y=H*.42,r=Math.min(w*.36,H*.26);ctx.globalAlpha=sel<0||sel===k?1:.25;ctx.strokeStyle=cols[k];ctx.lineWidth=3;
+  if(k===0){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*1.1,y+r*.3);ctx.lineTo(x-r*.2,y+r*.3);ctx.stroke()}
+  if(k===1){ctx.beginPath();ctx.arc(x-r*.38,y,r*.7,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x+r*.38,y,r*.7,0,7);ctx.stroke()}
+  if(k===2){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.strokeStyle="#d4af37";ctx.beginPath();ctx.moveTo(x-r*.95,y+r*.2);ctx.bezierCurveTo(x-r*.3,y-r*.4,x+r*.2,y+r*.4,x+r*.95,y-r*.1);ctx.stroke()}
+  txt(n,x,y+r+26,cols[k],"800 18px Manrope, system-ui");txt(subs[k],x,y+r+48,C.mut,"500 13.5px Commissioner, system-ui");ctx.globalAlpha=1})}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM||cur===0)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+</script>
+</body>
+</html>

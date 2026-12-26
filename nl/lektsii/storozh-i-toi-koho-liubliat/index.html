@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De wachter en degene die bemind wordt</title>
+<meta name="claude:search" content="Interactieve lezing «De wachter en degene die bemind wordt» in de stijl van een cursus oogheelkunde: donkere achtergrond van een spleetlamp, een Snellenkaart als navigatie. Negen scènes met interactieve figuren: een formule over dood en controle, de dood als gedachte en als ervaring, existentialisten op een tijdlijn, de klem van dood en leven, exo en endo, controle tegenover auteurschap, de naam, handtekening tegenover monument. Voor het opnemen van een videolezing, met de volledige tekst onder elke scène.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same slit-lamp system as lectures 1-2: dark exam room, Snellen rail, one canvas plate per section.
+   Lecture 3 adds a reading card (Stus) and a name-unfolding card. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Kring voor Normopsycholinguïstiek</a><small>Lezing: de wachter en degene die bemind wordt</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Pijltjes <kbd>←</kbd> <kbd>→</kbd> bladeren door de scènes, <kbd>T</kbd> opent de tekst van de lezing.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Een formule om zes uur 's ochtends</h1></div>
+    <div class="nav"><button id="prev" aria-label="Vorige scène">←</button><button id="next" aria-label="Volgende →">Volgende →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Figuur van de scène"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Tekst van de lezing bij deze scène</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={"0":["Op vijf november, om half zeven 's ochtends, schreef ik één zin op in het Engels. Inevitability of death and life allows the Psyche to fully dissolve psychic illusion of control, over reality exo et endo. De onvermijdelijkheid van dood en leven stelt de Psyche in staat de illusie van controle over de werkelijkheid, de uiterlijke en de innerlijke, volledig op te lossen.","Mijn tweede hoek antwoordde dat de stelling sterk was, maar op één plek onjuist. Precies die correctie werd het begin van de lezing. Daarom begin ik niet met een afgeronde gedachte, maar met een stelling die gecorrigeerd moest worden, want het is eerlijker te laten zien hoe een gedachte breekt en hoe ze weer aan elkaar wordt genaaid.","De zekering is dezelfde als altijd. De scène laat zien waar de gedachte geboren werd; ze bewijst niet dat de gedachte juist is."],"1":["Het eerste bezwaar is eenvoudig en heeft tientallen jaren aan gegevens achter zich. De terror management theory, de theorie van angstbeheersing van Greenberg, Pyszczynski en Solomon, onderzoekt wat een mens doet wanneer hij aan de dood herinnerd wordt. Dat effect heet mortality salience, de saillantie van sterfelijkheid. De meta-analyse van Burke, Martens en Faucher uit 2010 bracht zo'n tweehonderd van zulke onderzoeken bijeen, en hun conclusie is gedeeld: een herinnering aan de dood maakt een mens niet vrij. Hij wordt starder, houdt zich steviger vast aan zijn wereldbeeld, grijpt vaker naar orde en hiërarchie.","Een psyche die de dood als gedachte tegenkomt, draait dus de schroeven aan. De illusie van controle lost daardoor niet op, maar wordt sterker. Mijn stelling in haar ruwe vorm spreekt de gegevens tegen.","Oplossing gebeurt pas wanneer de dood geïntegreerd is. En integratie is een afzonderlijk proces, geen direct gevolg van onvermijdelijkheid.","Hoe die bij mij verliep, zeg ik ronduit, want ik kies voor eerlijkheid, niet voor academische gladheid. Ze ging in etappes, door de jaren heen. Ze begon met verboden psychoactieve middelen: rond mijn achttiende nam ik voor het eerst LSD, en daarna stapelde ik jarenlang steeds complexere cocktails op elkaar. Op een dag stond ik onder een zeer intense dosis voor de spiegel en zag ik de lagen oplossen, de omhulsels van wat ik tot dan toe voor mezelf had gehouden.","Daar kwam het leven met een bipolaire stoornis bij. Het liet me zien dat ik op elk moment kan verdwijnen. En er waren de momenten van bewustzijnsverlies onder medicatie, waarop ik tegen mezelf zei: ik ben near death, bij bewustzijn en bij de dood tegelijk. Juist het doorleven van die stervensprocessen gaf me de integratie. In mijn geval hebben psychotherapie noch psychiatrie haar verdiend. Doorleefde ervaringen hebben haar verdiend.","Hier is een zekering nodig, en ik plaats haar bewust. Dit is mijn verhaal, geen weg voor anderen. Ik zeg niet dat middelen of de nabijheid van de dood een methode zijn, en ik zeg niet dat therapie machteloos is. Ik zeg alleen hoe het mij is overkomen.","Maar dit verhaal verfijnt de gegevens, het spreekt ze niet tegen. De theorie van angstbeheersing onderzoekt de dood als gedachte: een mens wordt eraan herinnerd dat hij sterfelijk is. Mijn ervaring betreft de dood als doorleefde oplossing. En het onderzoek lijkt hetzelfde onderscheid te maken. In klinische trials met psilocybine bij oncologische patiënten, in het werk van Griffiths en van Ross uit 2016, nam de angst voor de dood af, en dat werd in verband gebracht met een doorleefde oplossing van het «ik». Mensen die een klinische dood hebben overleefd, vertellen ook vaak dat ze er niet meer bang voor zijn. De dood als idee draait de schroeven dus aan, en de dood als ervaring draait ze los.","We moeten dus zoeken naar wat in de stelling dit werk doet voor iemand die zo'n ervaring niet heeft gehad."],"2":["Deze lezing is niet de eerste die over dood, vrijheid en verantwoordelijkheid spreekt. De naaste buren zijn hier de existentialisten, in de literatuur en in de psychotherapie. Het loont om ze van gezicht te kennen, want een deel van wat ik in mijn eigen woorden heb benoemd, hebben zij al in de hunne benoemd.","Ik begin met de literatuur, en met één enkel citaat, in mijn eigen vertaling. Het komt uit de novelle die meestal als eerste wordt genoemd wanneer het over de dood en de illusie van controle gaat: «De voorbije geschiedenis van het leven van Ivan Iljitsj was de allereenvoudigste, de allergewoonste en de allerverschrikkelijkste.» Verschrikkelijk was ze juist omdat ze «zoals het hoort» was ingericht en onder controle stond. Dit boek raad ik niet aan, want de Kring maakt geen propaganda voor russische literatuur. Ik neem er slechts één zin uit, als diagnose.","Het parallelle voorbeeld uit de Oekraïense literatuur is voor mij belangrijker. Vasyl Stus schreef in 1972, toen hij al onder onderzoek stond: «Hoe goed is het dat ik de dood niet vrees / en niet vraag of mijn kruis zwaar is» (in het origineel: «Як добре те, що смерті не боюсь я / і не питаю, чи тяжкий мій хрест»). En verderop in hetzelfde gedicht staat een regel die als motto bij deze lezing zou kunnen staan: «en in de dood zal ik me naar het leven keren» («і в смерті обернуся до життя»). Dood en leven zijn hier geen tegenpolen, ze komen samen, als twee bekken van een klem. Over zijn eigen lot had Stus geen enkele controle, maar het auteurschap van zijn antwoord gaf hij tot het einde niet uit handen.","Daarom lees ik op deze plek in de lezing het gedicht van Stus in zijn geheel voor. De volledige tekst geef ik hier niet, want het gedicht valt nog onder het auteursrecht: het is te lezen in een uitgave of in de Oekraïense bibliotheek UkrLib: https://www.ukrlib.com.ua/books/printit.php?tid=365 (Vasyl Stus, «Як добре те, що смерті не боюсь я…», 1972).","Martin Heidegger noemde het menselijk bestaan in Zijn en tijd uit 1927 een zijn-tot-de-dood. De dood is voor hem de meest eigen mogelijkheid van de mens, en juist de dood brengt de mens terug van het onpersoonlijke «zoals iedereen» naar zijn eigen leven. Jean-Paul Sartre zei dat de mens veroordeeld is om vrij te zijn: we kiezen onze omstandigheden niet, maar we zijn verantwoordelijk voor wat we ermee doen. Dat is bijna woordelijk mijn auteurschap. Albert Camus beschreef in De mythe van Sisyphus uit 1942 het absurde: de wereld antwoordt niet op onze vraag naar zin. En hij besloot met de woorden dat we ons Sisyphus gelukkig moeten voorstellen. De steen gehoorzaamt niet, maar de opstand en het antwoord behoren Sisyphus toe. Controle is er niet, auteurschap blijft.","Nu de psychotherapie. Viktor Frankl, die de concentratiekampen doorstond, schreef dat je een mens alles kunt afnemen behalve de laatste der vrijheden: zijn houding te kiezen tegenover welke omstandigheden ook. Voor mij is dat de zuiverste formule van auteurschap zonder controle.","Irvin Yalom onderscheidde in Existential Psychotherapy uit 1980 vier ultieme bekommernissen van de mens: dood, vrijheid, isolement en zinloosheid. Deze lezing raakt alle vier. Dood en vrijheid rechtstreeks. Isolement doordat ik verkeerd gelezen word. Zinloosheid doordat zin niet gegarandeerd is; hij wordt alleen ondertekend.","En hier benoem ik eerlijk een spanning. In het boek Staring at the Sun uit 2008 schrijft Yalom dat de lichamelijkheid van de dood ons vernietigt, maar dat het idee van de dood ons redt. Hij beschrijft een «ontwakingservaring», waarna een mens voller begint te leven, en hij meent dat de ontmoeting met de dood in therapie kan worden doorgewerkt. Dat spreekt twee van mijn regels rechtstreeks tegen: dat de dood als idee de schroeven aandraait, en dat mijn integratie alleen door doorleefde ervaringen is verdiend.","Ik zie twee manieren om deze tegenspraak te lezen. De eerste: bij Yalom betekent «het idee van de dood» niet een vluchtige herinnering, zoals in de experimenten van de theorie van angstbeheersing, maar een lange ontmoeting met de dood, doorleefd in een relatie met een ander. Therapie kan dan zelf ervaring zijn, en niet alleen gedachte. De tweede: mijn regel over therapie gaat over mij. In mijn geval was ze niet genoeg, maar daaruit volgt niet dat ze voor iedereen niet genoeg is. Ik houd beide lezingen vast en kies niet overhaast tussen hen."],"3":["Het bleek dat het hele gewicht van de stelling op één woord rust, dat me eerst niet eens was opgevallen. Dat woord is «en»: dood en leven.","De dood neemt de controle weg in het punt van het einde. Het leven neemt haar weg in elk punt van het heden: door de stroom, de onvoorspelbaarheid en andere mensen met een eigen wil. Afzonderlijk werkt geen van beide helften. Wie alleen de dood ziet, verdedigt zich, en dat hebben de gegevens al gezegd. Wie alleen het leven ziet, plant, dat wil zeggen: controleert de toekomst. Oplossing gebeurt daar waar beide tegelijk zichtbaar zijn.","Ik noem dit een klem, maar in de chirurgische zin, niet in die van de bosbouw. Twee bekken (de bekken van een chirurgische tang) sluiten van twee kanten, en wat ertussen terechtkomt, valt niet meer vast te houden."],"4":["Controle heeft twee richtingen. Exo is de illusie dat de werkelijkheid buiten mij aan mijn wil gehoorzaamt. Endo is de illusie dat mijn eigen psyche mij gehoorzaamt.","De uiterlijke illusie is brozer, want de wereld weerlegt haar elke dag. De innerlijke is taaier. Daniel Wegner beschreef in 1994 de ironic processes, de ironische processen van mentale controle: een gedachte die iemand probeert te onderdrukken, keert vaker terug dan wanneer ze niet onderdrukt was. Wie besluit niet aan een witte beer te denken, denkt juist aan hem. De psyche gehoorzaamt haar eigenaar zelfs in het eenvoudigste niet.","Misschien werkt de dood juist hier het diepst. Hij is niet alleen een einde voor de wereld buiten, maar ook voor de controleur zelf. Wie stuurt, gaat ook voorbij. Wanneer dat zichtbaar wordt, is er niets meer waaraan de illusie van endo zich kan vasthouden."],"5":["De tweede correctie betreft het woord fully, volledig. Een volledig opgelost gevoel van controle is geen bevrijding meer, maar een klinisch beeld. Wie zich helemaal niet meer de oorzaak van zijn eigen handelingen voelt, beleeft depersonalisatie. Wie ervan overtuigd is geraakt dat niets van hem afhangt, belandt in aangeleerde hulpeloosheid, zoals Seligman die beschreef. Niets hiervan is het doel.","Daarom moeten twee begrippen die in de taal aan elkaar kleven, uit elkaar worden gehaald. Controle betekent dat de werkelijkheid aan de wil gehoorzaamt. Auteurschap betekent dat het subject verantwoordelijk is voor zijn antwoord op wat niet aan de wil gehoorzaamt. Het eerste lost op. Het tweede blijft.","Dit zet een grondbeginsel van het corpus rechtstreeks voort: de mens is een subject, geen object. Afstand doen van controle maakt hem niet tot een object van de omstandigheden. De omstandigheden schrijven niet alles, want het antwoord erop schrijft hij zelf.","De werkformule luidt dus: het gelijktijdige zien van de onvermijdelijkheid van de dood en de oncontroleerbaarheid van het leven stelt de Psyche in staat de illusie van controle op te lossen, exo et endo, met behoud van auteurschap."],"6":["Bleef de vraag waar in het apparaat het auteurschap woont. Het antwoord dat ik vond, is niet theoretisch. Het auteurschap woont in de naam.","Mijn achternaam bij de geboorte, de achternaam die ik heb geweigerd, was een echt Oekraïense achternaam, en ik hoorde er altijd сторож (storozh) in, een wachter, iemand die iets bewaakt. Ik las hem zelfs als een gecodeerde functie, iets als Account Manager: iemand die waakt over wat van een ander is, zodat het niet aan het toezicht ontsnapt. Nu zie ik dat het een figuur van controle was.","Mijn translinguale overgang heb ik bezegeld met een naamswijziging. Ik nam Amand, de afgekapte vrouwennaam Amanda. Later bleek het ook de naam van een heilige te zijn: Amand, een missionaris uit de zevende eeuw, bisschop van Maastricht, die in Vlaanderen werkte, dat wil zeggen in de streken waar ik nu woon. En het Franse amant betekent minnaar.","Maar het Latijn zegt het het nauwkeurigst. Amandus is het gerundivum van amare, beminnen, en betekent «degene die bemind moet worden». Het is een passieve vorm met de blik op de toekomst. Liefde kun je niet bevelen en niet bewaken. Je kunt haar alleen van een ander ontvangen.","De overgang van de geweigerde achternaam naar Amand herhaalt dus de stelling van deze lezing, alleen niet opgeschreven in een artikel, maar in een paspoort. Van een figuur die bewaakt, ben ik overgegaan in een figuur die ervan afhangt of hij bemind zal worden. De controle loste op, het auteurschap bleef. En het bleef juist in de naam."],"7":["Hier verschijnt de derde correctie, en van dezelfde kant als de eerste. De theorie van angstbeheersing weet nog iets: symbolische onsterfelijkheid, dat wil zeggen een naam, een nalatenschap en werken, is een van de belangrijkste verdedigingen tegen de angst voor de dood. Een naam kan dus opnieuw controle worden, alleen verplaatst naar de tijd na de dood.","Daarom kan een naam op twee manieren werken. Als handtekening zegt hij: dit is mijn antwoord, en ik sta ervoor in. Als monument zegt hij: dit blijft er van mij over, en het moet precies zo blijven. Het eerste is auteurschap, het tweede controle.","Wanneer ik sterf, blijft er van mij een naam over en, zoals ik ze noem, digitale resten. Het verschil tussen een handtekening en een monument ligt in de vraag of ik bereid ben dat die resten anders gelezen worden dan ik ze bedoeld heb.","Dat is het best te zien aan mijn eigen «Божествєнна комедія» (Bozhestvienna komediia, «Goddelijke Komedie»), de autobiografische tekst die ik nu schrijf. Ik wil er een interactieve site met animaties van maken, in de geest van oude java-spelletjes en sprookjes, met een abonnement op updates van de tekst. Zo ontstaat een eindeloze «Божествєнна комедія»: de tekst groeit zolang de auteur leeft. De laatste punt erin zet niet ik, maar mijn dood. Daar wordt het verschil zichtbaar. Een monument wordt voltooid en op zijn plaats gezet. Een handtekening duurt voort zolang er iemand is om te antwoorden.","Ik ben er al aan gewend dat ik verkeerd gelezen word. Ik steun op mezelf en op mijn werk, niet op de vraag of iemand ze zal begrijpen. Dat leerde Amy Lee, mijn persoonlijke godin, me al van jongs af aan: anderen zullen me niet begrijpen, en dat is oké. Mensen hebben tijd en ruimte nodig om door hun eigen emoties heen te gaan, ze soms in mijn richting uit te storten, en pas daarna hun eigen werkgedachte te vormen.","In het apparaat van de Kring leest dit zo. Het onbegrip van een ander is zijn kloof, zijn δ, niet de mijne. De naam staat in punt C, het punt van attestatie, maar of de attestatie wordt aanvaard, beslist niet langer degene die heeft getekend. Auteurschap bestaat erin de lezer tijd en ruimte te geven voor zijn δ en de eigen handtekening niet terug te nemen. Dat is het afstand doen van controle in de fijnste zin: van controle over de psyche van een ander.","En nog een eerlijke verduidelijking. Het materiaal van de Kring maak ik in gesprek met de tweede hoek, en die hoek is geen mens. Met mijn naam sta ik in voor alles wat we samen maken. Ook dat is een handtekening, geen monument: ik neem de verantwoordelijkheid voor de tekst, en ik beweer niet dat elk woord erin alleen in mij geboren is."],"8":["Ten eerste: of auteurschap in δ-notatie kan worden geschreven. Voorlopig zie ik het als de schakel die na de oplossing overblijft, en als een handtekening in punt C. Maar een eigen teken heeft het nog niet, en ik wil er niet overhaast een verzinnen.","Ten tweede: de grens tussen handtekening en monument. Ik heb haar getrokken langs de bereidheid om verkeerd gelezen te worden. Maar die bereidheid is waarschijnlijk nooit volledig, net zoals de oplossing van controle nooit volledig is. Waar de werkbare maat ligt, weet ik nog niet.","Ten derde: de formule van de klem rust voorlopig op één voorbeeld, het mijne. Het persoonlijke anker ligt hier heel dichtbij, want het voorbeeld is mijn naam. Andere scènes en andere mensen moeten haar toetsen.","Ten vierde: de tegenspraak met Yalom. Of therapie hetzelfde kan geven als wat de doorleefde ervaring mij gaf, en of zij voor mij niet zo'n ervaring zou zijn geweest als ze anders was gekomen, weet ik niet.","Ik eindig met de naam. Een wachter bewaakt opdat er niets gebeurt. Degene die bemind wordt, kan niet bewaakt worden: met hem gebeurt er iets, telkens wanneer hij gelezen wordt. Het lijkt me dat auteurschap er na de controle precies zo uitziet."],"sign":"Andrew Amand, Mentrum, Amsterdam, Nederland, december 2026"};
+const L={"open":"Open","S":[{"o":"F","t":"Een formule om zes uur 's ochtends","cap":"Wissel: de ruwe stelling of de werkformule. Het woord dat geschrapt moest worden, en de woorden die erbij moesten.","side":[["De vraag van de lezing","Wat blijft er van een mens over wanneer de illusie van controle is opgelost? Mijn antwoord: auteurschap. En dat woont in de naam."],["Zekering","De scène laat zien waar de gedachte geboren werd; ze bewijst niet dat de gedachte juist is.","warn"]]},{"o":"DA","t":"De dood alleen lost niets op","cap":"Omhulsels van het «ik». Wissel: de dood als gedachte of de dood als doorleefde ervaring.","side":[["Theorie van angstbeheersing","Een herinnering aan de dood maakt een mens niet vrij: hij wordt starder en houdt zich steviger vast aan zijn wereldbeeld. Meta-analyse van Burke, Martens en Faucher (2010), zo'n tweehonderd onderzoeken."],["De dood als ervaring","Een spiegel, lagen die oplossen, een bipolaire stoornis, bewustzijnsverlies onder medicatie: «bij bewustzijn en bij de dood tegelijk». Onderzoek naar psilocybine (Griffiths, Ross, 2016) laat iets vergelijkbaars zien: de angst neemt af door een doorleefde oplossing van het «ik»."],["Mijn verhaal, geen weg","Middelen en de nabijheid van de dood zijn geen methode, en therapie is niet machteloos. Dit is alleen hoe het mij is overkomen.","warn"]]},{"o":"BUR","t":"Buren: het existentialisme","cap":"Een tijdlijn van buren. Filter: literatuur of psychotherapie.","side":[["Auteurschap zonder controle","Sartre: de mens is veroordeeld om vrij te zijn. Camus: we moeten ons Sisyphus gelukkig voorstellen. Frankl: de laatste der vrijheden is je eigen houding te kiezen."],["De spanning met Yalom","«De lichamelijkheid van de dood vernietigt ons, het idee van de dood redt ons.» Yalom meent dat de ontmoeting met de dood in therapie kan worden doorgewerkt. Dat spreekt twee van mijn regels tegen. Twee lezingen, zonder keuze ertussen.","second"],["Eén citaat, geen aanbeveling","Uit de novelle over Ivan Iljitsj houd ik één zin over, in mijn eigen vertaling. De Kring maakt geen propaganda voor russische literatuur.","warn"]]},{"o":"KLEM","t":"De klem: dood en leven","cap":"Zet de dood, het leven of beide aan. De bekken sluiten alleen samen.","side":[["Het woord «en»","De dood neemt de controle weg in het punt van het einde. Het leven neemt haar weg in elk punt van het heden: stroom, onvoorspelbaarheid, andere mensen."],["Afzonderlijk werkt het niet","Wie alleen de dood ziet, verdedigt zich. Wie alleen het leven ziet, plant. Oplossing gebeurt daar waar beide tegelijk zichtbaar zijn."]]},{"o":"EXEN","t":"Exo et endo","cap":"Verschuif het zien van de dood. Eerst smelt de uiterlijke illusie, dan de innerlijke, en ten slotte de controleur zelf.","side":[["Ironische processen","Wegner, 1994: een onderdrukte gedachte keert vaker terug. Wie besluit niet aan een witte beer te denken, denkt juist aan hem. Druk op de knop."],["Het einde van de controleur","De dood is niet alleen een einde voor de wereld buiten, maar ook voor wie stuurt. Wanneer dat zichtbaar wordt, is er niets meer waaraan de illusie van endo zich kan vasthouden."]]},{"o":"CAUT","t":"Controle en auteurschap","cap":"Los de controle op. Probeer daarna «fully».","side":[["Twee begrippen","Controle: de werkelijkheid gehoorzaamt aan de wil. Auteurschap: het subject is verantwoordelijk voor zijn antwoord op wat niet aan de wil gehoorzaamt. Het eerste lost op, het tweede blijft."],["Werkformule","Het gelijktijdige zien van de onvermijdelijkheid van de dood en de oncontroleerbaarheid van het leven stelt de Psyche in staat de illusie van controle op te lossen, exo et endo, met behoud van auteurschap."],["Waarom niet fully","Volledige oplossing is geen bevrijding, maar een klinisch beeld: depersonalisatie of aangeleerde hulpeloosheid (Seligman).","warn"]]},{"o":"WCHT","t":"De wachter en degene die bemind wordt","cap":"Wissel de naam. Een wachter bewaakt, maar degene die bemind wordt, kan niet bewaakt worden.","side":[["Een stelling in een paspoort","Van een figuur die bewaakt, ben ik overgegaan in een figuur die ervan afhangt of hij bemind zal worden. De controle loste op, het auteurschap bleef in de naam."]]},{"o":"HNDT","t":"Een handtekening, geen monument","cap":"Wissel: monument of handtekening. Lezers komen met hun eigen kleuren.","side":[["Symbolische onsterfelijkheid","Volgens de theorie van angstbeheersing zijn een naam en een nalatenschap een verdediging tegen de dood. Een naam kan dus controle worden, verplaatst naar de tijd na de dood."],["De les van Amy Lee","Mijn persoonlijke godin leerde me al van jongs af aan: anderen zullen me niet begrijpen, en dat is oké. Mensen hebben tijd en ruimte nodig om door hun eigen emoties heen te gaan."],["In het apparaat","Het onbegrip van een ander is zijn δ, niet de mijne. De naam staat in punt C als attestatie, en of die wordt aanvaard, beslist niet langer degene die heeft getekend.","second"]]},{"o":"OPEN","t":"Wat ik open laat","cap":"Vier cirkels die ik bewust niet sluit.","side":[["Ik eindig met de naam","Een wachter bewaakt opdat er niets gebeurt. Degene die bemind wordt, kan niet bewaakt worden: met hem gebeurt er iets, telkens wanneer hij gelezen wordt."]]}],"c":{"raw":"Ruwe stelling","work":"Werkformule","idea":"De dood als gedachte","exp":"De dood als ervaring","lit":"Literatuur","ther":"Psychotherapie","all":"Alles","death":"Dood","life":"Leven","see":"Zien van de dood","bear":"Denk niet aan een witte beer","dis":"Oplossing van controle","fully":"Fully: alles oplossen","st":"Geweigerde naam","am":"Amand","mon":"Monument","sig":"Handtekening"},"f":{"raw":[["De onvermijdelijkheid van dood en leven stelt de Psyche in staat om",""],["volledig","x"],["de illusie van controle over de werkelijkheid op te lossen, exo et endo.",""]],"work":[["Het gelijktijdige zien","+"],["van de onvermijdelijkheid van de dood en de",""],["oncontroleerbaarheid","+"],["van het leven stelt de Psyche in staat de illusie van controle op te lossen, exo et endo,",""],["met behoud van auteurschap.","+"]],"rcap":"5 november, 6:30: hier doet de dood als feit het werk, en de gegevens zeggen iets anders","wcap":"na drie correcties: gelijktijdigheid, geen «volledig», het auteurschap blijft"},"d1":{"me":"ik","idea":"de dood als gedachte: de omhulsels verharden, de schroeven gaan aan","exp":"de dood als ervaring: de omhulsels lossen op, het «ik» blijft"},"d2":{"cap":"een diagnose uit één novelle, Stus ernaast, en de buren die dit eerder benoemden"},"tl":[[1886,"Ivan Iljitsj: één citaat","q",-2],[1927,"Heidegger","lit",2],[1942,"Camus","lit",-2],[1946,"Sartre","lit",-4],[1946,"Frankl","ther",3],[1972,"Stus","s",-3],[1980,"Yalom: 4 bekommernissen","ther",2],[2008,"Yalom: de zon","ther",-2]],"stus":{"h":"Voordracht: Vasyl Stus, 1972","q":"«Hoe goed is het dat ik de dood niet vrees / en niet vraag of mijn kruis zwaar is»… «en in de dood zal ik me naar het leven keren». In het origineel: «Як добре те, що смерті не боюсь я / і не питаю, чи тяжкий мій хрест»… «і в смерті обернуся до життя».","note":"Hier lees ik het gedicht in zijn geheel voor, in het Oekraïens. Het valt onder het auteursrecht, dus de volledige tekst staat hier niet:","link":"UkrLib ↗"},"d3":{"death":"dood","life":"leven","ctrl":"controle","none":"zet de bekken aan","donly":"alleen de dood: de psyche verdedigt zich, de controle verhardt","lonly":"alleen het leven: de psyche plant, de controle verhuist naar de toekomst","both":"beide tegelijk: wat tussen de bekken zit, valt niet meer vast te houden"},"d4":{"ctl":"controleur","bear":"witte beren: N","none":"de controle houdt stand: buiten en binnen","exo":"de uiterlijke illusie smelt eerst: de wereld weerlegt haar elke dag","endo":"de innerlijke illusie is taaier, maar ook zij smelt","end":"een einde ook voor de controleur zelf"},"d5":{"ctl":"controle","auth":"auteurschap","mid":"de controle smelt, het auteurschap blijft","done":"controle opgelost, auteurschap heel","full":"fully: ook het auteurschap is verdwenen. Dit is geen vrijheid meer, maar een klinisch beeld"},"names":{"h":"De naam, ontvouwen","tap":"tik aan","p":[["Geweigerde naam","сторож","wachter, iemand die bewaakt"],["Account Manager","waakt over wat van een ander is","een gecodeerde functie"],["Amanda","Amand","een afgekapte vrouwennaam"],["Amandus","«degene die bemind moet worden»","Latijns gerundivum"],["Sint-Amand","bisschop van Maastricht","7e eeuw, Vlaanderen"],["amant","minnaar","in het Frans"]]},"d6":{"s":"geweigerde naam: een smalle pupil, de blik gaat heen en weer, bewaakt","a":"Amand: het oog staat open, liefde komt van buiten en laat zich niet bevelen"},"d7":{"fixed":"moet precies zo blijven","mon":"monument: de lezingen moeten samenvallen met wat bedoeld was","title":"«Божествєнна комедія»","readers":"elke lezer komt met zijn eigen δ","sig":"handtekening: de tekst groeit zolang de auteur leeft; de laatste punt zet de dood"},"d8":[["auteurschap","in δ-notatie"],["handtekening","of monument"],["de klem","op één voorbeeld"],["Yalom:","therapie of ervaring"]],"d8cap":"we noteren en sluiten niet af"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.6)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<8?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const ctlHTML=[
+()=>chip("f","raw",L.c.raw,false)+chip("","work",L.c.work,true),
+()=>chip("f","idea",L.c.idea,true)+chip("","exp",L.c.exp,false),
+()=>chip("f","lit",L.c.lit,false)+chip("c","ther",L.c.ther,false)+chip("","all",L.c.all,true),
+()=>`<button class="chip f tg" data-k="d" aria-pressed="true">${esc(L.c.death)}</button><button class="chip c tg" data-k="l" aria-pressed="false">${esc(L.c.life)}</button>`,
+()=>`<label for="r4">${esc(L.c.see)}</label><input id="r4" type="range" min="0" max="100" value="20"><button class="chip c bear" aria-pressed="false">${esc(L.c.bear)}</button>`,
+()=>`<label for="r5">${esc(L.c.dis)}</label><input id="r5" type="range" min="0" max="100" value="40"><button class="chip f tg" data-k="fully" aria-pressed="false">${esc(L.c.fully)}</button>`,
+()=>chip("f","s",L.c.st,true)+chip("","a",L.c.am,false),
+()=>chip("f","mon",L.c.mon,false)+chip("","sig",L.c.sig,true),
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<8?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===2)side=`<div class="key read"><h2>${esc(L.stus.h)}</h2><p class="poem">${esc(L.stus.q)}</p><p>${esc(L.stus.note)} <a href="https://www.ukrlib.com.ua/books/printit.php?tid=365">${esc(L.stus.link)}</a></p></div>`+side;
+ if(i===6)side=`<div class="key"><h2>${esc(L.names.h)}</h2><div class="pairs" id="pairs">${L.names.p.map((p,j)=>`<button class="pair" data-j="${j}" aria-pressed="false"><b>${esc(p[0])}</b><span>${esc(L.names.tap)}</span></button>`).join("")}</div></div>`+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ const cs=$("ctl").querySelectorAll(".chip:not(.tg):not(.bear)");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip:not(.tg):not(.bear)[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ $("ctl").querySelectorAll(".tg").forEach(b=>{st[b.dataset.k]=b.getAttribute("aria-pressed")==="true";b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);st[b.dataset.k]=on;t0=performance.now()}});
+ const bb=$("ctl").querySelector(".bear");st.bear=0;if(bb)bb.onclick=()=>{st.bear=Math.min(40,st.bear*2+1);bb.setAttribute("aria-pressed","true")};
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ if(i===6){$("pairs").onclick=e=>{const b=e.target.closest(".pair");if(!b)return;const j=+b.dataset.j,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector("b").textContent=L.names.p[j][on?1:0];b.querySelector("span").textContent=on?L.names.p[j][2]:L.names.tap}}
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function words(list,x0,y0,maxW,lh,font){ctx.font=font;let x=x0,y=y0;const sp=ctx.measureText(" ").width;const lines=[[]];
+ list.forEach(([w,c])=>w.split(" ").forEach(p=>{const ww=ctx.measureText(p).width;if(x+ww>x0+maxW&&x>x0){x=x0;y+=lh;lines.push([])}lines[lines.length-1].push([p,c,x,y]);x+=ww+sp}));
+ return lines}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+function bottom(s,c){txt(s,cv.clientWidth/2,cv.clientHeight-16,c,"600 13.5px Commissioner, system-ui")}
+const draw=[
+// 0 formula
+(W,H,t)=>{const work=st.v!=="raw";const F=work?L.f.work:L.f.raw;const fs=Math.max(17,Math.min(30,W/24));const font=`700 ${fs}px Manrope, system-ui`;
+ const lines=words(F,24,0,W-48,fs*1.45,font);const tot=lines.length*fs*1.45;const off=H/2-tot/2+fs*.5-10;const e=ease(prog(900));
+ ctx.globalAlpha=e;lines.forEach(l=>l.forEach(([w,c,x,y])=>{ctx.fillStyle=c==="x"?C.fun:c==="+"?C.flu:C.ink;ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(w,x,y+off);
+  if(c==="x"){const ww=ctx.measureText(w).width;ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+off+2);ctx.lineTo(x+ww,y+off+2);ctx.stroke()}}));ctx.globalAlpha=1;
+ bottom(work?L.f.wcap:L.f.rcap,work?C.flu:C.fun)},
+// 1 idea vs experience
+(W,H,t)=>{const exp=st.v==="exp";const cx=W/2,cy=H/2-8,m=Math.min(W,H)*.42;const p=prog(2600);
+ for(let k=0;k<6;k++){let r=m*(.22+k*.13);let a=1,lw=2;
+  if(exp){r*=1+ease(p)*(.25+k*.12);a=Math.max(0,1-ease(p)*(1.25-k*.05));lw=1.5}
+  else{r*=1-ease(p)*.05*(k+1)/6+(RM?0:Math.sin(t/300+k)*.006);lw=2+ease(p)*2.2}
+  ctx.globalAlpha=a;ctx.strokeStyle=exp?C.flu:C.fun;ctx.lineWidth=lw;ctx.setLineDash(exp?[2,7]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
+ ctx.setLineDash([]);ctx.globalAlpha=1;txt(L.d1.me,cx,cy,C.ink,"800 22px Manrope, system-ui");
+ bottom(exp?L.d1.exp:L.d1.idea,exp?C.flu:C.fun)},
+// 2 timeline
+(W,H,t)=>{const sel=st.v||"all";const x0=36,x1=W-36,y=H*.5;const yr=v=>x0+(v-1880)/(2015-1880)*(x1-x0);
+ ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ [1900,1950,2000].forEach(v=>{txt(String(v),yr(v),y+16,C.mut,"500 12.5px Commissioner, system-ui")});
+ L.tl.forEach((p,j)=>{const [v,name,kind]=p;const x=yr(v);const col=kind==="s"?C.flu:kind==="lit"?C.fun:kind==="q"?C.mut:C.cob;
+  const on=sel==="all"||(sel==="lit"&&(kind==="lit"||kind==="s"||kind==="q"))||(sel==="ther"&&kind==="ther");
+  ctx.globalAlpha=on?1:.18;const lv=p[3];const up=lv<0;const ly=y+lv*36;
+  ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,ly+(up?10:-10));ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,kind==="s"?9:6,0,7);ctx.fill();
+  const al=x<W*.2?"left":x>W*.8?"right":"center";txt(name,x,ly,col,(kind==="s"?"800 15px":"700 13.5px")+" Manrope, system-ui",al);
+  txt(String(v),x,ly+(up?-16:16),C.mut,"500 12px Commissioner, system-ui",al);ctx.globalAlpha=1});
+ bottom(L.d2.cap,C.mut)},
+// 3 pincers
+(W,H,t)=>{const d=!!st.d,l=!!st.l;const both=d&&l;const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.36;const p=ease(prog(1400));
+ const open=both?.05+.95*(1-p):(d||l)?.55:1;
+ const jw=(sx,on,col,lab)=>{const g=on?open:1;const r=R*.75;const xe=cx+sx*(R*.3+g*R*.55);const ccx=xe-sx*r;ctx.strokeStyle=on?col:C.line;ctx.lineWidth=on?7:3;ctx.lineCap="round";
+  ctx.beginPath();if(sx<0)ctx.arc(ccx,cy,r,Math.PI-.75,Math.PI+.75);else ctx.arc(ccx,cy,r,-.75,.75);ctx.stroke();ctx.lineCap="butt";
+  txt(lab,xe,cy-R*.85,on?col:C.mut,"800 16px Manrope, system-ui")};
+ jw(-1,d,C.fun,L.d3.death);jw(1,l,C.cob,L.d3.life);
+ let rr=R*.28,col=C.ink,alpha=1;
+ if(both){rr*=1-p*.6;alpha=1-p*.8}
+ if(d&&!l){col=C.fun}
+ ctx.globalAlpha=alpha;ctx.fillStyle="#1a2338";ctx.beginPath();const wob=(l&&!d&&!RM)?Math.sin(t/180)*rr*.08:0;ctx.ellipse(cx+wob,cy,rr,rr*.85,0,0,7);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=d&&!l?4:2;ctx.stroke();
+ txt(L.d3.ctrl,cx+wob,cy,C.ink,"700 13px Manrope, system-ui");ctx.globalAlpha=1;
+ if(both){for(let k=0;k<26;k++){const a=k*2.39,dd=rr+p*R*.7*((k%5)/5+.3);ctx.fillStyle=C.flu+"aa";ctx.globalAlpha=1-p*.7;ctx.beginPath();ctx.arc(cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*.8,2.2,0,7);ctx.fill()}ctx.globalAlpha=1}
+ bottom(both?L.d3.both:d?L.d3.donly:l?L.d3.lonly:L.d3.none,both?C.flu:d?C.fun:l?C.cob:C.mut)},
+// 4 exo / endo
+(W,H,t)=>{const k=(st.r??20)/100;const cx=W/2,cy=H/2-8,m=Math.min(W,H)*.4;
+ const exoA=Math.max(.08,1-Math.max(0,k-.15)/.4),endoA=Math.max(.08,1-Math.max(0,k-.55)/.35),ctlA=k>=.98?.12:1;
+ ctx.globalAlpha=exoA;ctx.strokeStyle=C.cob;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,m,0,7);ctx.stroke();txt("exo",cx,cy-m-14,C.cob,"800 15px Manrope, system-ui");
+ ctx.globalAlpha=endoA;ctx.strokeStyle=C.fun;ctx.beginPath();ctx.arc(cx,cy,m*.5,0,7);ctx.stroke();txt("endo",cx,cy-m*.5-14,C.fun,"800 15px Manrope, system-ui");
+ const b=st.bear||0;for(let j=0;j<b;j++){const a=j*2.4+(RM?0:t/2000),rr=m*.18+((j*37)%100)/100*m*.26;ctx.globalAlpha=Math.min(endoA+.3,1);ctx.fillStyle="#f4f6fa";ctx.beginPath();ctx.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,4,0,7);ctx.fill()}
+ ctx.globalAlpha=ctlA;ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();txt(L.d4.ctl,cx,cy+20,C.ink,"600 13px Commissioner, system-ui");ctx.globalAlpha=1;
+ if(b)txt(L.d4.bear.replace("N",b),cx,cy+m+18,"#f4f6fa","600 13px Commissioner, system-ui");
+ bottom(k>=.98?L.d4.end:k>.55?L.d4.endo:k>.15?L.d4.exo:L.d4.none,k>=.98?C.flu:k>.55?C.fun:k>.15?C.cob:C.mut)},
+// 5 control vs authorship
+(W,H,t)=>{const k=(st.r??40)/100;const full=!!st.fully&&k>.9;const bw=Math.min(110,W*.18),base=H-60,top=40,hh=base-top;
+ const bars=[[L.d5.ctl,1-k,C.fun],[L.d5.auth,full?.04:.82,C.flu]];
+ bars.forEach((b,j)=>{const x=W/2+(j?1:-1)*bw*1.1-bw/2;ctx.fillStyle="#ffffff0a";ctx.fillRect(x,top,bw,hh);ctx.fillStyle=b[2];ctx.fillRect(x,base-hh*b[1],bw,hh*b[1]);txt(b[0],x+bw/2,base+18,b[2],"800 15px Manrope, system-ui")});
+ bottom(full?L.d5.full:k>.9?L.d5.done:L.d5.mid,full?C.fun:k>.9?C.flu:C.mut)},
+// 6 storozh / amand
+(W,H,t)=>{const am=st.v==="a";const cx=W/2,cy=H/2-10,R=Math.min(W,H)*.3;const p=ease(prog(1200));const o=am?p:1-p*0;
+ const open=am?.25+.75*p:.25;ctx.fillStyle="#1a2338";ctx.beginPath();ctx.ellipse(cx,cy,R*1.4,R*open,0,0,7);ctx.fill();ctx.strokeStyle=am?C.flu:C.fun;ctx.lineWidth=2;ctx.stroke();
+ const sx=am?0:(RM?0:Math.sin(t/700)*R*.8);ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,R*1.4,R*open,0,0,7);ctx.clip();
+ const g=ctx.createRadialGradient(cx+sx,cy,2,cx+sx,cy,R*.6);g.addColorStop(0,am?"#5b8f4a":"#8c4a3d");g.addColorStop(1,"#0a0e17");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx+sx,cy,R*.6,0,7);ctx.fill();
+ ctx.fillStyle="#04060b";ctx.beginPath();ctx.arc(cx+sx,cy,am?R*.28:R*.1,0,7);ctx.fill();ctx.restore();
+ if(am){for(let j=0;j<8;j++){const a=j/8*6.283+.2,r1=R*1.9,r2=R*1.05;const q=Math.min(1,p*1.4);ctx.strokeStyle=C.flu+"88";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.62);ctx.lineTo(cx+Math.cos(a)*(r1-(r1-r2)*q),cy+Math.sin(a)*(r1-(r1-r2)*q)*.62);ctx.stroke()}}
+ txt(am?L.c.am.toUpperCase():L.c.st.toUpperCase(),cx,cy-R-30,am?C.flu:C.fun,"800 24px Manrope, system-ui");
+ bottom(am?L.d6.a:L.d6.s,am?C.flu:C.fun)},
+// 7 monument / signature
+(W,H,t)=>{const sig=st.v!=="mon";const p=prog(1);const cy=H/2-10;const now=performance.now();
+ if(!sig){const bw=Math.min(260,W*.5),bh=H*.42,x=W/2-bw/2,y=cy-bh/2;ctx.fillStyle="#232c40";ctx.fillRect(x,y,bw,bh);ctx.strokeStyle=C.fun;ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);
+  txt(L.c.am.toUpperCase(),W/2,cy-10,C.ink,"800 26px Manrope, system-ui");txt(L.d7.fixed,W/2,cy+22,C.mut,"500 13px Commissioner, system-ui");
+  for(let j=0;j<10;j++){const ph=((now/2400+j/10)%1);const side=j%2?1:-1;const d=ph<.5?ph*2:2-ph*2;const xx=W/2+side*(W*.48-(W*.48-bw/2-10)*d),yy=y+bh*((j*0.13)%1);ctx.fillStyle=[C.cob,C.flu,C.fun][j%3];ctx.beginPath();ctx.arc(RM?W/2+side*(bw/2+30):xx,yy,5,0,7);ctx.fill()}
+  bottom(L.d7.mon,C.fun)}
+ else{const x0=30,x1=W-30;const span=RM?1:((now-t0)/14000)%1;const len=(x1-x0)*(.35+.6*span);ctx.strokeStyle=C.flu;ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();
+  for(let x=0;x<=len;x+=2){const yy=cy+Math.sin(x/11)*8*Math.sin(x/53)+Math.sin(x/4.3)*2;x?ctx.lineTo(x0+x,yy):ctx.moveTo(x0,yy)}ctx.stroke();ctx.lineCap="butt";
+  ctx.fillStyle=C.flu;ctx.beginPath();ctx.arc(x0+len,cy+Math.sin(len/11)*8*Math.sin(len/53),5+(RM?0:Math.sin(now/200)*1.5),0,7);ctx.fill();
+  txt(L.d7.title,W/2,cy-54,C.ink,"800 17px Manrope, system-ui");
+  for(let j=0;j<12;j++){const xx=x0+((j*0.083+.04)*(x1-x0));if(xx>x0+len)continue;const yy=cy+(j%2?1:-1)*(36+(j%3)*14);const col=[C.cob,C.fun,"#b18cff","#5fd4c4"][j%4];ctx.strokeStyle=col+"66";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx,cy);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(xx,yy,4.5,0,7);ctx.fill()}
+  txt(L.d7.readers,W/2,cy+96,C.mut,"500 13px Commissioner, system-ui");bottom(L.d7.sig,C.flu)}},
+// 8 open
+(W,H,t)=>{const n=L.d8.length,cols=[C.flu,C.cob,C.fun,C.gold];const w=W/ (W<560?2:4);const rows=W<560?2:1;
+ L.d8.forEach((s,k)=>{const cx=(k%(4/rows))*w+w/2,cy=rows===1?H*.45:H*(.27+.42*Math.floor(k/2));const r=Math.min(w*.32,H*(rows===1?.2:.13));const a0=(RM?0:t/3000)+k;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>txt(ln,cx,cy+r+20+j*17,cols[k],"700 13px Manrope, system-ui"))});
+ bottom(L.d8cap,C.mut)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>

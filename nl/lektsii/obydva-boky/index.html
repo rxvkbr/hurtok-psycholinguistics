@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beide kanten</title>
+<meta name="claude:search" content="Interactieve lezing “Beide kanten” in de stijl van een cursus oogheelkunde: donkere achtergrond van een spleetlamp, Snellenkaart als navigatie. Tien scènes met interactieve figuren: karaoke en het vierkant van vier lagen, Billie Holiday “Lady in Satin”, Nina Simone in Montreux (“Stars”, “Feelings”), Joni Mitchell “Both Sides Now”, aandachtstijd, karaoke als methode. Voor de opname van de videolezing, met de volledige tekst onder elke scène.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Hetzelfde spleetlampsysteem als lezingen 1-4. Lezing 5: tien scènes, een kaart met de karaoke-opname, geen roze stemming. */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d);letter-spacing:-.01em}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:22ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.pair{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#0e1526;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px}
+.pair b{font:800 20px var(--f-d)}
+.pair span{font-size:13px;color:var(--mut)}
+.pair[aria-pressed=true] b{color:var(--fun)}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--f-b);background:#0e1526;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.out{background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;line-height:1.7;min-height:60px}
+.out mark{border-radius:4px;padding:0 3px;color:#0a0e17}
+.out mark.z{background:var(--fun)}
+.out mark.o{background:var(--flu)}
+.out mark.n{background:var(--cob)}
+.verdict{font:700 17px var(--f-d);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.key.read{border-color:#c8f03c55;background:#141c12}
+.key.read h2{color:var(--flu)}
+.poem{font-style:italic;color:var(--ink)!important;margin-bottom:8px!important}
+.key a{color:var(--flu)}
+
+.rec button{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000 center/cover;cursor:pointer;position:relative;margin:8px 0 10px}
+.rec button::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#fff;text-shadow:0 2px 14px #000}
+.rec iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:8px 0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Kring voor Normopsycholinguïstiek</a><small>Lezing: beide kanten</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Pijltjes <kbd>←</kbd> <kbd>→</kbd> bladeren door de scènes, <kbd>T</kbd> opent de tekst van de lezing.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">De scène: karaoke</h1></div>
+    <div class="nav"><button id="prev" aria-label="Vorige scène">←</button><button id="next" aria-label="Volgende →">Volgende →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Figuur van de scène"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Tekst van de lezing bij deze scène</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+const TEXT={"0": ["Deze lezing begon niet met een tekst, maar met een willekeurige karaokesessie. Drie liedjes achter elkaar: “Both Sides Now” van Joni Mitchell in de orkestversie uit 2000, en twee liedjes uit het optreden van Nina Simone in Montreux in 1976, “Stars” en “Feelings”. Toen de opname afgelopen was, bleef ik achter met het gevoel dat er in deze drie liedjes één lichte lezing schuilgaat, over het leven en over hoe we het waarnemen.", "Het thema is dit. Er zijn zangeressen die een lange weg hebben afgelegd van een begin tot een zeker punt, en die de diepte hebben leren kennen van zowel roem en succes als van wat erachter schuilgaat: eenzaamheid, en het niet-weten of het allemaal echt is of niet. Later kwam er bij de drie liedjes een vierde paar, van Billie Holidays album “Lady in Satin”, en zo ontstond het vierkant.", "Deze liedjes zing ik al jaren privé, voor mezelf. In 2025 nam ik “Stars” en “Feelings” op voor mijn kanaal en barstte ik tijdens de opname in tranen uit. Ook deze keer kwamen de tranen een paar keer dichtbij, maar show must go on. De scène van deze lezing is dus zelf al “beide kanten”: hetzelfde zingen, maar een andere positie van wie er zingt. De karaoke-opname waarmee alles begon en mijn eerste openbare uitvoering van “Stars” staan op de pagina van de lezing.", "De hoofdthese van de lezing is deze. Licht is hier niet het tegendeel van duisternis. Licht betekent beide kanten zien, de roem en wat erachter ligt, de eenzaamheid en de twijfel “is dit allemaal echt”, en toch verder zingen. Vier lagen van het vierkant, drie zangeressen, chronologisch van Billie in 1958 tot Joni in 2022. Elk van hen keert terug naar een lied vanaf de kant waarnaar ze in haar jeugd alleen kon raden. In het apparaat van de Kring is dit precies de norm: de vrije beweging van δ tussen −1 en 1, geen zuiver plus.", "De waarborg is dezelfde als altijd. Dit is mijn interpretatie van vier uitvoeringen, geen biografisch oordeel over de zangeressen. Diagnoses komen er hier niet. Songteksten zijn auteursrechtelijk beschermd, daarom citeer ik ze kort."], "1": ["De derde cyclus ging van donkerder naar lichter. Lezing 2 ging over de drempel en de naad. Lezing 3 sprak over controle en auteurschap en gaf een formule waarop ik nog terugkom: een handtekening, geen monument. Lezing 4 ging over de vader die met aandacht speelt en deelt.", "Deze lezing staat na de deling. Als de vader leert waar je moet kijken, dan is de vraag nu een andere: hoe neem je het leven waar wanneer je al beide kanten ervan ziet. Het is de eerste lichte lezing van de cyclus, en ze is licht niet omdat er geen pijn in zit, maar omdat de pijn er niet het laatste woord heeft."], "2": ["Billie Holiday nam “Lady in Satin” op van 19 tot 21 februari 1958, met een orkest in een arrangement van Ray Ellis. Het album verscheen in juni van datzelfde jaar. Ze was 42; haar stem was al dun en hees geworden, maar de frasering bleef van haarzelf. Ze vroeg om een album dat mooi en teder zou zijn, met een kussen van strijkers onder de stem. De zomer daarop, in juli 1959, was Billie er niet meer.", "Uit dit album neem ik een paar liedjes: “I'm a Fool to Want You” (Sinatra, Herron, Wolf) en “Glad to Be Unhappy” (Rodgers en Hart). Volgens de herinnering van Ray Ellis huilde Billie bij het terugluisteren van “I'm a Fool to Want You”.", "Hier staan de twee kanten niet tussen twee opnames, maar in één regel. “I'm a fool to want you”, en toch wil ik je. “Glad to be unhappy”: blijdschap en ongeluk in één titel. Billie is de oudste laag van het vierkant, ouder dan Nina en Joni, en daarom begint de lezing bij haar. Uit deze laag blijkt dat “beide kanten” geen uitvinding is van latere zangeressen. Haar tranen bij het terugluisteren rijmen op mijn tranen bij de opname van 2025: wie zingt, hoort zichzelf vanaf de andere kant.", "Een Oekraïense tegenhanger van deze paradox bestaat al lang. Lesja Oekrajinka schrijft in “Contra spem spero”: “Без надії сподіваюсь” (“Zonder hoop hoop ik”). Dezelfde paradox in één regel als bij Billie: weten en toch willen, geen hoop hebben en toch hopen.", "Op dit punt in de lezing zing ik beide liedjes van Billie live. Zo komt de karaoke waarover ik in §7 spreek de lezing zelf binnen, en hoort de luisteraar beide kanten in één regel met een levende stem, niet alleen op een opname."], "3": ["Janis Ian bracht “Stars” uit in 1974, toen ze iets over de twintig was. Het is een lied over de prijs van roem en over hoe kort die duurt, door een jonge songschrijfster vooruit geschreven, alsof het ging over iets wat nog moest gebeuren. Het origineel van Janis vind ik ook heel mooi, maar Nina is Nina, een aartsgodin.", "Nina Simone zingt “Stars” in Montreux op 3 juli 1976. Ze is 43, en het is haar eerste optreden op het festival sinds 1968. Ze gaat zelf aan de piano zitten, herschrijft het lied voor zichzelf en voegt eigen regels toe, waaronder een vermelding van Janis Joplin. Diezelfde avond, terwijl ze het heeft over illegale opnames van haar concerten, gooit ze eruit: “everybody took a chunk of me”. Iedereen heeft een stuk van mij afgescheurd.", "De these van deze paragraaf: de jonge schrijfster voorziet, de oudere vertolkster bevestigt. Janis geeft het lied zijn vooruitziendheid, en dat is geen “zwakkere versie”. Maar het middelpunt ligt hier bij Nina, want zij beleeft dit lied vanaf de kant waarnaar het lied alleen kon raden.", "Hier introduceer ik voor het eerst een werkdefinitie van een term die onlangs in de Kring is verschenen: увагочас (uvahochas), aandachtstijd. Aandachtstijd is tegelijk een maat en een munt. Je meet ermee hoeveel aandacht en tijd iemand kan geven, en je betaalt er ook mee. Roem is een markt van aandachtstijd, en die heeft twee kanten, exo et endo. Exo: anderen nemen jouw aandachtstijd in stukken, zoals bij Nina, “everybody took a chunk of me”. Endo: voor jezelf blijft er te weinig van over, en daaruit komt eenzaamheid midden in een menigte. Dit is een werkdefinitie, geen volledige. De volledige wordt een aparte lezing.", "De Oekraïense tegenhanger komt hier van Skovoroda, in de woorden die hij voor zijn graf naliet: “Світ ловив мене, та не спіймав” (“De wereld probeerde mij te vangen, maar ving mij niet”). Roem is precies de wereld die vangt. Nina is niet voor die wereld gevlucht; ze stond er middenin, op het podium. Maar ook zij liet zich niet helemaal vangen: het lied dat haar gegeven werd, nam ze voor zichzelf."], "4": ["“Feelings” van Morris Albert uit 1974 is een sentimentele hit, een lied dat verkocht wordt met kant-en-klare gevoelens erin. Diezelfde avond in Montreux stopt Nina midden in het lied en zegt dat ze niet gelooft in de omstandigheden die een situatie hebben geschapen die om zo’n lied vroeg: “I do not believe the conditions that produced a situation that demanded a song like that”.", "Het lijkt me dat Nina hier doet wat in het apparaat van de Kring bij λ hoort, de as van de lezer. De gevoelens die haar kant-en-klaar verkocht werden, houdt ze aan en leest ze. De onderbreking midden in het lied is een teruggave van het auteurschap van het gevoel. En dat is het eerste antwoord op de vraag “is dit allemaal echt”: geen vlucht uit het lied, maar een controle midden erin. En na de controle zingt ze verder.", "Zo vormen “Stars” en “Feelings” in Montreux een paar. In het eerste lied neemt Nina het lied van een ander over roem voor zichzelf. In het tweede weigert ze het lied dat haar gegeven werd, en toch verlaat ze het podium niet."], "5": ["Joni Mitchell schrijft “Both Sides Now” toen ze iets over de twintig was. Judy Collins neemt het lied als eerste op, in 1967, en Joni zet het zelf op haar album “Clouds” uit 1969. Het is het lied van een jonge vrouw die van beide kanten naar de wolken, naar de liefde en naar het leven heeft gekeken, en tot de conclusie kwam dat ze het leven eigenlijk helemaal niet kent.", "In 2000, op haar 56e, zingt Joni het lied opnieuw met het orkest van Vince Mendoza op het album “Both Sides Now”. Het album is een cyclus van liedjes over relaties, van flirt tot teleurstelling en aanvaarding, en “Both Sides Now” staat er als laatste op. De regel dat ze het leven niet kent, klinkt in de jeugd als een vermoeden en op haar 56e als een balans. Dezelfde regel, maar nu vanaf de andere kant.", "En er is een derde keer. In juli 2022, op het festival in Newport, komt Joni, inmiddels 78, weer het podium op. Het is haar eerste grote openbare optreden na het aneurysma van 2015, en ze zingt opnieuw “Both Sides Now”, nadat ze opnieuw gitaar heeft leren spelen.", "De these van deze paragraaf: hetzelfde lied, dezelfde handtekening, maar een andere positie van wie er zingt. Dit is een handtekening, geen monument, en hier reikt lezing 5 de hand aan lezing 3. Een monument blijft onveranderd staan, een handtekening wordt opnieuw gezet, en elke keer is ze een beetje anders. Joni staat als laatste in het vierkant, dus de lezing eindigt met het licht van Newport: op haar 78e zingt ze dit lied weer.", "De Oekraïense tegenhanger voor deze paragraaf wordt al lang gezongen als een volksliedje: “Два кольори” (“Twee kleuren”) van Dmytro Pavlytsjko en Oleksandr Bilasj, 1964. Rood is in dit lied de liefde en zwart het verdriet, en beide kleuren lopen in één draad over één hemd. Beide kanten van één draad, zoals bij Joni."], "6": ["Twijfel aan de werkelijkheid na roem en succes is niet per se een symptoom. Voor wie beide kanten heeft gezien, is het een normale vraag van waarneming. Het lichte deel is dat de vraag het lied niet opheft: je kunt ermee zingen. Ik benadruk het: geen diagnoses voor de zangeressen. Hun twijfel lees ik als een positie, niet als een ziekte.", "Ik heb een vers voorbeeld. Vandaag liep ik bij de gemeente tegen een tegenslag aan. Daarna wikkelde ik me in een deken, sliep ik een beetje, en het ebde weg. Het lijkt me dat “roem/succes” net zo voelt: “okay, yay, and what's next?” Geen triomf en geen catastrofe, maar een rustig “verder”.", "Vandaar de these van deze paragraaf. Vanaf de andere kant wegen succes en mislukking minder dan ze beloofden. Juist daarom kun je verder zingen. Billie, Nina en Joni zagen het allebei, en geen van hen bleef bij “echt” staan als bij een vonnis. Ze maakten er een vraag van die je kunt zingen."], "7": ["Het lied van een ander zingen betekent niet dat je het je toe-eigent. Het is een pasbeurt. Ik pas met mijn eigen stem de ervaring van een ander met beide kanten, en mijn stem wordt getuige van die ervaring, dat wil zeggen σ. Hier ligt het verband met lezing 4: de aandacht die je aan een lied geeft, en wat het lied je teruggeeft. In deze lezing blijft de methode niet alleen op een opname: Billie klinkt live midden in de lezing, in §2.", "Over het podium kan ik alleen mijn eigen ervaring geven. Als tiener, toen ik op de muziekschool zat, waren openbare optredens, zoals het academisch concert, mijn grootste angst. Ik maakte altijd fouten, werd nog zenuwachtiger, en alles liep in het honderd. Mijn geweldige leraressen begrepen alles en keken erdoorheen, maar voor mij als kind was dat het pijnlijkste: performance anxiety.", "Die angst is nergens heen gegaan, want het is een diep mechanisme. Maar sinds 2018 zing ik regelmatig in virtuele karaoke en ben ik zo aan mijn stem gewend geraakt dat ik er niet meer van cringe. Met de jaren ging het geleidelijk beter.", "En toen kwam mijn eerste jamsessie met een band, en ik zong volkomen vrij, alsof niets meer mijn keel, mijn stembanden, mijn tong of mijn lippen vasthield. De “nijptang” van de angst was weg. Ik beleefde toen waarschijnlijk mijn grootste catharsis, al besefte ik dat niet op het moment zelf, maar pas iets later. De mensen om me heen waren verrukt over hoe mooi ik zong en hoe bijna virtuoos ik speelde. En ik zag in mijn eigen coördinatenstelsel alleen fouten en “onnauwkeurigheden”.", "Daarom komt de these van deze paragraaf weer neer op exo et endo, maar nu van de kunstenaar zelf. Van binnenuit ziet de kunstenaar altijd de hele eigen δ en klampt zich alleen vast aan wat buiten de grenzen ervan gaat: aan fouten of juist aan onverwachte successen. Voor de luisteraar is dit innerlijke proces onzichtbaar, want de luisteraar is juist getuige doordat die de bezigheid van de kunstenaar van buitenaf waarneemt.", "Dezelfde kloof is te horen bij Billie, die huilde bij het terugluisteren van een opname die voor anderen een klassieker werd, en bij Joni, die voor de tweede keer een lied leerde spelen dat de wereld al lang uit het hoofd kende. De twee kanten zijn hier deze: de innerlijke δ van de vertolker en de uiterlijke σ van de getuige."], "8": ["De werkformule van de lezing is deze: licht is gelijk aan beide kanten plus verder zingen.", "Vier lagen van het vierkant, chronologisch. Billie in 1958: een lied waarin beide kanten al in één regel staan. Nina in 1976, “Stars”: het lied van een ander over de prijs van roem, dat ze voor zichzelf neemt. Nina op dezelfde avond, “Feelings”: een lied dat ze midden in het zingen weigert, zonder het podium te verlaten. Joni in 2000 en 2022: haar eigen lied, waarnaar ze terugkeert vanaf de andere kant.", "De lezing eindigt ermee dat Joni op haar 78e weer zingt. Niet omdat ze het antwoord vond op de vraag “is dit allemaal echt”, maar omdat de vraag haar niet meer belet te zingen."], "9": ["Ten eerste: aandachtstijd. In §3 klinkt het voor het eerst als werkdefinitie, een maat en een munt, exo et endo. De volledige definitie bewaar ik voor een aparte lezing.", "Ten tweede: de kloof tussen de innerlijke δ van de vertolker en de uiterlijke σ van de getuige uit §7. Kan die ooit gesloten worden, of is die juist de voorwaarde van het podium? Ik neig naar het tweede, maar ik noteer het als een open vraag."], "sign": "Andrew Amand, Mentrum, Amsterdam, Nederland, december 2026"};
+const L={"open": "Open", "S": [{"o": "K", "t": "De scène: karaoke", "cap": "Schakel om: de drie karaokeliedjes, of het vierkant dat eruit groeide.", "side": [["De vraag van de lezing", "Hoe neem je het leven waar wanneer je beide kanten ervan ziet: roem en succes, en daarachter eenzaamheid en de twijfel “is dit allemaal echt”?"], ["These", "Licht is hier niet het tegendeel van duisternis. Licht betekent beide kanten zien en toch verder zingen. In het apparaat van de Kring is dit de norm: de vrije beweging van δ tussen −1 en 1, geen zuiver plus.", "second"], ["Waarborg", "Dit is mijn interpretatie van vier uitvoeringen, geen biografisch oordeel over de zangeressen. Geen diagnoses; songteksten citeer ik kort.", "warn"]]}, {"o": "CY", "t": "Waar we zijn in cyclus III", "cap": "Cyclus III gaat van donkerder naar lichter. Lezing 5 staat na de deling.", "side": [["Na de deling", "De vader uit lezing 4 leert waar je moet kijken. Nu is de vraag een andere: hoe neem je het leven waar wanneer je al beide kanten ervan ziet."], ["Waarom licht", "Ze is licht niet omdat er geen pijn in zit, maar omdat de pijn er niet het laatste woord heeft.", "second"]]}, {"o": "BHL", "t": "Lady in Satin: de oudste laag van het vierkant", "cap": "Beide helften van een regel komen samen in één cirkel. Schakel tussen de liedjes of de Oekraïense tegenhanger.", "side": [["Live", "Op dit punt in de lezing zing ik beide liedjes van Billie live: “I'm a Fool to Want You” en “Glad to Be Unhappy”.", "read"], ["Billie Holiday, 1958", "Opgenomen van 19 tot 21 februari 1958, arrangement van Ray Ellis, verschenen in juni. Ze was 42, de stem dun en hees, de frasering van haarzelf. Bij het terugluisteren van “I'm a Fool to Want You” huilde ze, zo herinnerde Ellis zich. In juli 1959 was ze er niet meer."], ["Lesja Oekrajinka", "“Contra spem spero”: “Zonder hoop hoop ik”. Dezelfde paradox in één regel: weten en toch willen.", "second"]]}, {"o": "STR", "t": "Stars: het lied van een ander over de prijs van roem", "cap": "Verschuif de schuifregelaar voor roem: anderen nemen aandachtstijd in stukken (exo), en voor jezelf blijft minder over (endo).", "side": [["Aandachtstijd: een werkdefinitie", "Een maat en een munt tegelijk: je meet ermee hoeveel aandacht en tijd iemand kan geven, en je betaalt ermee. Roem is een markt van aandachtstijd. De volledige definitie wordt een aparte lezing.", "second"], ["Nina Simone, Montreux, 3 juli 1976", "Ze is 43, haar eerste optreden op het festival sinds 1968. Ze gaat aan de piano zitten, herschrijft het lied van Janis Ian uit 1974 voor zichzelf en voegt regels toe over Janis Joplin. Diezelfde avond: “everybody took a chunk of me”."], ["Skovoroda", "“De wereld probeerde mij te vangen, maar ving mij niet”. Roem is de wereld die vangt. Nina stond er middenin, maar het lied dat haar gegeven werd, nam ze voor zichzelf."]]}, {"o": "FLG", "t": "Feelings: een stop midden in het lied", "cap": "Schakel om: een lied met kant-en-klare gevoelens, of Nina die er midden in stopt en verder zingt.", "side": [["De stop", "Midden in “Feelings” van Morris Albert zegt Nina: “I do not believe the conditions that produced a situation that demanded a song like that”."], ["λ, de as van de lezer", "De gevoelens die haar kant-en-klaar verkocht werden, houdt ze aan en leest ze. De onderbreking geeft het auteurschap van het gevoel terug. Een eerste antwoord op “is dit allemaal echt”: geen vlucht uit het lied, maar een controle midden erin.", "second"], ["Het paar uit Montreux", "In “Stars” neemt Nina het lied van een ander voor zichzelf. In “Feelings” weigert ze het lied dat haar gegeven werd en verlaat ze toch het podium niet."]]}, {"o": "JNIM", "t": "Both Sides Now: hetzelfde lied vanaf de andere kant", "cap": "Schakel tussen de jaren: dezelfde regel als vermoeden, als balans en als opnieuw zingen.", "side": [["Drie keer", "“Clouds”, 1969, iets over de twintig. Het album uit 2000 met het orkest van Vince Mendoza, op haar 56e, het lied als laatste. Newport, juli 2022, op haar 78e: haar eerste grote optreden na het aneurysma van 2015, de gitaar opnieuw geleerd."], ["Een handtekening, geen monument", "Hier reikt lezing 5 de hand aan lezing 3. Een monument blijft onveranderd staan; een handtekening wordt opnieuw gezet, en elke keer is ze een beetje anders.", "second"], ["“Twee kleuren”", "Pavlytsjko en Bilasj, 1964: rood is de liefde, zwart het verdriet, en beide kleuren lopen in één draad over één hemd."]]}, {"o": "ECHT", "t": "“Is dit allemaal echt”", "cap": "Schakel van kant: aan deze kant laten succes en mislukking de weegschaal schommelen; aan de andere kant wegen ze minder dan ze beloofden.", "side": [["Geen symptoom", "Voor wie beide kanten heeft gezien, is twijfel aan de werkelijkheid een normale vraag van waarneming. De vraag heft het lied niet op: je kunt ermee zingen."], ["Een vers voorbeeld", "Een tegenslag bij de gemeente, een deken, een beetje slaap, en het ebde weg. Zo voelt roem ook: “okay, yay, and what's next?”", "second"], ["Geen diagnoses", "De twijfel van de zangeressen lees ik als een positie, niet als een ziekte.", "warn"]]}, {"o": "KRKE", "t": "Karaoke als methode", "cap": "Schakel om: van binnenuit ziet de vertolker de hele eigen δ; de getuige buiten hoort een heel lied.", "side": [["Een pasbeurt", "Het lied van een ander zingen is het je niet toe-eigenen. Ik pas met mijn eigen stem de ervaring van een ander met beide kanten, en de stem wordt getuige, dat wil zeggen σ."], ["Van het podium", "Muziekschool en academische concerten als mijn grootste angst: performance anxiety. Virtuele karaoke sinds 2018. De eerste jamsessie met een band: de “nijptang” van de angst was weg, de mensen waren verrukt, en ik zag alleen fouten en “onnauwkeurigheden”."], ["Exo et endo van de kunstenaar", "Van binnenuit ziet de kunstenaar de hele eigen δ en klampt zich vast aan wat erbuiten gaat: fouten of onverwachte successen. De getuige buiten ziet dit proces niet.", "second"]]}, {"o": "LCHT", "t": "Samenvatting", "cap": "De werkformule en de vier lagen van het vierkant, chronologisch.", "side": [["Formule", "Licht is gelijk aan beide kanten plus verder zingen."], ["Het einde van de lezing", "Op haar 78e zingt Joni weer. Niet omdat ze het antwoord vond op “is dit allemaal echt”, maar omdat de vraag haar niet meer belet te zingen.", "second"]]}, {"o": "?", "t": "Wat ik open laat", "cap": "Twee open vragen. Ik noteer ze; ik sluit ze niet.", "side": [["Aandachtstijd", "Er is een werkdefinitie; de volledige wordt een aparte lezing."], ["δ en σ", "Kan de kloof tussen de innerlijke δ van de vertolker en de uiterlijke σ van de getuige gesloten worden? Ik neig ernaar dat die juist de voorwaarde van het podium is.", "second"]]}], "c": {"tri": "Drie liedjes", "sq": "Het vierkant", "fool": "Fool to Want You", "glad": "Glad to Be Unhappy", "contra": "Lesja Oekrajinka", "fame": "Roem", "sold": "Zoals het verkocht wordt", "nina": "Zoals Nina het zingt", "y69": "1969", "y00": "2000", "y22": "2022", "here": "Deze kant", "there": "De andere kant", "inn": "Binnen: δ", "out": "Buiten: σ"}, "stars": {"h": "De eerste “Stars”", "id": "qPziZuE9vqA", "play": "Speel de eerste uitvoering van “Stars” af", "p": "Mijn eerste openbare uitvoering van “Stars” van Nina Simone."}, "kar": {"h": "De karaoke-opname", "id": "uiDBYUxcgSI", "play": "Speel de karaoke-opname af", "p": "Waar alles begon: “Both Sides Now”, “Stars” en “Feelings” achter elkaar."}, "d0": {"tri": [["Joni", "2000", "flu"], ["Nina · Stars", "1976", "cob"], ["Nina · Feelings", "1976", "fun"]], "sq": [["Billie", "1958", "gold"], ["Nina · Stars", "1976", "cob"], ["Nina · Feelings", "1976", "fun"], ["Joni", "2000 · 2022", "flu"]], "ctri": "Drie liedjes uit één karaokesessie", "csq": "Het vierkant: vier lagen, chronologisch van Billie tot Joni"}, "d1": ["Lezing 1 · Psychoneurale specificiteit", "Lezing 2 · Drempel en naad", "Lezing 3 · De wachter en degene die bemind wordt", "Lezing 4 · Degene die verdeelt", "Lezing 5 · Beide kanten"], "d1cap": "De eerste lichte lezing van de cyclus", "d2": {"fool": ["I'm a fool", "to want you", "Billie Holiday, “Lady in Satin”, 1958"], "glad": ["Glad", "to be unhappy", "Billie Holiday, “Lady in Satin”, 1958"], "contra": ["Zonder hoop", "hoop ik", "Lesja Oekrajinka, “Contra spem spero”"]}, "d2cap": "Beide kanten in één regel", "d3": {"endo": "mij", "exo": "everybody took a chunk of me", "low": "Aandachtstijd is heel; nog geen roem", "mid": "Exo: anderen nemen aandachtstijd in stukken", "high": "Endo: voor jezelf blijft te weinig over"}, "d4": {"sold": "kant-en-klare gevoelens", "lam": "λ: houdt aan en leest", "on": "en zingt verder", "cs": "Een lied dat verkocht wordt met de gevoelens erin", "cn": "Een controle midden in het lied, geen vlucht eruit"}, "d5": {"st": ["Eén kant: een vermoeden", "Een balans vanaf de andere kant", "Beide kanten, en opnieuw zingen"], "rows": ["1969 · “Clouds”", "2000 · op haar 56e", "2022 · op haar 78e"], "cap": "Dezelfde handtekening, elke keer een beetje anders"}, "d6": {"succ": "succes", "fail": "mislukking", "next": "okay, yay, and what's next?", "chere": "Aan deze kant schommelt de weegschaal", "cthere": "Aan de andere kant wegen beide minder dan ze beloofden"}, "d7": {"lg": ["fout", "meevaller"], "in": "binnen: de hele eigen δ", "out": "buiten: de getuige hoort een lied", "cin": "De kunstenaar klampt zich vast aan wat buiten δ gaat", "cout": "Voor σ is het innerlijke proces onzichtbaar"}, "d8": {"f": [["licht", "flu"], ["=", "mut"], ["beide kanten", "cob"], ["+", "mut"], ["verder zingen", "fun"]], "tl": [[1958, "Billie", "gold"], [1976, "Nina", "cob"], [2000, "Joni", "flu"], [2022, "Joni op 78", "flu"]], "cap": "De vraag belet het zingen niet meer"}, "d9": [["aandachtstijd:", "de volledige definitie"], ["δ en σ:", "de kloof als voorwaarde van het podium?"]], "d9cap": "Genoteerd, niet gesloten"};
+{
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff",gold:"#d4af37"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=L.S,NS=S.length-1;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},raf=0,t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*1.4)}px"><span class="o">${esc(s.o)}</span><span class="t">${i<NS?"§"+i+". ":""}${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const chip=(cls,v,lab,on)=>`<button class="chip ${cls}" data-v="${v}" aria-pressed="${on}">${esc(lab)}</button>`;
+const ctlHTML=[
+()=>chip("","tri",L.c.tri,true)+chip("c","sq",L.c.sq,false),
+()=>"",
+()=>chip("f","fool",L.c.fool,true)+chip("","glad",L.c.glad,false)+chip("c","contra",L.c.contra,false),
+()=>`<label for="r3">${esc(L.c.fame)}</label><input id="r3" type="range" min="0" max="100" value="25">`,
+()=>chip("f","sold",L.c.sold,true)+chip("c","nina",L.c.nina,false),
+()=>chip("c","y69",L.c.y69,true)+chip("","y00",L.c.y00,false)+chip("f","y22",L.c.y22,false),
+()=>chip("f","here",L.c.here,true)+chip("","there",L.c.there,false),
+()=>chip("f","in",L.c.inn,true)+chip("c","out",L.c.out,false),
+()=>"",
+()=>""
+];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent=i<NS?"§"+i:L.open;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ let side=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ if(i===0)side=`<div class="key read"><h2>${esc(L.kar.h)}</h2><div class="rec"><button data-id="${L.kar.id}" aria-label="${esc(L.kar.play)}" style="background-image:url(https://i.ytimg.com/vi/${L.kar.id}/hqdefault.jpg)"></button></div><p>${esc(L.kar.p)} <a href="https://youtu.be/${L.kar.id}">YouTube ↗</a></p></div>`+(L.stars?`<div class="key"><h2>${esc(L.stars.h)}</h2><div class="rec"><button data-id="${L.stars.id}" aria-label="${esc(L.stars.play)}" style="background-image:url(https://i.ytimg.com/vi/${L.stars.id}/hqdefault.jpg)"></button></div><p>${esc(L.stars.p)} <a href="https://youtu.be/${L.stars.id}">YouTube ↗</a></p></div>`:"")+side;
+ $("side").innerHTML=side;
+ $("ctl").innerHTML=ctlHTML[i]();
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ bind(i);t0=performance.now();
+}
+function bind(i){
+ const cs=$("ctl").querySelectorAll(".chip");
+ cs.forEach(b=>b.onclick=()=>{cs.forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("ctl").querySelector("input");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ $("side").querySelectorAll(".rec button").forEach(rb=>rb.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+rb.dataset.id+"?autoplay=1";f.allow="autoplay; encrypted-media; fullscreen";f.allowFullscreen=true;f.title=rb.getAttribute("aria-label");rb.replaceWith(f)});
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function fit(s,x,y,maxW,c,w,sz,fam,al){let z=sz;ctx.font=`${w} ${z}px ${fam}`;while(z>9&&ctx.measureText(s).width>maxW){z-=.5;ctx.font=`${w} ${z}px ${fam}`}txt(s,x,y,c,ctx.font,al)}
+function words(list,x0,y0,maxW,lh,font){ctx.font=font;let x=x0,y=y0;const sp=ctx.measureText(" ").width;const lines=[[]];
+ list.forEach(([w,c])=>w.split(" ").forEach(p=>{const ww=ctx.measureText(p).width;if(x+ww>x0+maxW&&x>x0){x=x0;y+=lh;lines.push([])}lines[lines.length-1].push([p,c,x,y]);x+=ww+sp}));
+ return lines}
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+const prog=(ms)=>RM?1:Math.min(1,(performance.now()-t0)/ms);
+const col=k=>C[k]||k;
+function bottom(s,c){fit(s,cv.clientWidth/2,cv.clientHeight-16,cv.clientWidth-24,c,600,13.5,"Commissioner, system-ui")}
+const draw=[
+// 0 karaoke: three songs -> square of four layers
+(W,H,t)=>{const sq=st.v==="sq";const N=sq?L.d0.sq:L.d0.tri;const p=ease(prog(900));const cx=W/2,cy=H/2-12,R=Math.min(W*.34,H*.34);
+ const ang=sq?[-135,-45,45,135]:[-90,30,150];const pts=N.map((n,k)=>{const a=ang[k]*Math.PI/180;return[cx+Math.cos(a)*R*(sq?1.15:1),cy+Math.sin(a)*R*(sq?.95:1)]});
+ ctx.globalAlpha=p;ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();pts.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();
+ const nr=Math.max(30,Math.min(52,W*.085));
+ N.forEach((n,k)=>{const[x,y]=pts[k];const c=col(n[2]);ctx.fillStyle="#111a2e";ctx.beginPath();ctx.arc(x,y,nr,0,7);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=3;ctx.stroke();
+  fit(n[0],x,y-8,nr*2.1,c,800,14,"Manrope, system-ui");fit(n[1],x,y+10,nr*2.1,C.mut,500,12,"Commissioner, system-ui")});
+ ctx.globalAlpha=1;txt(sq?"4":"3",cx,cy,C.ink,"800 30px Manrope, system-ui");
+ bottom(sq?L.d0.csq:L.d0.ctri,sq?C.flu:C.mut)},
+// 1 cycle III, darker to lighter
+(W,H,t)=>{const n=L.d1.length;const x=Math.max(26,W*.1),y0=40,y1=H-52,dy=(y1-y0)/(n-1);
+ const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,"#2a3854");g.addColorStop(1,C.flu);ctx.strokeStyle=g;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();
+ L.d1.forEach((s,k)=>{const y=y0+k*dy;const last=k===n-1;const lv=k/(n-1);const c=last?C.flu:`rgba(${Math.round(110+lv*110)},${Math.round(125+lv*105)},${Math.round(160+lv*40)},1)`;
+  if(last){const pr=RM?0:(Math.sin(t/500)+1)/2;ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(x,y,16+pr*8,0,7);ctx.fill()}
+  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,last?10:7,0,7);ctx.fill();
+  fit(s,x+22,y,W-x-34,c,last?800:600,last?16:14,last?"Manrope, system-ui":"Commissioner, system-ui","left")});
+ bottom(L.d1cap,C.mut)},
+// 2 Lady in Satin: both sides in one line
+(W,H,t)=>{const v=st.v||"fool";const q=L.d2[v];const p=ease(prog(1100));const cx=W/2,cy=H/2-16,R=Math.min(W*.3,H*.32);const gap=(1-p)*R*.5;
+ [[-1,C.fun,q[0]],[1,C.flu,q[1]]].forEach(([s,c,w])=>{const x=cx+s*gap;ctx.fillStyle=s<0?"#2a1712":"#1c2410";ctx.beginPath();ctx.moveTo(x,cy-R);ctx.arc(x,cy,R,-Math.PI/2,Math.PI/2,s<0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,cy,R,-Math.PI/2,Math.PI/2,s<0);ctx.stroke();
+  fit(w,x+s*R*.47,cy,R*.82,c,800,20,"Manrope, system-ui")});
+ ctx.globalAlpha=p;ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(cx,cy-R-8);ctx.lineTo(cx,cy+R+8);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ fit(q[2],cx,cy+R+26,W-30,C.mut,500,13,"Commissioner, system-ui");
+ bottom(L.d2cap,p>.98?C.flu:C.mut)},
+// 3 Stars: attention-time, chunks taken
+(W,H,t)=>{const k=(st.r??25)/100;const cx=W/2,cy=H/2-14,R=Math.min(W*.3,H*.33);const n=14,taken=Math.round(k*n);
+ for(let j=0;j<n;j++){const a0=j/n*6.2832-Math.PI/2,a1=(j+1)/n*6.2832-Math.PI/2-.03,am=(a0+a1)/2;const off=j<taken?R*(.18+k*.25)+(RM?0:Math.sin(t/600+j)*3):0;
+  const ox=Math.cos(am)*off,oy=Math.sin(am)*off;ctx.fillStyle=j<taken?"#6d93ff33":"#1f2a44";ctx.strokeStyle=j<taken?C.cob:C.line;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx+ox+Math.cos(am)*R*.42,cy+oy+Math.sin(am)*R*.42);ctx.arc(cx+ox,cy+oy,R,a0,a1);ctx.arc(cx+ox,cy+oy,R*.42,a1,a0,true);ctx.closePath();ctx.fill();ctx.stroke()}
+ const core=R*.38*(1-k*.6);ctx.fillStyle=C.flu;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(cx,cy,core,0,7);ctx.fill();ctx.globalAlpha=1;
+ txt(L.d3.endo,cx,cy,"#0a0e17",`800 ${Math.max(10,Math.min(14,core*.42))}px Manrope, system-ui`);
+ if(taken)fit(L.d3.exo,cx,Math.max(14,cy-R-R*(.18+k*.25)-14),W-30,C.cob,700,14,"Manrope, system-ui");
+ bottom(k<.12?L.d3.low:k<.6?L.d3.mid:L.d3.high,k<.12?C.mut:k<.6?C.cob:C.flu)},
+// 4 Feelings: a stop in the middle
+(W,H,t)=>{const nina=st.v==="nina";const x0=28,x1=W-28,cy=H/2-10,A=Math.min(46,H*.14);const xm0=x0+(x1-x0)*.42,xm1=x0+(x1-x0)*.62;const ph=RM?0:t/420;
+ const y=x=>cy+Math.sin((x-x0)/34+ph)*A*(.7+.3*Math.sin((x-x0)/150));
+ ctx.lineWidth=3;ctx.lineCap="round";
+ if(!nina){ctx.strokeStyle=C.fun;ctx.beginPath();for(let x=x0;x<=x1;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();txt(L.d4.sold,W/2,cy-A-30,C.fun,"700 15px Manrope, system-ui")}
+ else{ctx.strokeStyle=C.flu;ctx.beginPath();for(let x=x0;x<=xm0;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();
+  ctx.strokeStyle=C.cob;ctx.setLineDash([2,8]);ctx.beginPath();ctx.moveTo(xm0,y(xm0));ctx.lineTo(xm1,y(xm1));ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=C.flu;ctx.beginPath();for(let x=xm1;x<=x1;x+=2)x===xm1?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();
+  const pr=RM?.5:(Math.sin(t/700)+1)/2;ctx.fillStyle="#6d93ff"+(pr>.5?"33":"22");ctx.fillRect(xm0,cy-A-18,xm1-xm0,A*2+36);
+  fit(L.d4.lam,(xm0+xm1)/2,cy-A-34,Math.max(140,xm1-xm0+80),C.cob,800,15,"Manrope, system-ui");
+  fit(L.d4.on,(xm1+x1)/2,cy+A+30,x1-xm1,C.flu,600,13,"Commissioner, system-ui")}
+ ctx.lineCap="butt";bottom(nina?L.d4.cn:L.d4.cs,nina?C.flu:C.fun)},
+// 5 Both Sides Now: same song, signature again
+(W,H,t)=>{const v=st.v||"y69";const idx={y69:0,y00:1,y22:2}[v];const p=ease(prog(1600));
+ const cx=W/2,cy=Math.max(58,H*.22),s=Math.min(W,H)*.1;const lit=[[1,.12],[1,.55],[1,1]][idx];
+ const cloud=()=>{ctx.beginPath();[[-1.1,.25,.75],[-.4,-.25,1],[.5,-.1,.9],[1.15,.3,.7],[0,.35,.9]].forEach(([a,b,r])=>{ctx.moveTo(cx+a*s+r*s,cy+b*s);ctx.arc(cx+a*s,cy+b*s,r*s,0,7)})};
+ cloud();ctx.fillStyle="#1f2a44";ctx.fill();
+ [[-1,C.flu,lit[0]],[1,C.cob,lit[1]]].forEach(([sd,c,a])=>{ctx.save();ctx.beginPath();sd<0?ctx.rect(0,0,cx,H):ctx.rect(cx,0,W,H);ctx.clip();cloud();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill();ctx.restore()});
+ 
+ fit(L.d5.st[idx],cx,cy+s*1.55,W-30,idx===2?C.flu:C.ink,700,14,"Manrope, system-ui");
+ const y0=H*.56,dy=Math.min(40,H*.12),lx=26,sx=lx+Math.min(120,W*.26),ex=W-26;
+ L.d5.rows.forEach((lab,k)=>{const y=y0+k*dy;const on=k===idx;const len=(ex-sx)*(on?p:1);ctx.globalAlpha=on?1:k<idx?.45:.18;
+  fit(lab,lx,y,sx-lx-10,on?C.flu:C.mut,on?800:600,13,"Manrope, system-ui","left");
+  ctx.strokeStyle=on?C.flu:C.mut;ctx.lineWidth=on?3:2;ctx.lineCap="round";ctx.beginPath();
+  for(let x=0;x<=len;x+=2){const yy=y+Math.sin(x/(9+k*2))*6*Math.sin(x/(41+k*9))+Math.sin(x/(4+k))*1.6;x?ctx.lineTo(sx+x,yy):ctx.moveTo(sx,yy)}ctx.stroke();ctx.lineCap="butt";ctx.globalAlpha=1});
+ bottom(L.d5.cap,C.flu)},
+// 6 is any of this real: the scales
+(W,H,t)=>{const there=st.v==="there";const p=ease(prog(1200));const cx=W/2,py=H*.24,Lb=Math.min(W*.34,170);
+ const tilt=there?(RM?0:Math.sin(t/900)*.03):(RM?.3:Math.sin(t/650)*.32);const ws=there?.35:1;
+ ctx.strokeStyle=C.mut;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,py);ctx.lineTo(cx,H*.72);ctx.stroke();ctx.fillStyle=C.mut;ctx.beginPath();ctx.moveTo(cx-30,H*.72);ctx.lineTo(cx+30,H*.72);ctx.lineTo(cx,H*.66);ctx.fill();
+ const ex=Math.cos(tilt)*Lb,ey=Math.sin(tilt)*Lb;ctx.strokeStyle=C.ink;ctx.beginPath();ctx.moveTo(cx-ex,py-ey);ctx.lineTo(cx+ex,py+ey);ctx.stroke();
+ [[-1,C.flu,L.d6.succ],[1,C.fun,L.d6.fail]].forEach(([s,c,lab])=>{const ax=cx+s*ex,ay=py+s*ey,hy=ay+H*.2;ctx.strokeStyle=C.line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax,hy);ctx.stroke();
+  ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ax-38,hy);ctx.quadraticCurveTo(ax,hy+20,ax+38,hy);ctx.stroke();
+  const r=Math.max(12,30*ws);ctx.fillStyle=c;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(ax,hy-r+2,r,0,7);ctx.fill();ctx.globalAlpha=1;
+  fit(lab,ax,hy+32,Lb*.95,c,700,14,"Manrope, system-ui")});
+ if(there){ctx.globalAlpha=p;fit(L.d6.next,cx,H*.82,W-30,C.ink,800,18,"Manrope, system-ui");ctx.globalAlpha=1}
+ bottom(there?L.d6.cthere:L.d6.chere,there?C.flu:C.fun)},
+// 7 karaoke as method: inner delta vs outer sigma
+(W,H,t)=>{const inn=st.v!=="out";const x0=28,x1=W-28,cy=H/2-6,A=Math.min(40,H*.11),band=A*.75;const ph=RM?0:t/1600;
+ const y=x=>cy+Math.sin((x-x0)/46+ph)*A*.6+Math.sin((x-x0)/17)*A*.15;
+ if(inn){ctx.fillStyle="#f0703f12";ctx.beginPath();for(let x=x0;x<=x1;x+=4)x===x0?ctx.moveTo(x,y(x)-band):ctx.lineTo(x,y(x)-band);for(let x=x1;x>=x0;x-=4)ctx.lineTo(x,y(x)+band);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#f0703f55";ctx.lineWidth=1;ctx.stroke()}
+ ctx.strokeStyle=inn?C.ink:C.cob;ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();for(let x=x0;x<=x1;x+=2)x===x0?ctx.moveTo(x,y(x)):ctx.lineTo(x,y(x));ctx.stroke();ctx.lineCap="butt";
+ const marks=[[.12,1.6,"e"],[.27,-1.5,"e"],[.41,1.8,"w"],[.55,-1.7,"e"],[.68,1.5,"e"],[.83,-1.9,"w"],[.93,1.4,"e"]];
+ if(inn)marks.forEach(([f,o,k])=>{const x=x0+(x1-x0)*f,yy=y(x)+o*band;if(k==="e"){ctx.strokeStyle=C.fun;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,yy-6);ctx.lineTo(x+6,yy+6);ctx.moveTo(x+6,yy-6);ctx.lineTo(x-6,yy+6);ctx.stroke()}else{ctx.fillStyle=C.gold;ctx.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,r=j%2?3.5:9;ctx.lineTo(x+Math.cos(a)*r,yy+Math.sin(a)*r)}ctx.fill()}});
+ else for(let j=0;j<16;j++){const x=x0+(x1-x0)*((j*.061+.03)%1),yy=cy-A*1.9-((j*37)%5)*7+(RM?0:Math.sin(t/300+j)*3);ctx.fillStyle=C.cob;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(x,yy,3,0,7);ctx.fill();ctx.globalAlpha=1}
+ fit(inn?L.d7.in:L.d7.out,W/2,cy+A*2.4,W-30,inn?C.fun:C.cob,800,16,"Manrope, system-ui");
+ if(inn){const lg=L.d7.lg;txt("✕ "+lg[0],W/2-70,cy-A*2.2,C.fun,"600 13px Commissioner, system-ui");txt("★ "+lg[1],W/2+70,cy-A*2.2,C.gold,"600 13px Commissioner, system-ui")}
+ bottom(inn?L.d7.cin:L.d7.cout,inn?C.fun:C.cob)},
+// 8 summary: formula and the four layers
+(W,H,t)=>{const fs=Math.max(18,Math.min(32,W/20));const font=`800 ${fs}px Manrope, system-ui`;const e=ease(prog(1000));
+ const lines=words(L.d8.f,24,0,W-48,fs*1.4,font);const tot=lines.length*fs*1.4;const off=H*.3-tot/2;
+ ctx.globalAlpha=e;lines.forEach(l=>{const lw=l.length?l[l.length-1][2]+ctx.measureText(l[l.length-1][0]).width-24:0;const sh=(W-48-lw)/2;l.forEach(([w,c,x,y])=>{ctx.fillStyle=col(c);ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(w,x+sh,y+off)})});ctx.globalAlpha=1;
+ const x0=40,x1=W-40,ty=H*.66,yr=v=>x0+(v-1958)/(2022-1958)*(x1-x0);ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,ty);ctx.lineTo(x1,ty);ctx.stroke();
+ L.d8.tl.forEach(([v,name,c],k)=>{const x=yr(v);const last=k===L.d8.tl.length-1;const pr=last&&!RM?(Math.sin(t/450)+1)/2:0;
+  if(last){ctx.fillStyle="#c8f03c22";ctx.beginPath();ctx.arc(x,ty,14+pr*7,0,7);ctx.fill()}ctx.fillStyle=col(c);ctx.beginPath();ctx.arc(x,ty,last?9:7,0,7);ctx.fill();
+  const al=x<W*.15?"left":x>W*.85?"right":"center";const up=k%2===0;txt(String(v),x,ty+(up?-18:18),C.mut,"500 12px Commissioner, system-ui",al);fit(name,x,ty+(up?-36:36),Math.max(80,W*.3),col(c),700,13,"Manrope, system-ui",al)});
+ bottom(L.d8.cap,C.flu)},
+// 9 open
+(W,H,t)=>{const cols=[C.cob,C.fun];const w=W/2;
+ L.d9.forEach((s,k)=>{const cx=k*w+w/2,cy=H*.4;const r=Math.min(w*.3,H*.2);const a0=(RM?0:t/3000)+k*2;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+5.4);ctx.stroke();
+  s.forEach((ln,j)=>fit(ln,cx,cy+r+22+j*18,w-16,cols[k],700,13.5,"Manrope, system-ui"))});
+ bottom(L.d9cap,C.mut)}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){if(window.__L5ERR)window.__L5ERR(e)}if(!RM)raf=requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(RM)loop()});ro.observe(cv);
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);
+if(RM){addEventListener("click",()=>setTimeout(loop,0));addEventListener("input",()=>setTimeout(loop,0));loop()}else loop();
+}
+
+</script>
+</body>
+</html>

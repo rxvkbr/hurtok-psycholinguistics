@@ -54,7 +54,7 @@ PAGE = """<!DOCTYPE html>
 <div class="bar" id="bar"></div>
 <div class="app">
 <aside>
-  <div class="top"><a class="home" href="../../">{t_home_short}</a><span><a class="theme-btn lang" href="{alt}" hreflang="{alt_lang}">{alt_label}</a> <button class="theme-btn" data-theme-toggle>Тема</button></span></div>
+  <div class="top"><a class="home" href="../../">{t_home_short}</a><span>{langs_btn_lang} <button class="theme-btn" data-theme-toggle>{t_theme_short}</button></span></div>
   {related}
   {toc}
 </aside>
@@ -133,7 +133,7 @@ p{{margin:0 0 1em}}
   <button id="minus" aria-label="{t_smaller}">A−</button>
   <button id="plus" aria-label="{t_bigger}">A+</button>
   <button id="theme" aria-label="{t_theme}">{t_theme_short}</button>
-  <a href="{alt}" hreflang="{alt_lang}">{alt_label}</a>
+  {langs_plain}
   {demo}
 </header>
 <nav class="jump" id="jump"></nav>
@@ -200,42 +200,60 @@ UI = {
                t_bigger="Більший шрифт", t_theme="Світла або темна тема", t_theme_short="Тема", t_demo="Сторінка ↗",
                rel_lektsii="Сторінка для запису", rel_statti="Стаття", rel_skrypty="Скрипт для планшета",
                rec_play="Відтворити запис лекції", rec_label="Запис лекції", play="Відтворити",
-               alt_lang="en", alt_label="EN", empty="Скоро з'явиться."),
+               empty="Скоро з'явиться."),
     "en": dict(t_site="Normopsycholinguistics Circle", t_home="← Normopsycholinguistics Circle", t_home_short="← Circle",
                t_toc="Contents", t_read="Read", t_script="Script", t_back="Back to catalogue", t_smaller="Smaller text",
                t_bigger="Larger text", t_theme="Light or dark theme", t_theme_short="Theme", t_demo="Page ↗",
                rel_lektsii="Recording page", rel_statti="Article", rel_skrypty="Tablet script",
                rec_play="Play the lecture recording", rec_label="Lecture recording", play="Play",
-               alt_lang="uk", alt_label="UA", empty="Coming soon."),
+               empty="Coming soon."),
+    "nl": dict(t_site="Kring voor Normopsycholinguïstiek", t_home="← Kring voor Normopsycholinguïstiek", t_home_short="← Kring",
+               t_toc="Inhoud", t_read="Lezen", t_script="Script", t_back="Terug naar de catalogus", t_smaller="Kleinere letters",
+               t_bigger="Grotere letters", t_theme="Licht of donker thema", t_theme_short="Thema", t_demo="Pagina ↗",
+               rel_lektsii="Opnamepagina", rel_statti="Artikel", rel_skrypty="Tabletscript",
+               rec_play="Speel de opname van de lezing af", rec_label="Opname van de lezing", play="Afspelen",
+               empty="Binnenkort."),
 }
+LANGS = ["uk", "en", "nl"]
+PREFIX = {"uk": "", "en": "en/", "nl": "nl/"}
+LABEL = {"uk": "UA", "en": "EN", "nl": "NL"}
 CTX = {}  # поточна мова: lang, src, dst, up
 
 
 def set_lang(lang):
     CTX.clear()
+    extra = "" if lang == "uk" else "../"
     CTX.update(lang=lang, ui=UI[lang],
-               src=ROOT if lang == "uk" else ROOT / "en",
-               dst=OUT if lang == "uk" else OUT / "en",
-               up="../../" if lang == "uk" else "../../../",
-               up1="../" if lang == "uk" else "../../")
+               src=ROOT / PREFIX[lang], dst=OUT / PREFIX[lang],
+               up="../../" + extra, up1="../" + extra)
 
 
-def alt_href(rel, depth, always=False):
-    """Посилання на ту саму сторінку іншою мовою; якщо її немає — на головну іншої мови."""
-    back = "../" * depth
-    if CTX["lang"] == "uk":
-        target = OUT / "en" / rel
-        exists = always or (ROOT / "en" / rel).exists() or (ROOT / "en" / (rel.rstrip("/") + ".md")).exists()
-        return back + "en/" + (rel if exists else "")
-    exists = always or (ROOT / rel).exists() or (ROOT / (rel.rstrip("/") + ".md")).exists()
-    return back + "../" + (rel if exists else "")
+def built_langs():
+    return [l for l in LANGS if (ROOT / PREFIX[l] / "index.html").exists()]
+
+
+def alt_href(rel, depth, target, always=False):
+    """Посилання на ту саму сторінку іншою мовою; якщо її немає — на головну тієї мови."""
+    back = "../" * depth + ("" if CTX["lang"] == "uk" else "../")
+    base = ROOT / PREFIX[target]
+    exists = always or (base / rel).exists() or (base / (rel.rstrip("/") + ".md")).exists()
+    return back + PREFIX[target] + (rel if exists else "")
+
+
+def lang_links(rel, depth, always=False, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return " ".join(f'<a{c} href="{alt_href(rel, depth, l, always)}" hreflang="{l}">{LABEL[l]}</a>'
+                    for l in built_langs() if l != CTX["lang"])
 
 
 def fmt(template, rel, depth, always=False, **kw):
     ui = CTX["ui"]
-    alt = alt_href(rel, depth, always)
-    return template.format(lang=CTX["lang"], up=CTX["up"], up1=CTX["up1"], alt=alt,
-                           alternate=f'<link rel="alternate" hreflang="{ui["alt_lang"]}" href="{alt}">',
+    others = [l for l in built_langs() if l != CTX["lang"]]
+    return template.format(lang=CTX["lang"], up=CTX["up"], up1=CTX["up1"],
+                           alternate="\n".join(f'<link rel="alternate" hreflang="{l}" href="{alt_href(rel, depth, l, always)}">' for l in others),
+                           langs_btn_lang=lang_links(rel, depth, always, "theme-btn lang"),
+                           langs_btn=lang_links(rel, depth, always, "theme-btn"),
+                           langs_plain=lang_links(rel, depth, always),
                            **{k: v for k, v in ui.items()}, **kw)
 
 
@@ -352,7 +370,7 @@ h2:nth-of-type(even){{color:var(--acc2)}}
 </style>
 </head>
 <body><div class="wrap">
-<div class="top"><a class="home" href="../">{t_home}</a><span><a class="theme-btn" href="{alt}" hreflang="{alt_lang}">{alt_label}</a> <button class="theme-btn" data-theme-toggle>Тема</button></span></div>
+<div class="top"><a class="home" href="../">{t_home}</a><span>{langs_btn} <button class="theme-btn" data-theme-toggle>{t_theme_short}</button></span></div>
 <h1>{title}</h1>
 <p class="lede">{lede}</p>
 {body}
@@ -377,36 +395,47 @@ def tile(vid, title):
 
 def build_video():
     d = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8"))
-    en = CTX["lang"] == "en"
+    lang = CTX["lang"]
+    col = {"uk": 1, "en": 2, "nl": 3}[lang]
     body = ""
     for g in d["groups"]:
-        title, note = (g.get("title_en", g["title"]), g.get("note_en", g.get("note", ""))) if en else (g["title"], g.get("note", ""))
+        sfx = "" if lang == "uk" else "_" + lang
+        title, note = g.get("title" + sfx, g["title"]), g.get("note" + sfx, g.get("note", ""))
         body += f'<h2 id="{g.get("id","")}">{html.escape(title)}</h2><p class="note">{html.escape(note)}</p><div class="grid">'
-        body += "".join(tile(v[0], v[2] if en and len(v) > 2 else v[1]) for v in g["videos"]) + "</div>"
-    body += f'<p><a class="cta" href="{d["channel"]}">{"The whole channel on YouTube" if en else "Увесь канал на YouTube"}</a></p>'
+        body += "".join(tile(v[0], v[col] if len(v) > col else v[1]) for v in g["videos"]) + "</div>"
+    words = {"uk": ("Увесь канал на YouTube", "Відеоархів", "Записи лекцій Гуртка з YouTube. Відео вантажиться лише після натискання."),
+             "en": ("The whole channel on YouTube", "Video archive", "Recordings of the Circle's lectures on YouTube, in Ukrainian. A video loads only when you press play."),
+             "nl": ("Het hele kanaal op YouTube", "Videoarchief", "Opnames van de lezingen van de Kring op YouTube, in het Oekraïens. Een video laadt pas als je op afspelen drukt.")}[lang]
+    body += f'<p><a class="cta" href="{d["channel"]}">{words[0]}</a></p>'
     out = CTX["dst"] / "video" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(fmt(LIST, "video/", 1, always=True, title="Video archive" if en else "Відеоархів", color="c-orange",
-        lede=("Recordings of the Circle's lectures on YouTube, in Ukrainian. A video loads only when you press play."
-              if en else "Записи лекцій Гуртка з YouTube. Відео вантажиться лише після натискання."), body=body), encoding="utf-8")
+    out.write_text(fmt(LIST, "video/", 1, always=True, title=words[1], color="c-orange", lede=words[2], body=body), encoding="utf-8")
     return sum(len(g["videos"]) for g in d["groups"])
 
 
 def build_cycle1():
     d = json.loads((ROOT / "data" / "tsykl-1.json").read_text(encoding="utf-8"))
-    en = CTX["lang"] == "en"
+    lang = CTX["lang"]
+    en = lang == "en"
+    w_text, w_video = {"uk": ("Текст", "Відео"), "en": ("Text", "Video"), "nl": ("Tekst", "Video")}[lang]
     def rows(items):
         r = '<ul class="list">'
         for it in items:
             t, path, vid = it[0], it[1], it[2]
             if en and len(it) > 3:
                 t = it[3]
-            links = f'<a href="{d["base"]}{path}">{"Text" if en else "Текст"}</a>'
+            if lang == "nl" and len(it) > 4:
+                t = it[4]
+            links = f'<a href="{d["base"]}{path}">{w_text}</a>'
             if vid:
-                links += f' <a href="https://www.youtube.com/watch?v={vid}">{"Video" if en else "Відео"}</a>'
+                links += f' <a href="https://www.youtube.com/watch?v={vid}">{w_video}</a>'
             r += f'<li><span class="t">{html.escape(t)}</span><span class="a">{links}</span></li>'
         return r + "</ul>"
-    if en:
+    if lang == "nl":
+        body = ('<p><a class="cta" href="' + d["site"] + '">Open de eerste website</a></p>'
+                '<h2>In het Engels</h2>' + rows(d["en"]) + '<h2>In het Oekraïens (titels vertaald)</h2>' + rows(d["ua"]))
+        title, lede = "Cyclus I · zomer 2025", "“Psycholinguïstiek 101”: de eerste cyclus, waaruit de Kring is gegroeid. De teksten staan op mijn eerste website en de opnames op YouTube."
+    elif en:
         body = ('<p><a class="cta" href="' + d["site"] + '">Open the first site</a></p>'
                 '<h2>In English</h2>' + rows(d["en"]) + '<h2>In Ukrainian (titles translated)</h2>' + rows(d["ua"]))
         title, lede = "Cycle I · summer 2025", "“Psycholinguistics 101”: the first cycle, from which the Circle grew. The texts live on my first website and the recordings on YouTube."
@@ -420,6 +449,9 @@ def build_cycle1():
     return len(d["ua"]) + len(d["en"])
 
 
+LANG_BOX = ('<div class="hurtok-langs" style="position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:6px">{links}</div>'
+            '<style>.hurtok-langs a{padding:8px 14px;border-radius:999px;background:#111827;color:#e9eef5;border:1px solid #243047;'
+            'font:700 13px Manrope,system-ui,sans-serif;text-decoration:none}</style>')
 LANG_LINK = ('<a href="{href}" hreflang="{hl}" style="position:fixed;top:14px;right:14px;z-index:50;'
              'padding:8px 14px;border-radius:999px;background:#111827;color:#e9eef5;border:1px solid #243047;'
              'font:700 13px Manrope,system-ui,sans-serif;text-decoration:none">{label}</a>')
@@ -433,7 +465,7 @@ def copy_lectures():
     for d in sorted(p for p in src.iterdir() if p.is_dir()):
         h = (d / "index.html").read_text(encoding="utf-8")
         rel = f"lektsii/{d.name}/"
-        link = LANG_LINK.format(href=alt_href(rel, 2), hl=CTX["ui"]["alt_lang"], label=CTX["ui"]["alt_label"])
+        link = LANG_BOX.format(links=lang_links(rel, 2))
         h = h.replace("</body>", link + "\n</body>", 1)
         (dst / d.name).mkdir(parents=True, exist_ok=True)
         (dst / d.name / "index.html").write_text(h, encoding="utf-8")
@@ -468,9 +500,8 @@ def main():
             shutil.copytree(src, OUT / name)
         elif src.exists():
             shutil.copy2(src, OUT / name)
-    build_lang("uk")
-    if (ROOT / "en" / "index.html").exists():
-        build_lang("en")
+    for lang in built_langs():
+        build_lang(lang)
     print(f"Готово → {OUT}")
 
 

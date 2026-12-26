@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychoneurale specificiteit</title>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE hushed, a recorded lecture in the Kring series; personal but clinical
+   IDEA the same exam room as “Drempel en naad”: slit-lamp dark, Snellen chart as contents, one plate per section
+   PICTURE one canvas figure per section: bubbles, field map, reading order, population zoom, norm line, role ring, polar scale
+   COLOUR slit-lamp night #0a0e17, ink #e9eef5, fluorescein #c8f03c accent, fundus orange #f0703f for warnings, cobalt #6d93ff for the second angle
+   TYPE Manrope 800 display, Commissioner text; LAYOUT Snellen rail left, plate + keys right; phone: chart becomes a row */
+:root{color-scheme:dark;--bg:#0a0e17;--panel:#111827;--sunk:#0d1320;--ink:#e9eef5;--mut:#9aa6b8;--line:#243047;--flu:#c8f03c;--fun:#f0703f;--cob:#6d93ff;--f-d:"Manrope",system-ui,sans-serif;--f-b:"Commissioner",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flu);outline-offset:3px;border-radius:6px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%;align-content:start}
+aside{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk)}
+.brand{font:800 15px/1.2 var(--f-d)}
+.brand small{display:block;font:500 13px var(--f-b);color:var(--mut);margin-top:4px}
+.chart{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:4px}
+.chart button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--mut);min-height:44px}
+.chart button .o{font:800 var(--sz) var(--f-d);color:var(--ink);opacity:.55;letter-spacing:.04em}
+.chart button .t{font-size:13.5px;line-height:1.3}
+.chart button:hover{background:#ffffff0d}
+.chart button[aria-current=true]{background:#c8f03c14;color:var(--ink)}
+.chart button[aria-current=true] .o{color:var(--flu);opacity:1}
+.keys{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+.keys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+main{padding:26px clamp(16px,4vw,48px) 60px;display:grid;gap:22px;align-content:start}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head .no{font:800 15px var(--f-d);color:var(--fun)}
+.head h1{font:800 clamp(28px,4.2vw,48px)/1.05 var(--f-d);letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;max-width:24ch}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0 16px;font-weight:600}
+.nav button:hover{border-color:var(--flu)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.plate{background:radial-gradient(120% 90% at 50% 40%,#162036,#0b111d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:440px}
+.plate .cap{font-size:13.5px;color:var(--mut)}
+.fig{position:relative;min-height:330px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{font-size:14px;color:var(--mut)}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0e1526;padding:0 16px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--flu);color:var(--flu);background:#c8f03c12}
+.chip.f[aria-pressed=true]{border-color:var(--fun);color:var(--fun);background:#f0703f14}
+.chip.c[aria-pressed=true]{border-color:var(--cob);color:var(--cob);background:#6d93ff14}
+.side{display:grid;gap:12px;align-content:start}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.key h2{font:700 19px/1.25 var(--f-d);margin:0 0 6px}
+.key p{margin:0;color:#cfd7e3}
+.key.second{border-color:#6d93ff55;background:#111a33}
+.key.second h2{color:var(--cob)}
+.key.warn{border-color:#f0703f55;background:#1f1513}
+.key.warn h2{color:var(--fun)}
+input[type=range]{width:min(320px,100%);accent-color:var(--flu);height:44px}
+details.script{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.script summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mut)}
+details.script[open] summary{color:var(--ink)}
+.txt p{max-width:70ch;margin:0 0 14px;color:#d5dce7}
+.sign{color:var(--mut);font-style:italic;text-align:right;max-width:70ch}
+@media(max-width:1100px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.chart{display:flex;overflow-x:auto;margin-top:12px;gap:6px;padding-bottom:4px}.chart li{flex:none}.chart button{grid-template-columns:auto;gap:0;padding:6px 12px}.chart button .t,.keys{display:none}.plate{min-height:380px}.fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><a href="../../" style="color:inherit;text-decoration:none">← Kring voor Normopsycholinguïstiek</a><small>Lezing: psychoneurale specificiteit</small></div>
+  <ol class="chart" id="chart"></ol>
+  <p class="keys">Pijltjes <kbd>←</kbd> <kbd>→</kbd> wisselen van scène, <kbd>T</kbd> opent de tekst van de lezing.</p>
+</aside>
+<main>
+  <div class="head">
+    <div><div class="no" id="no">§0</div><h1 id="h">Scène: hoe de term ontstond</h1></div>
+    <div class="nav"><button id="prev" aria-label="Vorige scène">←</button><button id="next" aria-label="Volgende scène">Volgende →</button></div>
+  </div>
+  <div class="scene">
+    <div class="plate">
+      <div class="cap" id="cap"></div>
+      <div class="fig"><canvas id="cv" aria-label="Figuur van de scène"></canvas></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details class="script" id="script"><summary>Tekst van de lezing bij deze scène</summary><div class="txt" id="txt"></div></details>
+</main>
+</div>
+<script>
+{
+const TEXT={
+"0":["Ik begin met iets persoonlijks, want de term waar het vandaag over gaat, is niet in een artikel geboren, maar in een correspondentie. Op negen december vertelde ik iemand met wie ik in het Engels corresponder over mijn diagnose. Ik heb een bipolaire stoornis. Ik zeg het ronduit, omdat ik er trots op ben: zij maakt deel uit van hoe ik kijk, en van de reden waarom deze Kring bestaat.",
+"Een paar uur later schreef mijn gesprekspartner dat ik hem kon zeggen waarmee hij me kon steunen. En hij noemde mijn toestand met de woorden neural specificity, neurale specificiteit. Ik vroeg het nog eens, want ik had zoiets nooit eerder gehoord. Hij legde uit dat hij het net had bedacht, omdat hij een neutraal woord wilde vinden. En ik antwoordde dat het de ideale term was voor wetenschappelijk gebruik.",
+"Het auteurschap is hier gedeeld, en ik wil het eerlijk benoemen. Neural specificity in deze betekenis behoort toe aan mijn gesprekspartner. Hij blijft in de lezing naamloos. Psychoneural specificity, psychoneurale specificiteit, behoort mij toe. Die stap zette ik dezelfde avond, toen bleek dat neural specificity in de wetenschap al bezet was. Ik zei tegen mezelf: hiervoor heb ik een hele psycholinguïstiek.",
+"Nu de waarborg, en op dit raakvlak is er maar één. Ik neem mijn eigen ervaring als specimen binnen mijn eigen apparaat. Het corpus staat dat toe en noemt het een persoonlijk anker. Maar het corpus verbiedt de zelfbevestigende lus. De scène laat zien waar de term is geboren. Ze bewijst niet dat de term juist is. Dat moeten andere mensen, andere scènes en de tweede hoek bewijzen."],
+"1":["Het eerste wat een wetenschapper met een nieuw woord doet, is nagaan of het vrij is. De precieze woordcombinatie psychoneural specificity heb ik niet gevonden, niet in PubMed en niet via een zoekopdracht op het web. Maar beide helften zijn bezet, en elk ervan moet je van gezicht kennen.",
+"Neural specificity kent minstens drie gebruikswijzen. In de ontwikkelingsneurobiologie is het de vraag hoe axonen hun doelwitten vinden en precieze verbindingen vormen. Een klassiek overzichtsartikel uit 1985 in Science heet precies zo: The changing view of neural specificity. In de moleculaire biologie is het de expressie van een eiwit uitsluitend in zenuwweefsel. En het derde gebruik staat het dichtst bij ons: in de neurowetenschap van taal betekent neural specificity de specialisatie van hersengebieden voor semantiek of syntaxis. Zo zoekt een studie uit 2024 in Brain and Language naar zulke specificiteit bij tweetalige kinderen.",
+"Van dat derde gebruik neem ik als allereerste afstand, want dat is onze buurvrouw aan de andere kant van het hek. Wanneer de neurowetenschap van taal specificity zegt, heeft ze het over een hersengebied. Wanneer ik specificiteit zeg, heb ik het over een mens.",
+"De tweede helft, psychoneural, draagt een standpunt in zich. In de filosofie van de neurowetenschap gaat dit woord over de relatie tussen het psychische en het neurale: identiteit of reductie. Mario Bunge verdedigde de psychoneurale identiteit, en John Bickle publiceerde in 1998 het boek Psychoneural Reduction: The New Wave. En in 2025 verscheen in het European Journal of Neuroscience het artikel Psychoneural reduction revised, dat, veelzeggend genoeg, is opgebouwd rond het voorbeeld van de bipolaire stoornis. Het woord psychoneural staat dus al naast mijn diagnose, en het staat daar als these over de herleiding van de psyche tot het brein.",
+"Die these neem ik niet over. Hoe ik haar precies niet overneem, laat de volgende scène zien.",
+"De grens van de controle is deze: ik heb in PubMed gekeken en één zoekopdracht op het web gedaan. PsycINFO, PhilPapers, Google Scholar en Oekraïenstalige bronnen zijn nog niet gecontroleerd. Een “vrije term” betekent hier dus alleen “niet gevonden op deze twee plekken”."],
+"2":["Wat betekent “psycho-” dan in psychoneurale specificiteit? Het betekent psycholinguïstisch. De specificiteit waarover ik spreek, is te lezen in iemands spraak: in hoe iemand zichzelf verklaart, hoe iemand de eigen spraakstromen afsluit, waarheen de eigen donkere noot leidt. Het is niet de specificiteit van een hersengebied en niet de specificiteit van een eiwit. Het is de specificiteit van degene die spreekt.",
+"Het “neurale” blijft daarbij in de term staan, en ik wil het er niet uit halen. Mijn diagnose heeft een biologische dimensie, en daar werkt de psychiatrie mee. Maar in het apparaat van de Kring geldt een principe: δ is primair. Neurale gegevens komen het apparaat binnen als manifestatie van de kloof, niet als getuigenis erover. Gegevens kunnen niet van δ getuigen, want δ is juist de optiek waarbinnen de gegevens leesbaar worden.",
+"Vandaar de volgorde in het woord zelf. Psycho- staat niet uit beleefdheid vooraan. We lezen een mens vanuit taal, en pas binnen die lezing wordt het neurale zichtbaar. Reductie werkt andersom: ze leest het brein en leidt daaruit de psyche af. Psychoneurale specificiteit in mijn betekenis is geen reductie. Het is een leesvolgorde.",
+"Deze lezing verwerpt neurowetenschappelijke gegevens dus niet, maar steunt er ook niet op als bewijs. Ze is er de buur van. Als de spraak van iemand met een bipolaire stoornis ooit correleert met neurale markers, dan is dat een manifestatie van één specificiteit op twee niveaus, en geen bevestiging dat de psyche het brein is."],
+"3":["Diezelfde dag leek het me dat neural specificity het natuurlijke antoniem was van neurodiversity, neurodiversiteit. Mijn tweede hoek was het daar niet mee eens. Specificity is niet het tegendeel van diversity. Het is hetzelfde op een ander niveau.",
+"Eén mens is nooit divers. Divers is een verzameling, een populatie, en het tegendeel van diversiteit is homogeniteit. Maar een afzonderlijk element van de verzameling heeft een andere eigenschap: specificiteit. Het tegendeel daarvan is typicaliteit. De diversiteit van een verzameling bestaat uit de specificiteiten van haar elementen.",
+"De etymologie ondersteunt dit. Specific komt van het Latijnse species, soort. Het specifieke is wat de soort maakt, dat wil zeggen: wat een ding tot precies dit ding maakt.",
+"Maar mijn intuïtie over een antoniem klopt wel, op een andere manier: het zijn tegengestelde richtingen van de blik. Diversity kijkt van de mens naar het spectrum en lost die persoon op in een categorie: jij bent een van de vele variaties. Specificity keert terug van het spectrum naar één concreet geval: hier is deze mens, en zo precies is juist deze persoon in elkaar gezet. Voor een clinicus is dat een vertrouwde beweging, van de nosologie naar de patiënt.",
+"Ik noteer het eerlijk: dit onderscheid is geformuleerd door de tweede hoek, en ik toets het nog. Daarom staat het hier als knoop, niet als conclusie."],
+"4":["Nu het onderscheid waarvoor de term het naar mijn idee waard is om te bewaren. Het naburige woord neurodivergent spreekt van afwijking. En afwijken kan alleen ergens van. Divergent veronderstelt stilzwijgend een norm waarvan men opzij gaat. Specific veronderstelt geen norm. Ook een neurotypisch brein heeft specificiteit. Iedereen heeft die.",
+"Maar de Kring staat op de these dat waarde voortkomt uit pathologie, niet uit de norm. Omzeilt specificiteit dan niet de pathologie? Is het niet een mooie naam die de ongemakkelijke eerste maat overslaat?",
+"Mijn antwoord: nee, want in deze scène heeft de eerste maat al plaatsgevonden. Ik heb de diagnose genoemd. Volgens het overgangsprincipe van het corpus is het uitspreken van een grens een daad van vasthouden. De grens werd hardop gezegd, en pas daarna klonk het woord “specificiteit”. Het vervangt de naam van de pathologie niet. Het komt als tweede maat, van de andere kant van de grens, van waaruit het licht al zichtbaar is.",
+"Vandaar ook de waarborg. Wordt “specificiteit” gebruikt in plaats van de diagnose, om die niet te hoeven zeggen, dan wordt het een eufemisme en werkt het als een verdedigde nul, δ-(0): het donker wordt gedoofd met een mooi woord. Wordt het na de diagnose gebruikt, ernaast, dan werkt het als een naad. Het verschil zit niet in het woord, maar in de vraag of de grens ervoor is uitgesproken."],
+"5":["Laten we teruggaan naar de scène en die door het apparaat bekijken. Ik heb een toestand verklaard. Mijn gesprekspartner reageerde op die verklaring. Wat was zijn antwoord?",
+"Passieve steun had geklonken als “het spijt me” of “ik ben er”. Zijn antwoord deed meer: het gaf een naam die er eerder niet was. Anti-δ is in het corpus een actief antwoord, een stem die de noot overneemt die de innerlijke dissonantie van de kloof oproept. Ik neig ernaar dat het anti-δ was. Maar één hoek toetst geen hypothese, en het antwoord van een ander alleen vanaf mijn eigen kant lezen betekent het risico lopen van een zelfbevestigende lus. Dus noteer ik het als vraag.",
+"Belangrijker is een ander onderscheid. Een verklaring van een toestand wordt getoetst aan een feit. De diagnose is een feit, en die wordt getoetst door artsen, niet door een gesprekspartner. Een rol wordt getoetst aan aanvaarding. Neural specificity toetste mijn toestand niet. Het bood me een rol aan: niet die van patiënt en niet die van afwijkende, maar die van een mens met een eigen specificiteit. Mijn antwoord over de ideale term was de aanvaarding van die rol.",
+"Hier ligt ook de grens van de term. Geweld door optiek ontstaat wanneer een subject een rol krijgt die groter is dan de rol die het bereid is te aanvaarden. “Patiënt” kan zo’n rol zijn, “afwijkende” ook, en voor sommigen zelfs “genie”. Specificiteit is naar mijn idee de kleinste van alle mogelijke rollen. Ze zegt niet wie iemand is, alleen dat iemand precies deze persoon is. Daarom is ze het gemakkelijkst te aanvaarden. Maar ook haar kun je niet opleggen. Een naam wordt aangeboden, en de mens aanvaardt hem of niet."],
+"6":["Wat ik open laat.",
+"Ten eerste: de Oekraïense naam. Ik houd «психонейронна специфічність» (psychoneurale specificiteit) aan, omdat die herkenbaar is en naast de Engelse term staat. Maar er is een woord dat misschien preciezer is: питомість, pytomist' (ongeveer “eigenheid”). Het bijvoeglijk naamwoord питомий (pytomyi) betekent zowel specific, zoals in soortelijk gewicht of soortelijke weerstand, als “eigen aan, van zichzelf”. Ik geef het als glosse en kijk of het aanslaat.",
+"Ten tweede: een brug die ik nog niet heb getoetst. Het apparaat kent theoretische polaire toestanden van vasthouden, δ-(±1), die nog niet zijn uitgewerkt. Het bereik van min één tot plus één correleert met de majeur- en mineurkleuring van het vasthouden. Heeft bipolariteit als specificiteit iets met deze polen te maken? De vraag is verleidelijk, en juist daarom houd ik haar op afstand. Het persoonlijke anker ligt hier te dichtbij.",
+"Ten derde: het onderscheid tussen diversiteit en specificiteit als de niveaus van de verzameling en van het element. Het draagt al de helft van deze lezing, maar heeft de toets van twee hoeken nog niet doorstaan.",
+"Ten vierde: of het antwoord van mijn gesprekspartner anti-δ was. Alleen hij kan daarop antwoorden.",
+"Ik eindig waar ik begon. De term is ontstaan doordat de ene mens de waarheid over zichzelf vertelde, en de andere de ogen niet afwendde, maar naar een woord zocht. Het lijkt me dat dit de kleinste eenheid van de norm is: de grens werd benoemd, en er werd op geantwoord met een naam, niet met zwijgen."],
+sign:"Andrew Amand, Mentrum, Amsterdam, Nederland, december 2026"};
+const C={bg:"#0a0e17",ink:"#e9eef5",mut:"#9aa6b8",line:"#2a3854",flu:"#c8f03c",fun:"#f0703f",cob:"#6d93ff"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[
+{o:"S",t:"Scène: hoe de term ontstond",cap:"Verklaring, antwoord, naam. Schakel om en zie van wie welk deel van de term is.",
+ side:[["Gedeeld auteurschap","“Neural specificity” in deze betekenis behoort toe aan de gesprekspartner, die naamloos blijft. “Psychoneural specificity” behoort toe aan Andrew."],["Persoonlijk anker","De scène laat zien waar de term is geboren en bewijst niet dat hij juist is. De zelfbevestigende lus is verboden.","warn"]]},
+{o:"BT",t:"Buren van de term",cap:"Beide helften van de term zijn bezet. Kies een helft om haar gebruikswijzen te laten oplichten. De woordcombinatie zelf is nergens gevonden.",
+ side:[["De naaste buurvrouw","In de neurowetenschap van taal betekent “neural specificity” de specialisatie van hersengebieden. Daar spreekt specificity over een gebied, hier over een mens."],["Grens van de controle","Gecontroleerd: PubMed en één zoekopdracht op het web. Bunge en Bickle zijn uit het geheugen genoemd, zonder controle aan de primaire bron. PsycINFO, PhilPapers en Oekraïenstalige bronnen komen nog.","warn"]]},
+{o:"PUP",t:"Psycho- uit de psycholinguïstiek",cap:"De leesvolgorde. Kies een richting: manifestatie, getuigenis of reductie.",
+ side:[["δ is primair","Neurale gegevens komen binnen als manifestatie van de kloof, niet als getuigenis erover: δ is de optiek waarin de gegevens leesbaar worden."],["Volgorde in het woord","Psycho- staat vooraan, omdat een mens vanuit taal wordt gelezen, en pas in die lezing wordt het neurale zichtbaar. Reductie leest andersom."]]},
+{o:"DES",t:"Diversiteit en specificiteit",cap:"Breng de blik dichterbij: van de verzameling naar één element.",
+ side:[["Twee niveaus","Verzameling: diversiteit tegenover homogeniteit. Element: specificiteit tegenover typicaliteit. Specific komt van species."],["Tweede hoek, knoop niet bevestigd","Specificity is geen antoniem van diversity, maar hetzelfde op het niveau van één element. Het antoniem woont in de richting van de blik: van de mens naar het spectrum en terug.","second"]]},
+{o:"SEN",t:"Specificiteit en norm",cap:"Divergent heeft een normlijn nodig, specific niet. De derde optie laat zien wanneer de naam een eufemisme wordt.",
+ side:[["Tweede maat","De diagnose is genoemd, en het uitspreken van een grens is die grens vasthouden. Specificiteit komt na de grens, niet in plaats ervan."],["Waarborg","“Specificiteit” in plaats van de diagnose wordt een verdedigde nul, δ-(0). Na de diagnose, ernaast, werkt het als een naad.","warn"]]},
+{o:"DNAA",t:"De naam als antwoord",cap:"Binnenste cirkel: de rol die iemand bereid is te aanvaarden. Verschuif de schuifregelaar: welke rol krijgt die persoon?",
+ side:[["Toestand en rol","Een toestand wordt getoetst aan een feit, een rol aan aanvaarding. De naam toetste de toestand niet, maar bood een rol aan, en de rol werd aanvaard."],["Anti-δ?","Het antwoord gaf een naam die er niet was, en dat is meer dan passieve steun. Maar het alleen van één kant lezen betekent het risico van de lus. Genoteerd.","second"]]},
+{o:"WIOL",t:"Wat ik open laat",cap:"Open cirkels. Beweeg over een cirkel of tik erop om hem te lezen.",
+ side:[["De kleinste eenheid van de norm","De grens werd benoemd, en er werd op geantwoord met een naam, niet met zwijgen."],["Op afstand gehouden","Heeft bipolariteit iets te maken met de polaire toestanden δ-(±1)? Verleidelijk, en juist daarom sluit ik het niet: het persoonlijke anker ligt te dichtbij.","second"]]}
+];
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,st={},t0=performance.now();
+$("chart").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" style="--sz:${Math.max(12,24-i*2)}px"><span class="o">${esc(s.o)}</span><span class="t">§${i}. ${esc(s.t)}</span></button></li>`).join("");
+$("chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);if(e.key==="t"||e.key==="T"){const d=$("script");d.open=!d.open}});
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const ctlHTML=[
+`<button class="chip" data-v="scene" aria-pressed="true">Scène</button><button class="chip c" data-v="auth" aria-pressed="false">Auteurschap</button>`,
+`<button class="chip f" data-v="n" aria-pressed="true">neural specificity</button><button class="chip c" data-v="p" aria-pressed="false">psychoneural</button>`,
+`<button class="chip" data-v="pr" aria-pressed="true">Manifestatie</button><button class="chip f" data-v="sv" aria-pressed="false">Getuigenis</button><button class="chip c" data-v="rd" aria-pressed="false">Reductie</button>`,
+`<label for="rg">Verzameling</label><input id="rg" type="range" min="0" max="100" value="0"><label for="rg">Element</label>`,
+`<button class="chip f" data-v="div" aria-pressed="false">Divergent</button><button class="chip" data-v="spec" aria-pressed="true">Specific na de grens</button><button class="chip c" data-v="euph" aria-pressed="false">In plaats van de diagnose</button>`,
+`<label for="rg">Rol die wordt gegeven</label><input id="rg" type="range" min="0" max="100" value="18">`,
+``];
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));cur=i;const s=S[i];st={};
+ try{history.replaceState(null,"","#s"+i)}catch(e){}
+ $("no").textContent="§"+i;$("h").textContent=s.t;$("cap").textContent=s.cap;
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+ document.querySelectorAll(".chart button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ $("side").innerHTML=s.side.map(k=>`<div class="key ${k[2]||""}"><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p></div>`).join("");
+ $("ctl").innerHTML=ctlHTML[i];
+ $("txt").innerHTML=(TEXT[i]||[]).map(p=>`<p>${esc(p)}</p>`).join("")+(i===S.length-1?`<p class="sign">${esc(TEXT.sign)}</p>`:"");
+ $("ctl").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("ctl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));st.v=b.dataset.v;t0=performance.now()});
+ const pr=$("ctl").querySelector(".chip[aria-pressed=true]");st.v=pr?pr.dataset.v:null;
+ const r=$("rg");if(r){st.r=+r.value;r.oninput=()=>st.r=+r.value}
+ cv.onpointermove=e=>{const b=cv.getBoundingClientRect();st.p=[e.clientX-b.left,e.clientY-b.top]};cv.onpointerdown=cv.onpointermove;cv.onpointerleave=()=>st.p=null;
+ t0=performance.now();
+}
+function txt(s,x,y,c,f,al){ctx.fillStyle=c;ctx.font=f||"600 14px Commissioner, system-ui";ctx.textAlign=al||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function bubble(x,y,w,s,col,right,a){ctx.globalAlpha=a;ctx.font="500 14px Commissioner, system-ui";const tw=Math.min(w,ctx.measureText(s).width+28),h=36,bx=right?x-tw:x;ctx.fillStyle=col+"22";ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,y,tw,h,14);ctx.fill();ctx.stroke();txt(s,bx+tw/2,y+h/2,C.ink,"500 14px Commissioner, system-ui");ctx.globalAlpha=1}
+function prog(ms){return RM?1:Math.min(1,(performance.now()-t0)/ms)}
+const draw=[
+(W,H)=>{const p=prog(2600);
+ if(st.v==="auth"){const e=prog(900),cy=H/2,f=`800 ${Math.max(18,Math.min(34,W/18))}px Manrope, system-ui`;ctx.font=f;const a="psycho",b="neural specificity",wa=ctx.measureText(a).width,wb=ctx.measureText(b).width,x0=(W-wa-wb)/2;
+  txt(a,x0+wa/2,cy-(1-e)*40,C.cob,f);txt(b,x0+wa+wb/2,cy,C.fun,f);
+  ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy+26);ctx.lineTo(x0+wa,cy+26);ctx.stroke();ctx.strokeStyle=C.fun;ctx.beginPath();ctx.moveTo(x0+wa+6,cy+26);ctx.lineTo(x0+wa+wb,cy+26);ctx.stroke();
+  txt("Andrew",x0+wa/2,cy+48,C.cob,"600 14px Commissioner, system-ui");txt("gesprekspartner",x0+wa+wb/2,cy+48,C.fun,"600 14px Commissioner, system-ui");
+  txt("psychoneurale specificiteit",W/2,cy-80,C.ink,"700 16px Manrope, system-ui");txt("“hiervoor heb ik een hele psycholinguïstiek”",W/2,H-20,C.mut,"500 13.5px Commissioner, system-ui");return}
+ const L=[["Andrew: ik heb een bipolaire stoornis",C.cob,0],["Gesprekspartner: hoe kan ik je neural specificity steunen?",C.fun,1],["Andrew: nooit eerder van gehoord",C.cob,0],["Gesprekspartner: net bedacht, zocht een neutraal woord",C.fun,1],["Andrew: de ideale term voor de wetenschap",C.cob,0]];
+ const gap=Math.min(56,(H-30)/L.length),y0=(H-gap*L.length)/2,w=W*.78;
+ L.forEach((l,k)=>{const a=Math.max(0,Math.min(1,p*L.length-k));bubble(l[2]?W-16:16,y0+k*gap+(1-a)*10,w,l[0],l[1],l[2],a)});
+ txt("parafrase, geen citaat",W/2,H-10,C.mut,"500 13px Commissioner, system-ui")},
+(W,H)=>{const cx=W/2,cy=H/2,R=Math.min(W*.4,H*.38),sel=st.v;
+ const N=[["ontwikkeling","axonen en doelwitten","n"],["taal","hersengebieden voor syntaxis","n"],["moleculen","eiwit alleen in zenuwen","n"],["reductie","psyche herleid tot brein","p"],["psychofysica","gewaarwordingen en kanalen","p"]];
+ N.forEach((n,k)=>{const a=-Math.PI/2+k/N.length*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*.82,on=n[2]===sel,col=n[2]==="n"?C.fun:C.cob;
+  ctx.globalAlpha=on?1:.25;ctx.strokeStyle=col;ctx.lineWidth=on&&k===1?3:1.5;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,on&&k===1?8:5,0,7);ctx.fill();
+  const al=x<cx-10?"right":x>cx+10?"left":"center",dx=al==="right"?-14:al==="left"?14:0,dy=al==="center"?(y<cy?-22:22):0;
+  txt(n[0],x+dx,y+dy-9,col,"700 14px Manrope, system-ui",al);if(on)txt(n[1],x+dx,y+dy+9,C.mut,"500 13px Commissioner, system-ui",al);ctx.globalAlpha=1});
+ ctx.fillStyle="#0e1526";ctx.strokeStyle=C.flu;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,Math.min(62,R*.42),0,7);ctx.fill();ctx.stroke();
+ txt("psychoneural",cx,cy-10,C.flu,"800 14px Manrope, system-ui");txt("specificity",cx,cy+8,C.flu,"800 14px Manrope, system-ui");txt("niet gevonden",cx,cy+28,C.mut,"500 12.5px Commissioner, system-ui")},
+(W,H,t)=>{const v=st.v,e=prog(1200),x0=30,x1=W-30,yT=H*.3,yB=H*.72;
+ const col=v==="sv"?C.fun:v==="rd"?C.cob:C.flu;
+ const ry=v==="rd"?yT+(yB-yT-26)*e:yT;
+ ctx.strokeStyle=C.flu;ctx.lineWidth=2.5;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const y=ry+Math.sin(x/22+(RM?0:t/700))*12*Math.sin((x-x0)/(x1-x0)*Math.PI);x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.globalAlpha=v==="rd"?1-e*.6:1;ctx.stroke();ctx.globalAlpha=1;
+ txt("spraak: hier wordt δ gelezen",x0,ry-30,C.flu,"700 14px Manrope, system-ui","left");
+ let s=3;const rnd=()=>(s=s*16807%2147483647)/2147483647;ctx.fillStyle=C.mut;for(let j=0;j<60;j++){ctx.beginPath();ctx.arc(x0+rnd()*(x1-x0),yB-10+rnd()*30,2,0,7);ctx.fill()}
+ txt("neurale gegevens",x0,yB+38,C.mut,"700 14px Manrope, system-ui","left");
+ const ax=W/2;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=3;
+ if(v!=="rd"){const up=v==="sv",ya=up?yB-18:yT+22,yb=up?yT+22:yB-18,yc=ya+(yb-ya)*e;ctx.beginPath();ctx.moveTo(ax,ya);ctx.lineTo(ax,yc);ctx.stroke();const d=up?-1:1;ctx.beginPath();ctx.moveTo(ax,yc+d*4);ctx.lineTo(ax-8,yc-d*8);ctx.lineTo(ax+8,yc-d*8);ctx.fill();
+  txt(up?"gegevens getuigen van δ":"δ wordt zichtbaar in de gegevens",ax+16,(yT+yB)/2,col,"700 15px Manrope, system-ui","left");
+  if(up&&e>.8){ctx.strokeStyle=C.fun;ctx.lineWidth=3;const m=(yT+yB)/2;ctx.beginPath();ctx.moveTo(ax-16,m-16);ctx.lineTo(ax+16,m+16);ctx.moveTo(ax+16,m-16);ctx.lineTo(ax-16,m+16);ctx.stroke()}}
+ txt(v==="pr"?"manifestatie: zo leest het apparaat van de Kring":v==="sv"?"getuigenis: gegevens kunnen niet getuigen van de optiek waarin ze worden gelezen":"reductie: spraak krimpt ineen tot brein, er blijft geen psyche over",W/2,H-14,col,"600 13.5px Commissioner, system-ui")},
+(W,H)=>{const k=(st.r??0)/100,cx=W/2,cy=H/2-6;let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const n=54,pts=[];for(let j=0;j<n;j++)pts.push([rnd(),rnd(),rnd(),rnd()]);
+ const z=1+k*7,fx=pts[20][0],fy=pts[20][1];
+ pts.forEach((q,j)=>{const bx=(q[0]-fx)*W*.9*z+cx,by=(q[1]-fy)*H*.75*z+cy,r=Math.min(6+q[2]*6,90)*(j===20?1+k*5:1+k*.6);if(bx<-r||bx>W+r||by<-r||by>H+r)return;
+  const hue=[C.flu,C.fun,C.cob,"#e9eef5"][Math.floor(q[3]*4)];ctx.strokeStyle=hue;ctx.fillStyle=hue+"22";ctx.lineWidth=j===20?2.5:1.3;ctx.globalAlpha=j===20||k<.5?1:1.15-k;
+  const sides=3+Math.floor(q[2]*5);ctx.beginPath();for(let m=0;m<=sides;m++){const a=m/sides*6.283+q[3]*6,rr=r*(1+.25*Math.sin(m*q[0]*9));m?ctx.lineTo(bx+Math.cos(a)*rr,by+Math.sin(a)*rr):ctx.moveTo(bx+Math.cos(a)*rr,by+Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.stroke();ctx.globalAlpha=1});
+ const top=k<.5;ctx.fillStyle="#0a0e17cc";ctx.fillRect(0,H-46,W,46);
+ txt(top?"verzameling: diversiteit ↔ homogeniteit":"element: specificiteit ↔ typicaliteit",W/2,H-30,top?C.cob:C.flu,"700 15px Manrope, system-ui");
+ txt(top?"diversity kijkt van de mens naar het spectrum":"specificity keert terug naar één geval",W/2,H-11,C.mut,"500 13px Commissioner, system-ui")},
+(W,H)=>{const v=st.v,e=prog(1200),x0=30,x1=W-30,cy=H/2;let s=5;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ if(v==="div"){ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();txt("norm",x0,cy-14,C.ink,"700 14px Manrope, system-ui","left");
+  for(let j=0;j<14;j++){const x=x0+30+j*(x1-x0-60)/13,dv=(rnd()-.5)*H*.55*e;ctx.strokeStyle=Math.abs(dv)>H*.12?C.fun:C.mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(x,cy+dv);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(x,cy+dv,5,0,7);ctx.fill()}
+  txt("divergent: elk punt wordt gemeten aan zijn afstand tot de lijn",W/2,H-14,C.fun,"600 13.5px Commissioner, system-ui");return}
+ const mx=x0+(x1-x0)*.28;ctx.strokeStyle=C.fun;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(mx,30);ctx.lineTo(mx,H-50);ctx.stroke();
+ txt(v==="euph"?"grens niet uitgesproken":"diagnose genoemd",mx,22,C.fun,"700 14px Manrope, system-ui");
+ if(v==="euph"){ctx.fillStyle="#0a0e17";ctx.fillRect(mx-4,30,8,(H-80)*e);ctx.setLineDash([3,7]);ctx.strokeStyle=C.fun+"66";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(mx,30);ctx.lineTo(mx,H-50);ctx.stroke();ctx.setLineDash([])}
+ const gx=mx+(x1-mx)/2,gy=cy-10;
+ for(let j=0;j<9;j++){const a=j/9*6.283,x=gx+Math.cos(a)*Math.min(110,(x1-mx)*.35),y=gy+Math.sin(a)*Math.min(90,H*.25),sd=3+j%5,r=11;ctx.strokeStyle=v==="euph"?C.mut:C.flu;ctx.lineWidth=1.5;ctx.globalAlpha=e;ctx.beginPath();for(let m=0;m<=sd;m++){const b=m/sd*6.283+j;m?ctx.lineTo(x+Math.cos(b)*r,y+Math.sin(b)*r):ctx.moveTo(x+Math.cos(b)*r,y+Math.sin(b)*r)}ctx.stroke();ctx.globalAlpha=1}
+ txt("specificiteit",gx,gy,v==="euph"?C.mut:C.flu,"800 16px Manrope, system-ui");
+ if(v!=="euph"){ctx.strokeStyle="#d4af37";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(mx-30,cy+40);ctx.bezierCurveTo(mx-10,cy+10,mx+10,cy+70,mx+40,cy+40);ctx.stroke();txt("naad",mx+52,cy+42,"#d4af37","700 13.5px Manrope, system-ui","left")}
+ txt(v==="euph"?"in plaats van de diagnose: een mooi woord dooft het donker, δ-(0)":"na de grens: tweede maat, geen normlijn, en de naad is zichtbaar",W/2,H-14,v==="euph"?C.cob:C.flu,"600 13.5px Commissioner, system-ui")},
+(W,H)=>{const k=(st.r??18)/100,cx=W/2,cy=H/2-12,M=Math.min(W*.42,H*.4),acc=M*.38,role=M*(.22+.78*k);
+ const names=[[0,"specificiteit"],[.35,"mens met een diagnose"],[.6,"patiënt"],[.8,"afwijkende"],[.95,"genie"]];let nm=names[0][1];names.forEach(n=>{if(k>=n[0])nm=n[1]});
+ const over=role>acc+2;
+ ctx.fillStyle="#6d93ff18";ctx.strokeStyle=C.cob;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,acc,0,7);ctx.fill();ctx.stroke();
+ ctx.strokeStyle=over?C.fun:C.flu;ctx.lineWidth=3;ctx.setLineDash(over?[8,6]:[]);ctx.beginPath();ctx.arc(cx,cy,role,0,7);ctx.stroke();ctx.setLineDash([]);
+ txt("bereid te aanvaarden",cx,cy-acc+18,C.cob,"600 13px Commissioner, system-ui");
+ txt(nm,cx,cy,over?C.fun:C.flu,"800 18px Manrope, system-ui");
+ txt(over?"rol groter dan aanvaard: geweld door optiek":"rol binnen het aanvaarde: aan te nemen of niet",W/2,H-14,over?C.fun:C.flu,"600 13.5px Commissioner, system-ui")},
+(W,H,t)=>{const x0=40,x1=W-40,y=H*.24,mid=(x0+x1)/2;
+ ctx.strokeStyle=C.mut;ctx.lineWidth=1.5;ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);
+ [[x0,"−1 mineur"],[mid,"0"],[x1,"+1 majeur"]].forEach(p=>{ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(p[0],y,4,0,7);ctx.fill();txt(p[1],p[0],y+18,C.mut,"500 13px Commissioner, system-ui")});
+ const sw=RM?0:Math.sin(t/1400)*(x1-x0)*.35;ctx.fillStyle=C.cob;ctx.beginPath();ctx.arc(mid+sw,y,7,0,7);ctx.fill();txt("δ-(±1) ?",mid,y-22,C.cob,"800 15px Manrope, system-ui");
+ const O=[["питомість","glosse of naam?"],["δ-(±1)","bipolariteit en polen"],["niveaus","verzameling en element"],["anti-δ","alleen hij kan antwoorden"]];const w=(W-40)/4,yc=H*.64,r=Math.min(w*.38,H*.17);let hov=-1;
+ O.forEach((o,j)=>{const x=20+w*j+w/2;if(st.p&&Math.hypot(st.p[0]-x,st.p[1]-yc)<r)hov=j;const on=hov===j;ctx.strokeStyle=on?C.flu:C.cob;ctx.lineWidth=on?3:1.8;ctx.beginPath();ctx.arc(x,yc,r,.35,6.283-.05);ctx.stroke();txt(o[0],x,yc,on?C.flu:C.ink,"700 14px Manrope, system-ui");if(on)txt(o[1],x,yc+r+18,C.mut,"500 13px Commissioner, system-ui")});
+ txt("cirkels niet gesloten: we noteren, we sluiten niet",W/2,H-14,C.mut,"500 13.5px Commissioner, system-ui")}
+];
+function loop(){const[W,H]=size();ctx.clearRect(0,0,W,H);try{draw[cur](W,H,performance.now())}catch(e){}requestAnimationFrame(loop)}
+const h=/^#s(\d)$/.exec(location.hash);go(h?+h[1]:0);loop();
+}
+</script>
+</body>
+</html>

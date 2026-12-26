@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kring voor Normopsycholinguïstiek: lezingen</title>
+<meta name="description" content="Een open bibliotheek met interactieve lezingen, artikelen, delen van het corpus en video’s uit de podcast “Kring voor Normopsycholinguïstiek” van Andrew Amand.">
+<meta property="og:title" content="Kring voor Normopsycholinguïstiek">
+<meta property="og:description" content="Interactieve lezingen, artikelen, delen van het corpus en video’s, open voor iedereen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxvkbr.github.io/hurtok-psycholinguistics/nl/">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="uk" href="../">
+<link rel="alternate" hreflang="en" href="../en/">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(90% 50% at 50% 0%,color-mix(in srgb,var(--cobalt) 14%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:17px/1.65 "Commissioner",system-ui,sans-serif;transition:background-color .2s,color .2s}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px clamp(18px,5vw,40px) 64px}
+.topbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:18px}
+.snellen{display:grid;gap:2px;justify-items:start;margin-bottom:26px;letter-spacing:.12em}
+.snellen span{font:800 1em/1 "Manrope",sans-serif}
+.snellen span:nth-child(1){font-size:54px;color:var(--lime)}
+.snellen span:nth-child(2){font-size:34px;color:var(--cobalt)}
+.snellen span:nth-child(3){font-size:21px;color:var(--orange)}
+.snellen span:nth-child(4){font-size:13px;color:var(--violet)}
+h1{font:800 clamp(32px,5.4vw,58px)/1.04 "Manrope",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);max-width:62ch;margin:0}
+.lede em{color:var(--lime);font-style:normal;font-weight:600}
+.meta{color:var(--mut);font-size:14.5px;margin-top:16px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{--acc:var(--c);display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);text-decoration:none;font:700 14px "Manrope",sans-serif}
+.jump a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+section{margin-top:58px}
+section>h2{display:flex;align-items:center;gap:12px;font:800 14px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+section>h2::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--acc)}
+.cycle{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.cycle b{color:var(--ink);font-weight:600}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:20px 22px;display:grid;gap:8px;align-content:start;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -18px var(--acc)}
+.card.next{border-style:dashed;border-left-style:solid}
+.tag{font:700 12.5px "Manrope",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.card h3{font:800 clamp(20px,2.6vw,26px)/1.18 "Manrope",sans-serif;margin:0}
+.card h3 small{display:block;font:500 16px "Commissioner",sans-serif;color:var(--mut);margin-top:4px}
+.card p{margin:0;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--sunk)}
+.btn.primary{border-color:var(--acc);color:var(--on-acc);background:var(--acc)}
+.btn:hover{border-color:var(--acc)}
+.btn.ghost{color:var(--mut);border-style:dashed}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.three div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--soft)}
+.three b{display:block;color:var(--c);font:800 15px "Manrope",sans-serif}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.about{background:var(--sunk);border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:var(--soft)}
+.about p{margin:0 0 10px}.about p:last-child{margin:0}
+footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="theme-btn" href="../" hreflang="uk" style="display:inline-flex;align-items:center;text-decoration:none">UA</a><a class="theme-btn" href="../en/" hreflang="en" style="display:inline-flex;align-items:center;text-decoration:none">EN</a><button class="theme-btn" data-theme-toggle>Thema</button></div>
+  <header>
+    <div class="snellen" aria-hidden="true"><span>K</span><span>R I</span><span>N G</span><span>N O R M</span></div>
+    <h1>Kring voor Normopsycholinguïstiek</h1>
+    <p class="lede">Een open bibliotheek met lezingen, artikelen, delen van het corpus en video’s. Elke nieuwe lezing hier is <em>interactief</em>: scènes met figuren, navigatie via een Snellenkaart, en daarnaast het artikel en het leesscript.</p>
+    <p class="meta">Andrew Amand · de Kring werd op 26 mei 2026 publiek aangekondigd · de video’s zijn in het Oekraïens, de teksten zijn vertaald</p>
+    <nav class="jump" aria-label="Onderdelen">
+      <a href="#tsykl-3" style="--c:var(--lime)">Cyclus III · nu</a>
+      <a href="#tsykl-2" style="--c:var(--cobalt)">Cyclus II</a>
+      <a href="#tsykl-1" style="--c:var(--violet)">Cyclus I · 2025</a>
+      <a href="video/" style="--c:var(--orange)">Videoarchief</a>
+      <a href="#deklaratsii" style="--c:var(--rose)">Verklaringen</a>
+    </nav>
+  </header>
+
+  <section id="tsykl-3" class="c-lime">
+    <h2>Cyclus III · winter 2026</h2>
+    <p class="cycle">De derde cyclus is geopend met de opname over psychoneurale specificiteit. Langs de spiraal omhoog, naar wetenschappelijke niveaus. Elke lezing heeft drie delen:</p>
+    <div class="three">
+      <div style="--c:var(--lime)"><b>Pagina</b>wat je in de opname ziet</div>
+      <div style="--c:var(--cobalt)"><b>Artikel</b>het wetenschappelijke werk van de Kring</div>
+      <div style="--c:var(--orange)"><b>Script</b>om van een tablet voor te lezen</div>
+    </div>
+    <div class="grid">
+      <article class="card c-lime">
+        <div class="tag">Lezing 1 · Opgenomen · Deel 3, artikel 6 · december 2026</div>
+        <h3>Psychoneurale specificiteit<small>Een naam voor één geval</small></h3>
+        <p>Hoe de term ontstond, zijn wetenschappelijke buren, de volgorde waarin het psycho- en het neurale gelezen worden, diversiteit tegenover specificiteit, de norm, de rol en geweld door optiek.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/psykhoneironna-spetsyfichnist/">Lezingpagina</a>
+          <a class="btn" href="statti/psykhoneironna-spetsyfichnist/">Artikel</a>
+          <a class="btn" href="skrypty/psykhoneironna-spetsyfichnist/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/4ufLFWqDGgQ">▶ Opname (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card c-orange">
+        <div class="tag">Lezing 2 · Opgenomen · december 2026</div>
+        <h3>Drempel en naad<small>Waar taal scheidt, verbindt en hecht</small></h3>
+        <p>Het sjibbolet, een eigen taal van twee, panpsychisme en het combinatieprobleem, de cadens van de spraakstroom, een naaddetector in een zin, het narratief binnen de grenzen van het lichaam.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/porig-i-shov/">Lezingpagina</a>
+          <a class="btn" href="statti/porig-i-shov/">Artikel</a>
+          <a class="btn" href="skrypty/porig-i-shov/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/VjrsRtD-2pk">▶ Opname (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card c-cobalt">
+        <div class="tag">Lezing 3 · Opgenomen · december 2026</div>
+        <h3>De wachter en degene die bemind wordt<small>Controle en auteurschap</small></h3>
+        <p>De dood als gedachte en als ervaring, de existentialistische buren en Stus, de klem van dood en leven, exo en endo, controle tegenover auteurschap, de naam, een handtekening in plaats van een monument.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/storozh-i-toi-koho-liubliat/">Lezingpagina</a>
+          <a class="btn" href="statti/storozh-i-toi-koho-liubliat/">Artikel</a>
+          <a class="btn" href="skrypty/storozh-i-toi-koho-liubliat/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/LKMJxxqUghE">▶ Opname (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card c-violet">
+        <div class="tag">Lezing 4 · Opgenomen · december 2026</div>
+        <h3>Degene die verdeelt<small>De vader als noodgedwongen demonische figuur</small></h3>
+        <p>De vader van de andere kant: δαίμων en de innerlijke saboteur, twee soorten “nee”, een scalpel tot op de cel nauwkeurig, verantwoordelijkheid voor jezelf, de eigen mensen en de anderen, aandacht in plaats van vasthouden, een gradiënt in plaats van twee hokjes, het moederland.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/toi-khto-dilyt/">Lezingpagina</a>
+          <a class="btn" href="statti/toi-khto-dilyt/">Artikel</a>
+          <a class="btn" href="skrypty/toi-khto-dilyt/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/FmbRX2FGD6w">▶ Opname (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card c-lime">
+        <div class="tag">Lezing 5 · Opgenomen · december 2026</div>
+        <h3>Beide kanten<small>Een lichte lezing over roem, eenzaamheid en verder zingen</small></h3>
+        <p>Een vierkant van vier lagen: Billie Holiday op “Lady in Satin”, Nina Simone in Montreux met “Stars” en “Feelings”, “Both Sides Now” van Joni Mitchell drie keer. Aandachtstijd als maat en als munt, “is any of this real”, karaoke als methode.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/obydva-boky/">Lezingpagina</a>
+          <a class="btn" href="statti/obydva-boky/">Artikel</a>
+          <a class="btn" href="skrypty/obydva-boky/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/fJtKec2ukyk">▶ Opname (UA) ↗</a>
+          <a class="btn" href="https://youtu.be/uiDBYUxcgSI">♪ Karaoke (UA) ↗</a>
+        </div>
+      </article>
+      <article class="card c-orange">
+        <div class="tag">Lezing 6 · Opgenomen · december 2026</div>
+        <h3>Homo ludens op volwassen wijze<small>Alice, spel en hedendaagse doeken</small></h3>
+        <p>Een navertelling van “Alice” voor wie het niet gelezen heeft. Spel van Plato tot Huizinga, Bachtin en de “Eneïde”, de stok en het paard van Vygotski als δ. Hedendaagse doeken: Disco Elysium | Esoteric Ebb, mijn speelvelden, oorlog als de interface van een spel zonder spel, “Hinkelspel” en “Zamok Sutin”.</p>
+        <div class="actions">
+          <a class="btn primary" href="lektsii/homo-ludens/">Lezingpagina</a>
+          <a class="btn" href="statti/homo-ludens/">Artikel</a>
+          <a class="btn" href="skrypty/homo-ludens/">Tabletscript</a>
+          <a class="btn" href="https://youtu.be/ZZL5GAxFBhE">▶ Opname (UA) ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tsykl-2" class="c-cobalt">
+    <h2>Cyclus II · vanaf 26 mei 2026</h2>
+    <p class="cycle">De podcast “Kring voor Normopsycholinguïstiek”, aangekondigd op 26 mei 2026: tien videolezingen en de delen van het corpus, elk op een eigen pagina en in een eigen kleur.</p>
+    <div class="grid" style="margin-bottom:16px">
+      <article class="card c-cobalt">
+        <div class="tag">10 videolezingen · podcast op YouTube · in het Oekraïens</div>
+        <h3>Videolezingen van de tweede cyclus<small>Van “Adaptatie” tot “Waarom ik wetenschap in het Oekraïens schrijf”</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="video/#tsykl-2">Bekijken</a>
+          <a class="btn" href="https://www.youtube.com/playlist?list=PLAYNLv2scx_kSu8CZ6How7Ii9yMtcU4Jg">Podcast ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="grid two">
+<!--TOMY-->
+    </div>
+  </section>
+
+  <section id="tsykl-1" class="c-violet">
+    <h2>Cyclus I · zomer 2025</h2>
+    <p class="cycle">“Psycholinguïstiek 101”: de eerste cyclus, waaruit de Kring is gegroeid. Mijn eerste website was er de etalage van.</p>
+    <div class="grid">
+      <article class="card c-violet">
+        <div class="tag">39 artikelen · in het Engels en het Oekraïens · 18 video’s</div>
+        <h3>Psycholinguïstiek 101<small>Het primaire axioma, de architectuur van het bewustzijn, metafictie, bezweringen, totemisme…</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="tsykl-1/">Alle artikelen en video’s van de cyclus</a>
+          <a class="btn" href="https://andrew-amand.webflow.io/psycholinguistics/all-articles">Eerste website ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="video" class="c-orange">
+    <h2>Videoarchief</h2>
+    <div class="grid">
+      <article class="card c-orange">
+        <div class="tag">63 opnames op YouTube · in het Oekraïens</div>
+        <h3>Alle lezingen van de Kring op video<small>Cycli I–III en de podcast “Kring voor Psycholinguïstiek”</small></h3>
+        <div class="actions">
+          <a class="btn primary" href="video/">Bekijken</a>
+          <a class="btn" href="https://www.youtube.com/@andrew_amand">Kanaal ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="deklaratsii" class="c-rose">
+    <h2>Verklaringen</h2>
+    <p class="cycle">De waardedocumenten waarop het corpus rust.</p>
+    <div class="grid">
+<!--DEKL-->
+    </div>
+  </section>
+
+  <section class="c-teal">
+    <h2>Over de Kring</h2>
+    <div class="about">
+      <p>Het doel van de Kring is het corpus van de normopsycholinguïstiek op te bouwen.</p>
+      <p>Als waardeapparaat hanteren we de verklaring van de pathopsycholinguïstiek, omdat waarde uit de pathologie moet voortkomen en niet uit de norm. Dit is de visie van de auteur.</p>
+    </div>
+  </section>
+
+  <footer>© Andrew Amand. De materialen zijn vrij te lezen en te delen met een verwijzing naar de auteur. · <a href="https://github.com/rxvkbr/hurtok-psycholinguistics">Broncode van de site op GitHub</a></footer>
+</div>
+</body>
+</html>
