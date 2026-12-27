@@ -134,6 +134,7 @@ p{{margin:0 0 1em}}
   <button id="plus" aria-label="{t_bigger}">A+</button>
   <button id="theme" aria-label="{t_theme}">{t_theme_short}</button>
   <a href="{alt}" hreflang="{alt_lang}">{alt_label}</a>
+  {mdlink}
   {demo}
 </header>
 <nav class="jump" id="jump"></nav>
@@ -200,13 +201,13 @@ UI = {
                t_bigger="Більший шрифт", t_theme="Світла або темна тема", t_theme_short="Тема", t_demo="Сторінка ↗",
                rel_lektsii="Сторінка для запису", rel_statti="Стаття", rel_skrypty="Скрипт для планшета",
                rec_play="Відтворити запис лекції", rec_label="Запис лекції", play="Відтворити",
-               alt_lang="en", alt_label="EN", empty="Скоро з'явиться."),
+               alt_lang="en", alt_label="EN", empty="Скоро з'явиться.", t_md="Завантажити скрипт у форматі .md"),
     "en": dict(t_site="Normopsycholinguistics Circle", t_home="← Normopsycholinguistics Circle", t_home_short="← Circle",
                t_toc="Contents", t_read="Read", t_script="Script", t_back="Back to catalogue", t_smaller="Smaller text",
                t_bigger="Larger text", t_theme="Light or dark theme", t_theme_short="Theme", t_demo="Page ↗",
                rel_lektsii="Recording page", rel_statti="Article", rel_skrypty="Tablet script",
                rec_play="Play the lecture recording", rec_label="Lecture recording", play="Play",
-               alt_lang="uk", alt_label="UA", empty="Coming soon."),
+               alt_lang="uk", alt_label="UA", empty="Coming soon.", t_md="Download the script as .md"),
 }
 CTX = {}  # поточна мова: lang, src, dst, up
 
@@ -292,10 +293,15 @@ def render(folder, template):
             video=video_block(meta.get("video")),
             body=body,
             sign=f'<p class="sign">{e("sign")}</p>' if meta.get("sign") else "",
+            mdlink=(f'<a href="{slug}.md" download="{slug}.md" aria-label="{CTX["ui"]["t_md"]}">.md ↓</a>'
+                    if folder == "skrypty" else ""),
         )
         out = dst / folder / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
+        if folder == "skrypty":
+            # сам скрипт поруч зі сторінкою, щоб кнопка «.md» його завантажувала
+            shutil.copyfile(f, out.parent / f"{slug}.md")
         done.append((slug, meta))
     return done
 
