@@ -17,6 +17,8 @@
 .sg-letters i:nth-child(8){--c:var(--blue);--r:5deg;--y:3px}
 .sg-letters i:nth-child(9){--b:var(--red);--c:#fff;--r:-2deg;clip-path:polygon(5% 3%,100% 0,97% 95%,0 100%)}
 .sg-letters i:nth-child(10){--b:var(--yel);--r:4deg;--y:4px}
+.sg-letters i:nth-child(11){--b:var(--blue);--c:#fff;--r:-4deg;--y:2px}
+.sg-letters:lang(en) i{font-size:clamp(15px,4.3vw,46px)}.sg-letters:lang(en) i:nth-child(5){margin-left:clamp(8px,2.4vw,26px)}
 .sg-hand{font:700 clamp(22px,3.6vw,31px)/1.1 "Caveat",cursive;padding:14px 4px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px}
 .sg-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);grid-template-areas:"hot cal" "hot cash" "news jar";gap:22px;margin-top:20px}
 .clip{position:relative;background:var(--pap);padding:20px;box-shadow:0 1px 0 #17202e30,4px 8px 14px -6px #17202e70}
@@ -38,6 +40,7 @@
 .sg-sub{font-weight:600;font-size:18px;line-height:1.4}
 .sg blockquote{margin:12px 0 18px;font:700 clamp(23px,2.8vw,27px)/1.18 "Caveat",cursive;color:#1d3fb8;max-width:34em}
 .sg blockquote::before{content:"«"}.sg blockquote::after{content:"»"}
+.sg blockquote:lang(en)::before{content:"“"}.sg blockquote:lang(en)::after{content:"”"}
 .sg-act{display:flex;flex-wrap:wrap;gap:10px}
 .sgb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--ink2);color:#fff;border:2px solid var(--ink2);border-radius:6px;font:700 15px "Manrope",sans-serif;text-decoration:none}
 .sgb.o{background:none;color:var(--ink2)}

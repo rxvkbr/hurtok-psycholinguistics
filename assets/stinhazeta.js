@@ -3,6 +3,7 @@
   const JAR = "https://send.monobank.ua/jar/2ByeQ9YJXH";
   // День, коли газета вийшла: з нього рахується номер випуску і черга статей.
   const START = new Date(2026, 11, 25);
+  const LG = document.documentElement.lang;
   const BASE = "";
   // Черга статей дня. Нову ставити першою з hot:1 і оновити START.
   const L = (s, yt) => [["Читати статтю", `statti/${s}/`], ["Сторінка лекції", `lektsii/${s}/`], ["Запис", `https://youtu.be/${yt}`]];
@@ -22,6 +23,30 @@
     {t:"Етичний рекрутинг", s:"Декларація нормопсихолінгвістики", q:"Якщо стане вибирати між гонораром і людиною, дисципліна обирає людину", m:16, a:[["Читати декларацію","deklaratsii/etychnyi-rekrutynh/"]], p:"human"},
     {t:"Квадрат", s:"Том I · Живомертвий портрет мовлення і геометрія психіки", q:"Перший такт — це не «бачу прогалину»; це накладаю λ-кут на δ-потік і отримую читання.", m:49, a:T("tom-1"), p:"square"},
   ];
+  // Інші мови: тексти t = [назва, підзаголовок, цитата] у тому самому порядку, що й у Q.
+  const X = {
+    en: {
+      no: "issue No. ", hot: "Hot story of the day", day: "Article of the day", time: m => `Attention time: ${m} min`,
+      m: "January February March April May June July August September October November December",
+      d: "Sunday Monday Tuesday Wednesday Thursday Friday Saturday",
+      b: {"Читати статтю":"Read the article", "Сторінка лекції":"Lecture page", "Запис":"Recording (UA)", "Читати том":"Read the volume", "Читати декларацію":"Read the declaration"},
+      t: [
+        ["Homo Ludens, the Grown-Up Way", "Alice, Play and Contemporary Canvases", "Animals played long before humans, and the human did not invent play but found it within."],
+        ["Square Figures", "Volume I.1 · The square becomes a rectangle, and the rhombus the figure of love", "Healthy love does not stand even — it swings evenly."],
+        ["Both Sides", "A Light Lecture on Fame, Loneliness and Singing On", "Light means seeing both sides"],
+        ["Pentagon", "Volume II · The third gaze in a conversation of two", "A healthy pentagon is not one that holds its five angles well and equidistantly, but one that strives to fold back into a square."],
+        ["The One Who Divides", "The Father as a Demonic Figure by Necessity", "Fatherhood here is neither genetic nor a matter of age; it is functional."],
+        ["General Concepts", "Volume III · Levels of consciousness, containment and the Witness", "Vision is the subject's capacity to have such an outline before that outline becomes knowledge."],
+        ["The Guardian and the One Who Is Loved", "Control and Authorship", "The scene shows where the thought was born; it does not prove that the thought is right."],
+        ["Practical Principles", "Volume IV · Five articles on δ in everyday life", "An attentiveness that holds looks like the norm, but structurally it is closer to pathology: it pays for immobility."],
+        ["Threshold and Seam", "Where Language Separates, Connects and Sews", "The gap is not a diagnosis and not a shame."],
+        ["Other", "Volume V · The history of Ukraine through the lens of δ, and Bakhtin's carnival", "A living language that never calques is a dead language, a language without contact."],
+        ["Psychoneural Specificity", "A Name for a Single Case", "It does not prove that the term is right. That has to be proved by other people, other scenes and the second angle."],
+        ["Ethical Recruiting", "A Declaration of Normopsycholinguistics", "If it comes to a choice between the fee and the person, the discipline chooses the person"],
+        ["The Square", "Volume I · A living-dead portrait of speech and the geometry of the psyche", "The first beat is not “I see a gap”; it is: I lay the λ-angle over the δ-stream and obtain a reading."],
+      ],
+    },
+  }[LG];
   // Аплікації: прості форми з кольорового паперу, 600×250.
   const K="#17202e",R="#e4322b",B="#2f55e0",Y="#ffd23f",P="#ff9cc4",W="#fff",G="#8fce3a";
   const c=(x,y,r,f,e="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`, d=(p,f,e="")=>`<path d="${p}" fill="${f}" ${e}/>`;
@@ -44,26 +69,26 @@
     human:[B, c(300,76,48,Y)+d("M196 250c0-84 44-116 104-116s104 32 104 116z",R)+d("M300 214c-46-32-24-58 0-34 24-24 46 2 0 34z",W)],
     square:[R, `<rect x="205" y="30" width="190" height="190" fill="${W}"/>`+line("M205 125h190M300 30v190",K,5)+c(300,125,20,Y)+c(205,30,12,K)+c(395,30,12,K)+c(205,220,12,K)+c(395,220,12,K)],
   };
-  const M="січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня".split(" ");
-  const D="неділя понеділок вівторок середа четвер п'ятниця субота".split(" ");
+  const M=X ? X.m.split(" ") : "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня".split(" ");
+  const D=X ? X.d.split(" ") : "неділя понеділок вівторок середа четвер п'ятниця субота".split(" ");
   const $ = i => document.getElementById(i), url = u => /^http/.test(u) ? u : BASE + u;
   const midnight = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
   const days = (a, b) => Math.round((b - a) / 864e5);
   let off = 0, shown;
   function draw() {
     const t = midnight(new Date()); t.setDate(t.getDate() + off);
-    const n = days(START, t), a = Q[((n % Q.length) + Q.length) % Q.length];
+    const n = days(START, t), i = ((n % Q.length) + Q.length) % Q.length, a = Q[i], [t1, s1, q1] = X ? X.t[i] : [a.t, a.s, a.q];
     shown = midnight(new Date()).getTime();
     $("sgM").textContent = M[t.getMonth()] + " " + t.getFullYear();
     $("sgD").textContent = t.getDate(); $("sgW").textContent = D[t.getDay()];
     $("sgLeaf").classList.toggle("we", t.getDay() % 6 === 0);
-    $("sgNo").textContent = n >= 0 ? "випуск № " + (n + 1) : "";
-    $("sgStamp").textContent = a.hot && n < Q.length ? "Гаряча стаття дня" : "Стаття дня";
-    $("sgTitle").textContent = a.t; $("sgSub").textContent = a.s; $("sgQuote").textContent = a.q;
-    $("sgTime").textContent = "Увагочас: " + a.m + " хв";
+    $("sgNo").textContent = n >= 0 ? (X ? X.no : "випуск № ") + (n + 1) : "";
+    $("sgStamp").textContent = a.hot && n < Q.length ? (X ? X.hot : "Гаряча стаття дня") : X ? X.day : "Стаття дня";
+    $("sgTitle").textContent = t1; $("sgSub").textContent = s1; $("sgQuote").textContent = q1;
+    $("sgTime").textContent = X ? X.time(a.m) : "Увагочас: " + a.m + " хв";
     const [bg, art] = A[a.p];
     $("sgPic").innerHTML = `<svg viewBox="0 0 600 250" aria-hidden="true"><rect width="600" height="250" fill="${bg}"/>${art}</svg>`;
-    $("sgAct").innerHTML = a.a.map(([x, u], i) => `<a class="sgb${i ? " o" : ""}" href="${url(u)}">${x}</a>`).join("");
+    $("sgAct").innerHTML = a.a.map(([x, u], i) => `<a class="sgb${i ? " o" : ""}" href="${url(u)}">${X ? X.b[x] : x}</a>`).join("");
     $("sgPrev").disabled = n <= 0; $("sgPrev").style.opacity = n <= 0 ? .3 : 1;
   }
   $("sgPrev").onclick = () => { off--; draw(); };
