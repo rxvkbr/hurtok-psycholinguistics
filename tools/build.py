@@ -1,7 +1,7 @@
 """Збирає сайт Гуртка в папку _site.
 
 Що робить:
-- копіює index.html, lektsii/, teksty/ як є;
+- копіює index.html, lektsii/, teksty/, pato/ як є;
 - кожен файл tomy/*.md перетворює на окрему сторінку tomy/<назва>/index.html;
 - statti/*.md — статті (наукові тексти) в тому ж шаблоні для читання;
 - skrypty/*.md — скрипти для планшета: великий шрифт, швидкий перехід між §;
@@ -19,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["404.html", "favicon.svg", "assets", "teksty", ".nojekyll"]
+COPY = ["404.html", "favicon.svg", "assets", "teksty", "pato", ".nojekyll"]
 
 
 def front_matter(text):

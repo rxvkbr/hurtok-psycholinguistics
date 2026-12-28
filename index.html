@@ -23,7 +23,10 @@ body{margin:0;background:radial-gradient(90% 50% at 50% 0%,color-mix(in srgb,var
 a{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1000px;margin:0 auto;padding:28px clamp(18px,5vw,40px) 64px}
-.topbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:18px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-bottom:18px}
+.sw{display:flex;margin-right:auto;border:1px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden}
+.sw a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;color:var(--ink);text-decoration:none;font:600 14px "Manrope",system-ui,sans-serif}
+.sw a[aria-current=true]{background:var(--acc);color:var(--on-acc)}
 .snellen{display:grid;gap:2px;justify-items:start;margin-bottom:26px;letter-spacing:.12em}
 .snellen span{font:800 1em/1 "Manrope",sans-serif}
 .snellen span:nth-child(1){font-size:54px;color:var(--lime)}
@@ -68,7 +71,7 @@ footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><a class="theme-btn" href="en/" hreflang="en" style="display:inline-flex;align-items:center;text-decoration:none">EN</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
+  <div class="topbar"><div class="sw" role="group" aria-label="Нормо чи пато"><a href="./" aria-current="true">Нормо</a><a href="pato/">Пато</a></div><a class="theme-btn" href="en/" hreflang="en" style="display:inline-flex;align-items:center;text-decoration:none">EN</a><button class="theme-btn" data-theme-toggle>Тема</button></div>
   <header>
     <div class="snellen" aria-hidden="true"><span>Г</span><span>У Р</span><span>Т О К</span><span>Н О Р М А</span></div>
     <h1>Гурток нормопсихолінгвістики</h1>

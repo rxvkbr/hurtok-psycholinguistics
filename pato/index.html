@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Arts · Гурток нормопсихолінгвістики</title>
+<meta name="description" content="Dark Arts, школа патолінгвістики Андрія Аманда: закляття як фраза під мікроскопом, словник із десяти заклять, шість лекцій.">
+<meta property="og:title" content="Dark Arts, школа патолінгвістики">
+<meta property="og:description" content="Закляттям є фраза, а не людина. Словник із десяти заклять і шість лекцій.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxvkbr.github.io/hurtok-psycholinguistics/pato/">
+<meta property="og:locale" content="uk_UA">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d9f2e6,#1c0b31);--deep:light-dark(#3b1466,#0f0520);--ink:light-dark(#2a0f4d,#f1eafb);--soft:light-dark(#4a2a70,#d3c6e6);
+--glass:light-dark(#faf7fc,#2e1549);--frost:light-dark(#efe6f7,#42235f);--edge:light-dark(#9b7bc0,#6f4390);
+--stain:light-dark(#0f7a5a,#7eecc0);--onstain:light-dark(#ffffff,#1c0b31);--fib:light-dark(#5fc9a0,#3aa883);--nuc:light-dark(#6a35a5,#9b6be0);
+--t:"Old Standard TT","Times New Roman",serif;--b:"Golos Text",system-ui,sans-serif;--h:"Caveat",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--b);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--stain);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--t);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+p{margin:0}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+
+/* перемикач */
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px)}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.tbtn{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:600}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;text-decoration:none;font-weight:600}
+.sw a[aria-current=true]{background:var(--ink);color:var(--bg)}
+
+/* скельце */
+.slide{display:grid;grid-template-columns:clamp(150px,16vw,190px) minmax(0,1fr);background:var(--glass);border:2px solid var(--edge);border-radius:10px;overflow:hidden;box-shadow:0 10px 0 -2px color-mix(in srgb,var(--edge) 45%,transparent)}
+.lab{background:var(--frost);border-right:2px solid var(--edge);padding:14px 12px;font:700 clamp(19px,2.2vw,27px)/1.1 var(--h);display:grid;align-content:space-between;gap:10px;overflow-wrap:anywhere}
+.lab small{font:500 13px/1.35 var(--b);color:var(--soft);overflow-wrap:break-word}
+.win{position:relative;display:grid;align-items:center;min-height:clamp(230px,38vw,420px);padding:clamp(20px,4vw,52px)}
+.win svg{position:absolute;inset:0;width:100%;height:100%;opacity:.34;transition:opacity .9s}
+.win.clean svg{opacity:0}
+.ph{position:relative;font:700 clamp(29px,5.2vw,64px)/1.16 var(--t);text-wrap:balance}
+mark{background:var(--stain);color:var(--onstain);padding:0 .14em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.hero{display:grid;gap:22px}
+.hero h1{font-size:clamp(40px,6vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:10px;background:var(--stain);color:var(--onstain);text-decoration:none;font-weight:600;justify-self:start}
+
+.dark{background:var(--deep);color:#f1eafb}
+.dark .lede{color:#d3c6e6;margin-top:12px}
+.dark h2{color:#8fe8c4}
+.tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;margin-top:28px;color:var(--ink)}
+.tray .slide{grid-template-columns:126px minmax(0,1fr);box-shadow:none}
+.tray .lab{font-size:24px;align-content:start}
+.tray .txt{padding:16px 18px;display:grid;gap:8px;align-content:start}
+.tray .q{font:700 23px/1.2 var(--t)}
+.tray .d b{font-weight:600}
+sup a{text-decoration:none;font-weight:600;padding:0 3px}
+
+.prog{list-style:none;margin:26px 0 0;padding:0}
+.prog li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:6px 24px;align-items:baseline;padding:16px 0;border-top:2px solid var(--edge)}
+.prog b{font:700 25px/1.15 var(--t)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;margin-top:24px}
+.rules h3{font-size:25px;margin-bottom:8px}
+.notes{font-size:15px;color:var(--soft);display:grid;gap:10px;max-width:78ch}
+
+/* лекція */
+.lec{display:grid;gap:18px}
+.lhead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+.lhead h1{font-size:clamp(32px,4.6vw,50px)}
+.lhead p{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:600}
+.btn:disabled{opacity:.35;cursor:default}
+.lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lens button{min-height:62px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px 10px 28px 28px;background:var(--glass);text-align:center;font-weight:600;line-height:1.25}
+.lens button small{display:block;font:700 17px/1.2 var(--t)}
+.lens button[aria-pressed=true]{background:var(--stain);color:var(--onstain);border-color:var(--stain)}
+.lens .wash{border-radius:10px}
+.read{font-size:clamp(20px,2.3vw,27px);line-height:1.42;max-width:58ch;min-height:4.4em}
+.read+p{font-size:15px;color:var(--soft)}
+.pairs{display:grid;gap:0;position:relative}
+.pairs div{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:12px 0;border-top:1px solid var(--edge);font:700 clamp(18px,2.2vw,25px)/1.25 var(--t);align-items:center}
+.pairs div:first-child{border:0}
+.dots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(90px,1fr);gap:6px;overflow-x:auto;padding:4px}
+.dots button{min-height:54px;border:2px solid var(--edge);border-radius:6px;background:var(--glass);font-size:13px;line-height:1.2;padding:4px}
+.dots button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border-top:2px solid var(--edge)}
+summary{min-height:50px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details div{display:grid;gap:12px;font-size:19px;max-width:66ch;padding-bottom:18px}
+
+.full{background:var(--bg);overflow:auto}
+
+@media(max-width:760px){
+.prog li{grid-template-columns:minmax(0,1fr)}
+.lens{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lec .slide,.hero .slide{grid-template-columns:minmax(0,1fr)}
+.lec .lab,.hero .lab{border-right:0;border-bottom:2px solid var(--edge);grid-template-columns:auto minmax(0,1fr);align-items:center}
+.pairs div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="sw" role="group" aria-label="Перемикач лінгвістики"><a href="../">Нормо</a><a href="#pato" aria-current="true">Пато</a></div>
+  <nav id="pnav" aria-label="Розділи школи"><a href="#slovnyk">Словник</a><a href="#lektsii">Лекції</a><a href="#lektsiia-1">Лекція 1</a><button class="tbtn" data-theme-toggle>Тема</button></nav>
+</header>
+
+<main id="v-pato">
+  <section class="band" style="padding-top:12px"><div class="in hero">
+    <div class="slide"><div class="lab">Патологія фрази<small>Школа Андрія Аманда</small></div>
+      <div class="win" data-tissue="7"><p class="ph">Закляттям є <mark>фраза</mark>, а не людина.</p></div></div>
+    <h1>Dark Arts, школа патолінгвістики</h1>
+    <p class="lede">«Нормо» читає прогалину між словом і ділом, яка вільно рухається. «Пато» читає ту, яку тримають на місці силою. Тут фразу кладуть під мікроскоп, знаходять у ній закляття і відмивають до точнішої.</p>
+    <a class="go" href="#lektsiia-1">Відкрити лекцію 1</a>
+  </div></section>
+
+  <section class="band dark" id="slovnyk"><div class="in">
+    <h2>Касета з десяти скелець</h2>
+    <p class="lede">Закляття діє раніше, ніж його обдумаєш. Захист нікого не принижує, інакше це просто інше закляття.</p>
+    <div class="tray" id="tray"></div>
+  </div></section>
+
+  <section class="band" id="lektsii"><div class="in">
+    <h2>Шість лекцій</h2>
+    <ol class="prog" id="prog"></ol>
+  </div></section>
+
+  <section class="band dark"><div class="in">
+    <h2>Правила лабораторії</h2>
+    <div class="rules">
+      <div><h3>Спершу на собі</h3><p>Кожне закляття шукають у власному мовленні, перш ніж чути його в чужому.</p></div>
+      <div><h3>Під склом фраза</h3><p>Та сама фраза може бути жартом, цитатою або втомою. Людину на скло не кладуть.</p></div>
+      <div><h3>Захист не для небезпеки</h3><p>Там, де погрожують, не ставлять запитань, а йдуть і кличуть на поміч.</p></div>
+    </div>
+  </div></section>
+
+  <footer class="band"><div class="in notes">
+    <p id="prymitka-1"><b>1. Менорея.</b> Гра слів: men + логорея, «man yapping too much». У медицині menorrhea означає нормальну менструальну кровотечу. Збіг лишено свідомо. Термін Андрія Аманда. <a href="#slovnyk">Назад до словника</a></p>
+    <p><b>Патолінгвістика</b> тут є назвою школи. У Німеччині <a href="https://www.uni-potsdam.de/de/studium/studienangebot/bachelor/ein-fach-bachelor/patholinguistik">Patholinguistik</a> це клінічний фах, терапія порушень мовлення, мови й ковтання. Dark Arts нікого не лікує і діагнозів не ставить.</p>
+    <p>Андрій Аманд. Грудень 2026.</p>
+  </div></footer>
+</main>
+
+<main id="v-lec" hidden>
+  <section class="band full" id="stage" style="padding-top:12px"><div class="in lec">
+    <div class="lhead"><div><p id="lno">Лекція 1. Лектор на іспиті</p><h1 id="lt"></h1></div>
+      <div class="row"><button class="btn" id="prev">Назад</button><button class="btn" id="next">Далі</button><button class="btn" id="fs">На весь екран</button></div></div>
+    <div class="slide"><div class="lab"><span id="lab"></span><small id="labs"></small></div><div class="win" id="win" data-tissue="3"><div id="spec"></div></div></div>
+    <div class="lens" id="lens" role="group" aria-label="Об'єктиви"></div>
+    <div><p class="read" id="read" aria-live="polite"></p><p id="src"></p></div>
+    <div class="dots" id="dots" aria-label="Скельця лекції"></div>
+    <details id="scr"><summary>Скрипт для читання вголос</summary><div id="scrt"></div></details>
+    <p class="notes">Стрілки гортають скельця, 1, 2 і 3 міняють об'єктив, 4 відмиває, T відкриває скрипт.</p>
+  </div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SITE='https://rxvkbr.github.io/',ART=SITE+'hurtok-psycholinguistics/statti/toi-khto-dilyt/';
+
+const SPELLS=[
+['Звання','Я справжній мужик','Просить ранг, який завтра доведеться доводити знову.','«А хто його видає?»'],
+['Менорея','І ще одне, раз уже зайшла мова…','Тримає слово, щоб підтвердити право на нього.','«Скажи головне одним реченням».'],
+['Мовчання','Та нормально все','Ховає те, за що «свої» засміють.','Сказати своє першим і не вимагати сповіді у відповідь.'],
+['Журі','Пацани не зрозуміють','Ставить між двома людьми уявного глядача.','«Хто з них зараз тут?»'],
+['Сходинка','Плачеш, як дівчинка','Підіймає мовця, опускаючи іншого.','«А що поганого в дівчинці?»'],
+['Огорожа','Я не гей, але ти класний','Дозволяє близькість, якщо одразу від неї відхреститися.','Сказати те саме без першої половини.'],
+['Утримане «ні»','Я сказав, і крапка','Видає тимчасову заборону за вічну.','«Що мало б змінитися, щоб відповідь була інша?»'],
+['Інцел-арго','Вони всі однакові','Наперед призначає винного.',"Перекласти фразу звичайною мовою, з ім'ям і подією."],
+['Форма','Мужик має бути…','Видає готову роль так, ніби її хтось обирав.','«Це твоє чи тобі видали?»'],
+['Дзеркало','Я не такий, як усі чоловіки','Підносить мовця самим запереченням.','«А що ти зробив?»']];
+$('tray').innerHTML=SPELLS.map((s,i)=>`<article class="slide"><div class="lab">${i+1}<br>${s[0]}</div><div class="txt"><p class="q">«${s[1]}»${i==1?'<sup><a href="#prymitka-1" aria-label="Примітка 1">1</a></sup>':''}</p><p>${s[2]}</p><p class="d"><b>Захист:</b> ${s[3]}</p></div></article>`).join('');
+
+const LECT=[['Лектор на іспиті','Власне публічне мовлення автора','<a href="#lektsiia-1">Відкрити</a>, ще не записано'],['Іспит без кінця','Звання і журі','Є скелет'],['Забагато й нічого','Менорея і мовчання','Попереду'],['Хто платить','Сходинка й огорожа','Попереду'],['Застигле слово','Утримане «ні» та інцел-арго','Попереду'],['Своя шкіра','Форма і дзеркало','Попереду']];
+$('prog').innerHTML=LECT.map((l,i)=>`<li><b>${i+1}. ${l[0]}</b><span>${l[1]}</span><span>${l[2]}</span></li>`).join('');
+
+/* фрази лекції: q = об'єктиви [слова під фарбою, читання], w = відмита версія */
+const S=[
+{t:'Хто сьогодні на склі',n:'Я',l:'Препарат 0',m:'Автор школи',p:'Сьогодні на столі не чоловіки взагалі. Сьогодні на столі я.',hl:'я',r:'Перше правило школи: спершу на собі. Беру тільки те, що сам опублікував.',
+ s:['Вітаю в школі Dark Arts. Тут вчаться помічати закляття: фрази, які діють раніше, ніж їх обдумаєш.','Перше правило школи: спершу на собі. Тому сьогодні на столі не чоловіки взагалі. Сьогодні на столі я.','Беру тільки те, що сам опублікував. Сцен, де мені робили боляче, тут не буде. Свідчення не складає іспиту.']},
+{t:"Три об'єктиви",n:"Об'єктиви",l:'Контрольне скло',m:'Том III, стаття 5',p:'Я спокійний.',
+ q:[['спокійний','Заявлено стан, якого немає.'],['Я','Тіло чинить паніку, а мова декларує спокій. Прогалину стало чутно.'],['Я спокійний',"Перед ким? Майкл Кіммел писав, що мужність присуджують інші чоловіки. Журі не мусить сидіти в кімнаті. Досить говорити так, ніби воно там."]],
+ w:'Мені страшно, і я дихаю.',wr:'Називання описує те, що є. Йому глядач не потрібен.',u:[SITE+'hurtok-psycholinguistics/tomy/tom-3/','Том III «Гуртка», стаття «Заклинання, що працює»'],
+ s:['До кожної фрази в мене три запитання. Що заявлено? Що зроблено? Перед ким це сказано?','Третє найважливіше. Соціолог Майкл Кіммел писав, що мужність присуджують інші чоловіки. Це журі не мусить сидіти в кімнаті. Досить, що ти говориш так, ніби воно там.']},
+{t:'Не боїться',n:'Журі',l:'Препарат 1',m:'Автобіографія, P.S., 28.06.2025',p:'Андрійко не боїться інших чоловіків.',
+ q:[['не боїться','Заявлено відвагу, і одразу запереченням. А хто казав, що боїться? У тексті ніхто.'],['Андрійко','На іспит пішов Андрійко, а не я. Герой складає, автор чекає за дверима.'],['інших чоловіків','Ось вони, глядачі. Фраза відповідає на запитання, яке поставило журі.']],
+ w:'Чоловіки — брати.',wr:'Це речення вже стояло поруч, у тому ж тексті. Братерство не доводять, його пропонують.',u:[SITE+'autobiography.html','Автобіографія'],
+ s:['«Андрійко не боїться інших чоловіків». Це з моєї автобіографії, червень 2025 року.','А хто казав, що боїться? Ніхто. Я відповів на запитання, яке поставило журі. І на іспит послав Андрійка, а сам чекав за дверима.','Але далі там стоїть: «Чоловіки брати». І це вже міцно. Братерство не доводять, його пропонують.']},
+{t:'Три звання',n:'Звання',l:'Препарат 2',m:'Сторінка збору, 25.12.2026',p:'Я Андрій Аманд: психолінгвіст, студент-медик і ветеран ЗСУ.',
+ q:[['психолінгвіст, студент-медик і ветеран ЗСУ','Три звання в одному реченні. Захист простий: спитати, хто їх видає.'],['студент-медик і ветеран ЗСУ','Статус ветерана підтверджує держава. Студента підтверджує університет.'],['психолінгвіст','А психолінгвіста? Поки що я сам. Закляттям це стає, коли читач думає, що за словом стоїть диплом, а я його не поправляю.']],
+ w:'Я Андрій Аманд: дослідник-психолінгвіст, студент-медик і ветеран ЗСУ.',wr:'Так уже стоїть у моєму резюме. Дослідником робить робота, і її можна відкрити.',u:[SITE+'kudy-pide-andriiko/','«Куди піде Андрійко?»'],
+ s:['«Психолінгвіст, студент-медик і ветеран ЗСУ». Статус ветерана підтверджує держава. Студента підтверджує університет. А психолінгвіста? Поки що я сам.','У резюме в мене точніше: дослідник-психолінгвіст. Дослідником робить робота, і її можна відкрити.']},
+{t:'Дані на моєму боці',n:'Дані',l:'Препарат 3',m:'«Той, хто ділить», §6',p:'Дані тут на моєму боці.',
+ q:[['Дані','Щойно я сказав, що дихотомія здається мені ілюзорною, і покликав дослідників у свідки.'],['тут','Що вони сказали? Чоловіки й жінки подібні за більшістю ознак, але не за всіма. Двох коробок немає. Середні відмінності є.'],['на моєму боці','Так говорить сторона в суді. Журі те саме, тільки в білих халатах.']],
+ w:'Дані підтримують половину моєї тези.',wr:'Виправляю себе вголос. Це коротше і це правда.',u:[ART,'«Той, хто ділить»; Hyde, 2005; Carothers, Reis, 2013'],
+ s:['Так я сказав у лекції про батька. «На моєму боці» каже сторона в суді. Журі те саме, тільки в білих халатах.','Що сказали дослідження? Чоловіки й жінки подібні за більшістю ознак, але не за всіма. Двох коробок немає. Середні відмінності є.','Тож виправляю себе вголос. Дані підтримують половину моєї тези.']},
+{t:'Перевернута сходинка',n:'Сходинка',l:'Препарат 4',m:'«Той, хто ділить», §7',p:'…поки чоловіки tried their best at functioning.',
+ q:[['tried their best at functioning','Смішно. А тепер поміняймо «чоловіки» на «жінки». Вже не смішно? Тоді сміх тримався на гурті, а не на вчинку.'],['поки','Абзацом вище я пишу: «Я б\'ю по ідеології, а не по людях». Відстань між цими реченнями і є моя δ.'],['чоловіки','Жіноче стояло на сходинці найнижче. Я перевернув сходинку й лишив її стояти.']],
+ w:'…поки ми tried our best at functioning.',wr:'Одне слово, і жарт лишився. Сходинка зникла, бо мовець зійшов з неї сам.',u:[ART,'«Той, хто ділить»'],
+ s:['«Поки чоловіки tried their best at functioning». Смішно. А тепер поміняймо «чоловіки» на «жінки». Вже не смішно? Тоді сміх тримався на гурті, а не на вчинку.','Я перевернув сходинку, на якій жіноче стояло найнижче, і лишив її стояти. Знімається це одним словом. Ми tried our best at functioning.']},
+{t:'Дзеркало',n:'Дзеркало',l:'Препарат 5',m:'«Той, хто ділить», §6',p:'Я виробив власну маскулінність, яку не видають з формою.',
+ q:[['власну маскулінність','Заявлено незалежність. Уезерелл і Едлі припустили: можливо, найгегемонніше якраз бути негегемонним.'],['виробив','А що ти зробив? Відповідь є в тій самій лекції, тільки в іншому місці.'],['яку не видають з формою','Решта стоїть у формі, а я ні. Глядач потрібен, щоб помітити різницю.']],
+ w:'Остаточне «ні» я кажу собі. Іншим кажу тимчасове.',wr:'Це дія, її видно, і гірші чоловіки для порівняння їй не потрібні.',u:['https://core.ac.uk/download/30628099.pdf','Wetherell, Edley, 1999, с. 27'],
+ s:['«Я виробив власну маскулінність, яку не видають з формою».','Уезерелл і Едлі припустили: можливо, найгегемонніше якраз бути негегемонним. Моя фраза стоїть просто перед цим дзеркалом.','Тож спитайте мене: а що ти зробив? Відповідаю. Остаточне «ні» я кажу собі. Іншим кажу тимчасове.','І навіть Сковорода заповів написати на могилі: «Світ ловив мене, та не впіймав». Без ловця не було б кому це сказати.']},
+{t:'А де менорея?',n:'Порожнє',l:'Порожнє скло',m:'Бракує матеріалу',p:'Монолог на менорею не перевіриш.',clean:1,r:'Менорея потребує людини, яка хоче взяти слово і не може. Для цього скельця потрібен запис розмови.',
+ s:['Менореї тут немає, і я не маю чим пишатися. У статті ніхто не подає мені знаку, що я задовго говорю.','Потрібен запис розмови, де хтось чекав, поки я закінчу. Це матеріал для третьої лекції.']},
+{t:"П'ять фраз після відмивання",n:'Підсумок',l:'Уся касета',m:'Було і стало',clean:1,pairs:1,r:'З іспиту виходить не той, хто замовк, і не той, хто склав. Виходить той, хто назвав, що є.',
+ s:["П'ять фраз, і жодну не довелося замовчати. Досить було сказати точніше.",'З іспиту виходить не той, хто замовк, і не той, хто склав. Виходить той, хто назвав, що є.']},
+{t:'Підозра до цієї лекції',n:'Підозра',l:'Препарат 6',m:'Ця лекція',p:'Подивіться, як чесно я себе розібрав.',
+ q:[['чесно','Заявлено чесність. Звучить дуже переконливо.'],['розібрав','Переписано п\'ять речень на сцені. Чи зміниться щось в опублікованому, ще не видно.'],['Подивіться','Глядача покликано першим словом. Журі таке любить.']],
+ w:'Перевірте мене.',wr:'Завдання вам: знайдіть одне своє речення про себе. Спитайте, хто його слухає. Перепишіть його так, щоб воно трималося без цього слухача.',
+ s:['А тепер підозра до цієї лекції. «Подивіться, як чесно я себе розібрав» теж закляття. Якщо після неї в моїх текстах нічого не зміниться, значить, це був ще один іспит. Перевірте мене.','Завдання вам. Знайдіть одне своє речення про себе. Спитайте, хто його слухає. Перепишіть його так, щоб воно трималося без цього слухача.']}];
+
+/* тканина: м'ятні волокна, фіолетові ядра */
+const tissue=seed=>{let x=seed*9301+7;const r=()=>(x=(x*16807)%2147483647)/2147483647;let o='';
+ for(let i=0;i<24;i++){const y=i*24-10+r()*20,a=20+r()*34;o+=`<path d="M-20 ${y|0}C260 ${(y-a)|0} 420 ${(y+a)|0} 640 ${y|0}S1000 ${(y-a)|0} 1230 ${(y+r()*20)|0}" fill="none" stroke="var(--fib)" stroke-width="${(8+r()*16)|0}" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
+ for(let i=0;i<120;i++){const cx=(r()*1200)|0,cy=(r()*540)|0,w=6+r()*7;o+=`<ellipse cx="${cx}" cy="${cy}" rx="${(w*1.7).toFixed(1)}" ry="${w.toFixed(1)}" transform="rotate(${(r()*50-25)|0} ${cx} ${cy})" fill="var(--nuc)"/>`}
+ return `<svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`};
+document.querySelectorAll('[data-tissue]').forEach(e=>e.insertAdjacentHTML('afterbegin',tissue(+e.dataset.tissue)));
+
+let at=0,lens=0;
+const washed=s=>s.w;
+const paint=(p,h)=>{const i=h?p.lastIndexOf(h):-1;return i<0?esc(p):esc(p.slice(0,i))+'<mark>'+esc(h)+'</mark>'+esc(p.slice(i+h.length))};
+const Q=['Що заявлено?','Що зроблено?','Перед ким?'],X=['×4','×10','×40'];
+
+function draw(){
+ const s=S[at],w=lens==3;
+ $('lt').textContent=s.t;$('lab').textContent=s.l;$('labs').textContent=s.m;
+ $('win').classList.toggle('clean',!!s.clean||w);
+ if(s.pairs)$('spec').innerHTML='<div class="pairs">'+[2,3,4,5,6].map(i=>`<div><span>${esc(S[i].p)}</span><span><mark>${esc(washed(S[i]))}</mark></span></div>`).join('')+'</div>';
+ else $('spec').innerHTML='<p class="ph">'+(w?esc(washed(s)):paint(s.p,s.q?s.q[lens][0]:s.hl))+'</p>';
+ $('read').textContent=s.q?(w?s.wr:s.q[lens][1]):s.r;
+ $('src').innerHTML=s.u?`Джерело: <a href="${s.u[0]}">${esc(s.u[1])}</a>`:'';
+ $('lens').hidden=!s.q;
+ $('lens').innerHTML=s.q?Q.map((q,i)=>`<button data-l="${i}" aria-pressed="${lens==i}"><small>${X[i]}</small>${q}</button>`).join('')+`<button class="wash" data-l="3" aria-pressed="${w}"><small>Розчин</small>Відмити</button>`:'';
+ $('dots').innerHTML=S.map((d,i)=>`<button data-s="${i}" ${i==at?'aria-current="true"':''}>${d.n}</button>`).join('');
+ $('scrt').innerHTML=s.s.map(p=>`<p>${esc(p)}</p>`).join('');
+ $('prev').disabled=!at;$('next').disabled=at==S.length-1;
+}
+const go=i=>{if(i<0||i>=S.length)return;at=i;lens=0;draw();const d=$('dots'),b=d.children[i];d.scrollLeft=b.offsetLeft-d.offsetLeft-d.clientWidth/2+b.offsetWidth/2};
+const look=i=>{if(!S[at].q)return;lens=i;draw();$('lens').children[i].focus({preventScroll:true})};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('lens').onclick=e=>{const b=e.target.closest('button');if(b)look(+b.dataset.l)};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)};
+if(!document.fullscreenEnabled)$('fs').hidden=true;
+$('fs').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();p&&p.catch(()=>{$('fs').hidden=true})};
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Звичайний екран':'На весь екран'});
+document.addEventListener('keydown',e=>{
+ if($('v-lec').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code=='ArrowRight')go(at+1);else if(e.code=='ArrowLeft')go(at-1);
+ else if(/^Digit[1-4]$/.test(e.code))look(+e.code[5]-1);
+ else if(e.code=='KeyT')$('scr').open=!$('scr').open;else return;
+ e.preventDefault()});
+
+function route(){
+ const h=location.hash.slice(1),v=h=='lektsiia-1'?'lec':'pato';
+ for(const k of['pato','lec'])$('v-'+k).hidden=k!=v;
+ const t=v=='pato'&&h&&h!='pato'&&$(h);t?t.scrollIntoView():scrollTo(0,0);
+}
+addEventListener('hashchange',route);draw();route();
+}
+</script>
+</body>
+</html>
