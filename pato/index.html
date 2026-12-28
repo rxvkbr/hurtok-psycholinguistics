@@ -17,9 +17,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f3b9cd,#1c0b31);--deep:light-dark(#3b1466,#0f0520);--ink:light-dark(#2a0f4d,#fde6ef);--soft:light-dark(#4a2a70,#dcbfd6);
---glass:light-dark(#fff3f7,#2e1549);--frost:light-dark(#ffffff,#42235f);--edge:light-dark(#c9789b,#6f4390);
---stain:light-dark(#5a2492,#ff8dbb);--onstain:light-dark(#ffffff,#1c0b31);--fib:light-dark(#e5709b,#c2437f);--nuc:light-dark(#6a35a5,#9b6be0);
+--bg:light-dark(#d9f2e6,#1c0b31);--deep:light-dark(#3b1466,#0f0520);--ink:light-dark(#2a0f4d,#f1eafb);--soft:light-dark(#4a2a70,#d3c6e6);
+--glass:light-dark(#faf7fc,#2e1549);--frost:light-dark(#efe6f7,#42235f);--edge:light-dark(#9b7bc0,#6f4390);
+--stain:light-dark(#0f7a5a,#7eecc0);--onstain:light-dark(#ffffff,#1c0b31);--fib:light-dark(#5fc9a0,#3aa883);--nuc:light-dark(#6a35a5,#9b6be0);
 --t:"Old Standard TT","Times New Roman",serif;--b:"Golos Text",system-ui,sans-serif;--h:"Caveat",cursive}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -59,8 +59,9 @@ mark{background:var(--stain);color:var(--onstain);padding:0 .14em;border-radius:
 .lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
 .go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:10px;background:var(--stain);color:var(--onstain);text-decoration:none;font-weight:600;justify-self:start}
 
-.dark{background:var(--deep);color:#fde6ef}
-.dark .lede{color:#dcbfd6;margin-top:12px}
+.dark{background:var(--deep);color:#f1eafb}
+.dark .lede{color:#d3c6e6;margin-top:12px}
+.dark h2{color:#8fe8c4}
 .tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;margin-top:28px;color:var(--ink)}
 .tray .slide{grid-template-columns:126px minmax(0,1fr);box-shadow:none}
 .tray .lab{font-size:24px;align-content:start}
@@ -226,7 +227,7 @@ const S=[
  w:'Перевірте мене.',wr:'Завдання вам: знайдіть одне своє речення про себе. Спитайте, хто його слухає. Перепишіть його так, щоб воно трималося без цього слухача.',
  s:['А тепер підозра до цієї лекції. «Подивіться, як чесно я себе розібрав» теж закляття. Якщо після неї в моїх текстах нічого не зміниться, значить, це був ще один іспит. Перевірте мене.','Завдання вам. Знайдіть одне своє речення про себе. Спитайте, хто його слухає. Перепишіть його так, щоб воно трималося без цього слухача.']}];
 
-/* тканина: еозин і гематоксилін */
+/* тканина: м'ятні волокна, фіолетові ядра */
 const tissue=seed=>{let x=seed*9301+7;const r=()=>(x=(x*16807)%2147483647)/2147483647;let o='';
  for(let i=0;i<24;i++){const y=i*24-10+r()*20,a=20+r()*34;o+=`<path d="M-20 ${y|0}C260 ${(y-a)|0} 420 ${(y+a)|0} 640 ${y|0}S1000 ${(y-a)|0} 1230 ${(y+r()*20)|0}" fill="none" stroke="var(--fib)" stroke-width="${(8+r()*16)|0}" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
  for(let i=0;i<120;i++){const cx=(r()*1200)|0,cy=(r()*540)|0,w=6+r()*7;o+=`<ellipse cx="${cx}" cy="${cy}" rx="${(w*1.7).toFixed(1)}" ry="${w.toFixed(1)}" transform="rotate(${(r()*50-25)|0} ${cx} ${cy})" fill="var(--nuc)"/>`}
