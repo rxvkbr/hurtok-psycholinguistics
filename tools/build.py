@@ -19,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["404.html", "favicon.svg", "assets", "teksty", "pato", ".nojekyll"]
+COPY = ["404.html", "favicon.svg", "assets", "teksty", "pato", "perekaz", ".nojekyll"]
 
 
 def front_matter(text):
@@ -477,6 +477,8 @@ def main():
     build_lang("uk")
     if (ROOT / "en" / "index.html").exists():
         build_lang("en")
+    if (ROOT / "en" / "perekaz").is_dir():
+        shutil.copytree(ROOT / "en" / "perekaz", OUT / "en" / "perekaz")
     print(f"Готово → {OUT}")
 
 

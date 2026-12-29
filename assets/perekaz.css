@@ -1,0 +1,24 @@
+/* Сторінка «Як переказати»: ті самі паперові вирізки, що й на стінгазеті. */
+.pk{max-width:1000px;margin:0 auto;padding:24px clamp(12px,4vw,40px) 64px}
+.pk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.pk-top span{display:flex;flex-wrap:wrap;gap:8px}
+.pk .sg{margin-top:18px}
+.pk h1{font:900 clamp(27px,5.2vw,48px)/1.08 "Unbounded","Manrope",sans-serif;margin:0;text-wrap:balance}
+.pk-head{background:var(--yel);padding:clamp(20px,4vw,34px);transform:rotate(-.4deg)}
+.pk .pk-head p{font-size:18px;line-height:1.5;margin:12px 0 0;max-width:36em}
+.pk h2{font:800 23px/1.2 "Manrope",sans-serif;margin:34px 4px 14px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.pk h2::before{display:none}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ways .clip:nth-child(odd){transform:rotate(-.5deg)}.ways .clip:nth-child(even){transform:rotate(.5deg)}
+.ways dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:16px;line-height:1.45}
+.ways dt{font-weight:700}.ways dd{margin:0}
+.ways .sgb{margin-top:14px}
+.pk ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.pk ol li{counter-increment:s;display:flex;gap:14px;padding:12px 0;border-top:1px solid #17202e2b;font-size:17px;line-height:1.5}
+.pk ol li:first-child{border:0;padding-top:0}.pk ol li:last-child{padding-bottom:0}
+.pk ol li::before{content:counter(s);flex:0 0 34px;height:34px;display:grid;place-items:center;background:var(--red);color:#fff;font:800 17px "Manrope",sans-serif}
+.pk ol li:nth-child(2n)::before{background:var(--blue)}.pk ol li:nth-child(3n)::before{background:var(--yel);color:var(--ink2)}
+.pk-src{font-size:16px;line-height:1.5}.pk-src ul{margin:8px 0 0;padding-left:20px}
+.pk .clip a:not(.sgb){color:#1d3fb8;font-weight:600}
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}.pk .clip{transform:none!important}}
+.pk-rq{background:var(--yel)}.pk-rq p{margin:0 0 14px;font-size:17px;line-height:1.5;max-width:46em}
