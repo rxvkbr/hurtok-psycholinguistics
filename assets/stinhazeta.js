@@ -1,5 +1,5 @@
 {
-  // Банка «Німеччина» (навчання): одне посилання на обидві кнопки. Порожньо = кнопки неактивні.
+  // Банка «Німеччина» (навчання) для кнопки «Поповнити».
   const JAR = "https://send.monobank.ua/jar/2ByeQ9YJXH";
   // День, коли газета вийшла: з нього рахується номер випуску і черга статей.
   const START = new Date(2026, 11, 25);
@@ -26,6 +26,18 @@
   // Інші мови: тексти t = [назва, підзаголовок, цитата] у тому самому порядку, що й у Q.
   const X = {
     en: {
+      f: [
+        "It's good that you exist.",
+        "Slow counts too.",
+        "Your attention time deserves the best.",
+        "Tea helps. So do hugs.",
+        "A mistake means you are learning.",
+        "You can fall behind and still be doing great.",
+        "The world is better when you get enough sleep.",
+        "A gap can glow too.",
+        "A small step is enough for today.",
+        "Say a kind word to someone. You count as well.",
+      ],
       no: "issue No. ", hot: "Hot story of the day", day: "Article of the day", time: m => `Attention time: ${m} min`,
       m: "January February March April May June July August September October November December",
       d: "Sunday Monday Tuesday Wednesday Thursday Friday Saturday",
@@ -91,6 +103,20 @@
     $("sgAct").innerHTML = a.a.map(([x, u], i) => `<a class="sgb${i ? " o" : ""}" href="${url(u)}">${X ? X.b[x] : x}</a>`).join("");
     $("sgPrev").disabled = n <= 0; $("sgPrev").style.opacity = n <= 0 ? .3 : 1;
   }
+  // Жовтий папірець: щоразу інша добра фраза.
+  const F = X ? X.f : [
+    "Добре, що ти є.",
+    "Повільно теж рахується.",
+    "Твій увагочас вартий найкращого.",
+    "Чай допомагає. Обійми теж.",
+    "Помилка означає, що ти вчишся.",
+    "Можна не встигати й усе одно бути молодцем.",
+    "Світ кращий, коли ти висипаєшся.",
+    "Прогалина теж уміє світитися.",
+    "Сьогодні вистачить і маленького кроку.",
+    "Скажи комусь добре слово. Можна собі.",
+  ];
+  $("sgFraza").textContent = F[Math.floor(Math.random() * F.length)];
   $("sgPrev").onclick = () => { off--; draw(); };
   $("sgNext").onclick = () => { off++; draw(); };
   $("sgNow").onclick = () => { off = 0; draw(); };
