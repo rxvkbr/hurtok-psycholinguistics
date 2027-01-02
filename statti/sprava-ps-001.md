@@ -3,6 +3,7 @@ title: Справа ПС-001
 subtitle: Що мовчить у рецепті
 kicker: Стаття · Цикл III
 lecture: sprava-ps-001
+video: RZ-csHNDf2o
 sign: Андрій Аманд, Mentrum, Амстердам, Нідерланди, грудень 2026
 ---
 

@@ -3,6 +3,7 @@ title: Case PC-001
 subtitle: What a Prescription Keeps Silent
 kicker: Article · Cycle III
 lecture: sprava-ps-001
+video: RZ-csHNDf2o
 sign: Andrew Amand, Mentrum, Amsterdam, the Netherlands, December 2026
 ---
 
